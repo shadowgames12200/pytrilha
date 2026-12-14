@@ -550,6 +550,203 @@ const courseReadings = [
   }
 ];
 
+const longReadings = [
+  {
+    title: 'Aula completa: como transformar um problema em algoritmo',
+    sections: [
+      { heading: 'Comece pelo problema, não pela ferramenta', paragraphs: [
+        `Muitas pessoas abrem o editor e tentam escrever alguma coisa imediatamente. Isso parece produtivo, mas costuma criar confusão: ainda não sabemos exatamente o que o programa precisa fazer, quais informações estarão disponíveis ou como reconhecer uma resposta correta. Um programador começa de outro lugar. Primeiro ele descreve o problema com palavras simples e só depois decide como representar a solução.`,
+        `Imagine que alguém peça um programa para organizar uma festa. Essa frase é grande demais para virar uma instrução. Precisamos perguntar: quais convidados serão considerados? Existe um limite de pessoas? O programa precisa apenas contar, separar por grupos ou também enviar convites? Fazer perguntas não é enrolar; é descobrir o objetivo real.`,
+        `Um algoritmo nasce quando conseguimos dizer qual é a entrada, quais passos transformam essa entrada e qual saída esperamos. Mesmo antes de existir código, já podemos verificar se a ideia faz sentido.`
+      ] },
+      { heading: 'O computador não completa o que ficou implícito', paragraphs: [
+        `Uma pessoa costuma preencher lacunas usando experiência. Se você disser “prepare um café”, ela sabe que provavelmente precisa pegar uma xícara, colocar café e adicionar água. Um computador não possui essa experiência. Se um passo importante não estiver representado, ele não tem como inventá-lo.`,
+        `Por isso, a clareza não significa escrever cada movimento minúsculo. Significa escrever cada decisão que muda o resultado. “Pegue os ingredientes” pode ser suficiente em uma aula; em outro problema, será necessário dizer quais ingredientes e como confirmar que estão disponíveis. O nível de detalhe depende do objetivo e de quem vai seguir a solução.`,
+        `Uma boa pergunta para cada passo é: outra pessoa conseguiria executar isso sem me perguntar o que eu quis dizer? Se a resposta for não, transforme a frase vaga em uma ação observável.`
+      ] },
+      { heading: 'Exemplo guiado: preparar uma resposta', paragraphs: [
+        `Vamos planejar uma solução para “descobrir se uma pessoa pode entrar em uma atividade”. Primeiro, o objetivo é decidir entre permitir e não permitir. A entrada é a idade da pessoa e talvez a autorização responsável. A regra precisa ser escrita antes dos passos: pessoas com 18 anos ou mais podem entrar; menores precisam de autorização.`,
+        `Agora escrevemos a sequência: receber a idade, verificar se ela é maior ou igual a 18, se for mostrar “entrada permitida”, caso contrário verificar a autorização e escolher o segundo resultado. Perceba que a condição apareceu porque o problema tinha caminhos diferentes. A estrutura não veio da linguagem; veio da situação.`,
+        `Para testar, use exemplos: idade 20, idade 18, idade 15 com autorização e idade 15 sem autorização. Se um desses casos não tiver uma resposta, o algoritmo ainda está incompleto.`
+      ] },
+      { heading: 'Como revisar uma solução', paragraphs: [
+        `Uma revisão de algoritmo pode seguir quatro perguntas. O objetivo está escrito? As informações necessárias entram no momento certo? Os passos estão em uma ordem possível? Existe uma resposta para cada caso relevante? Essas perguntas são uma forma simples de depuração antes mesmo de existir código.`,
+        `Não procure a solução perfeita na primeira tentativa. Escreva uma versão simples, faça um teste de mesa e anote onde você precisou imaginar alguma coisa. Depois melhore apenas esse trecho. Programar é um ciclo de explicar, testar, perceber e ajustar.`,
+        `Ao terminar esta aula, você deve conseguir pegar uma tarefa cotidiana e transformá-la em um conjunto de ações que outra pessoa consegue seguir. Essa é a habilidade que sustentará todos os módulos seguintes.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: variáveis, valores e o primeiro programa',
+    sections: [
+      { heading: 'Por que um programa precisa guardar valores', paragraphs: [
+        `Um programa trabalha com dados que chegam, mudam e são usados em momentos diferentes. Pense em um jogo: a pontuação começa em zero, aumenta depois de uma resposta correta e precisa ser mostrada no final. Se o programa não tiver um lugar para guardar essa pontuação, ele não conseguirá lembrar o que aconteceu.`,
+        `É aí que aparece a variável. Ela é um nome associado a um valor. Em vez de falar apenas “10”, podemos dizer “pontos vale 10”. O nome explica o significado e permite usar o mesmo dado em outras etapas. A variável não é somente a caixa; é a ideia de acompanhar aquele valor enquanto o programa executa.`,
+        `No pseudocódigo, podemos representar isso assim: <code>GUARDAR pontos = 10</code>. Depois podemos escrever <code>MOSTRAR pontos</code>. Primeiro guardamos; depois consultamos. Essa separação é uma das bases de qualquer programa.`
+      ] },
+      { heading: 'O valor de uma variável pode mudar', paragraphs: [
+        `Observe a sequência: pontos começa com 10, recebe mais 5 e passa a valer 15. O nome continua sendo pontos, mas o valor atual mudou. É por isso que chamamos de variável: ela representa uma informação cujo valor pode variar durante a execução.`,
+        `Quando lemos uma instrução como <code>pontos = pontos + 5</code>, não estamos dizendo que uma igualdade matemática impossível deve ser verdadeira. Estamos descrevendo uma ordem: leia o valor antigo de pontos, some 5 e guarde o novo resultado no mesmo nome. O lado direito é calculado primeiro; depois a variável é atualizada.`,
+        `Faça o teste no papel. Se pontos começa em 10, após a primeira atualização fica 15; depois de repetir a mesma instrução fica 20. Acompanhar uma tabela com “instrução” e “valor atual” ajuda muito quando o programa começa a ficar maior.`
+      ] },
+      { heading: 'Números, textos e nomes que explicam', paragraphs: [
+        `Uma variável pode guardar tipos diferentes de informação. Um número pode representar idade ou quantidade. Um texto pode representar nome ou mensagem. O tipo faz diferença porque somar quantidades não é a mesma coisa que juntar palavras. Antes de operar, pergunte que tipo de dado está guardado.`,
+        `Os nomes também fazem parte da solução. <code>idade</code>, <code>total_compra</code> e <code>nome_aluno</code> comunicam intenção. Um nome como <code>x</code> pode ser adequado em um cálculo curto, mas se tudo se chamar x, você terá de lembrar o significado de cada linha. Um programa é lido por pessoas, não apenas executado por máquinas.`,
+        `Evite nomes que escondam o conteúdo. Se uma variável guarda o número de tentativas, chame-a de tentativas, não de coisa. A clareza do nome reduz comentários desnecessários.`
+      ] },
+      { heading: 'Do comando isolado ao primeiro programa', paragraphs: [
+        `Também existe uma diferença entre experimentar uma instrução e criar um programa. Em uma experiência, você escreve uma linha, observa o resultado e tenta outra. Em um programa, você reúne várias instruções em uma sequência que pode ser salva e executada novamente. O arquivo preserva sua solução e permite corrigir, melhorar e repetir o teste.`,
+        `Considere um pequeno somador: guardar a em 10, guardar b em 20, calcular soma como a mais b e mostrar a mensagem junto com o resultado. Se a mensagem estiver entre aspas, ela é um texto literal; se o nome da variável estiver fora das aspas, o programa consulta seu valor. Essa diferença é uma fonte comum de erro e merece ser testada com calma.`,
+        `No PyTrilha Web, você treina essa ideia com pseudocódigo. No programa desktop, verá a mesma sequência em Python, poderá salvar o arquivo e executá-lo na sua máquina. O conceito é o mesmo: nomear dados, atualizar valores e produzir uma saída.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: condições, comparações e caminhos',
+    sections: [
+      { heading: 'Uma decisão começa com uma pergunta', paragraphs: [
+        `Programas precisam se comportar de forma diferente quando os dados mudam. Um sistema pode liberar uma entrada, recusar uma senha, aplicar um desconto ou mostrar uma mensagem. Em todos esses casos existe uma pergunta que precisa ser respondida antes da próxima ação.`,
+        `Uma condição transforma essa pergunta em uma regra. “A nota é maior ou igual a 6?” é uma pergunta verificável. “A pessoa merece passar?” é uma decisão humana que ainda precisa de critérios. Antes de escrever SE, descubra quais dados e qual comparação representam a regra.`,
+        `Uma condição bem escrita também explica o resultado. Se a resposta for sim, o que acontece? Se for não, o que acontece? Muitas soluções iniciantes descrevem apenas o caminho desejado e esquecem que o programa também precisa reagir ao outro caso.`
+      ] },
+      { heading: 'Comparar exige atenção aos limites', paragraphs: [
+        `As palavras maior, menor, pelo menos e no máximo têm significados diferentes. “Maior que 18” não inclui 18; “maior ou igual a 18” inclui. Um único símbolo pode mudar o resultado para uma pessoa que está exatamente no limite.`,
+        `Para revisar, teste três valores: um abaixo do limite, o próprio limite e um acima. Se a regra for idade maior ou igual a 18, teste 17, 18 e 19. Esse pequeno conjunto revela rapidamente se você entendeu a comparação.`,
+        `Também verifique se você está comparando a informação correta. Não adianta testar pontos quando a regra depende de idade. O nome da variável ajuda a manter a decisão conectada ao problema.`
+      ] },
+      { heading: 'Exemplo guiado: aprovação', paragraphs: [
+        `O problema é: receber uma nota e informar se o aluno foi aprovado. O objetivo é produzir uma mensagem. A entrada é a nota. A regra diz que notas maiores ou iguais a 6 aprovam. A saída precisa ter pelo menos dois caminhos: aprovado e não aprovado.`,
+        `O pseudocódigo fica assim: <code>SE nota >= 6 ENTÃO MOSTRAR aprovado; SENÃO MOSTRAR não aprovado</code>. A palavra SENÃO não é um enfeite: ela representa o conjunto de valores que não satisfaz a primeira pergunta.`,
+        `Agora teste 8, 6, 5.9 e 0. Depois pergunte o que acontece se a nota não for válida, como 12 ou um texto. Esse último caso mostra que um programa real pode precisar de uma segunda decisão para validar a entrada.`
+      ] },
+      { heading: 'Condições podem ser combinadas', paragraphs: [
+        `Algumas regras têm mais de uma parte. Uma pessoa pode entrar se tiver idade suficiente e autorização; um desconto pode depender de ser estudante ou de comprar acima de certo valor. Primeiro escreva cada pergunta separadamente. Só depois combine-as.`,
+        `Não tente resolver uma regra complexa em uma frase enorme. Divida a decisão, dê nomes às partes e teste cada caminho. No Python, você aprenderá operadores booleanos; aqui, o mais importante é perceber que cada operador representa uma relação lógica.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: repetições, contadores e parada',
+    sections: [
+      { heading: 'Reconheça quando uma ação volta', paragraphs: [
+        `Se um problema pede a mesma ação várias vezes, copiar a instrução não é uma boa solução. Além de aumentar o texto, a cópia pode criar pequenas diferenças entre linhas que deveriam ser iguais. A repetição permite dizer “faça esta ação novamente” de maneira organizada.`,
+        `Procure frases como “para cada”, “enquanto”, “até que” e “três vezes”. Elas indicam que existe um padrão. O padrão tem uma ação, uma informação que pode mudar e uma condição ou quantidade que controla a continuidade.`,
+        `Antes de pensar na palavra for ou while, conte no papel. Qual é a primeira execução? Qual é a segunda? Qual é a última? Se você não consegue responder, ainda falta entender a repetição.`
+      ] },
+      { heading: 'O contador acompanha o trabalho', paragraphs: [
+        `Um contador é uma variável que ajuda a saber em qual passagem estamos. Ele pode começar em zero ou em um, aumentar a cada repetição e ser usado para decidir quando parar. O início escolhido depende do problema, por isso não existe um número sempre correto.`,
+        `Um erro muito comum é o limite. “Mostrar números de 1 até 5” significa mostrar 1, 2, 3, 4 e 5. “Repetir cinco vezes” significa executar a ação cinco vezes, mesmo que os valores internos comecem em zero. Separe quantidade de valores para não confundir as duas ideias.`,
+        `Outra pergunta importante é o que muda. Se a condição depende de uma senha ficar correta, a tentativa precisa ser atualizada. Se nada muda, o loop pode nunca terminar.`
+      ] },
+      { heading: 'Exemplo guiado: somar três valores', paragraphs: [
+        `Para somar três valores recebidos, podemos começar com total igual a zero. A cada passagem, recebemos ou escolhemos um valor e atualizamos total somando esse valor. Ao terminar as três passagens, mostramos total.`,
+        `Faça uma tabela: passagem 1 recebe 4 e total vira 4; passagem 2 recebe 7 e total vira 11; passagem 3 recebe 2 e total vira 13. A tabela mostra exatamente o papel da variável que acumula o resultado.`,
+        `Se você mostrar total dentro do loop, verá resultados parciais. Se mostrar depois, verá apenas o resultado final. A posição de uma instrução em relação ao bloco repetido muda o significado da solução.`
+      ] },
+      { heading: 'Como evitar repetição sem fim', paragraphs: [
+        `Toda repetição precisa de uma situação de parada. Teste o caso em que a quantidade é zero, o caso em que existe apenas um item e o caso normal. Em repetições condicionais, confirme que a condição eventualmente muda.`,
+        `Quando algo dá errado, não altere números aleatoriamente. Escreva o valor do contador em cada passagem e descubra onde ele deixou de avançar. Essa é uma aplicação prática de depuração.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: funções, parâmetros e resultados',
+    sections: [
+      { heading: 'Uma função é uma ferramenta com responsabilidade', paragraphs: [
+        `Um programa começa pequeno e pode crescer rapidamente. Quando todas as instruções ficam em um único bloco, fica difícil saber onde começa o cálculo, onde a entrada é lida e onde a resposta é mostrada. Funções criam limites com nomes.`,
+        `Uma função deve realizar uma tarefa que conseguimos descrever em uma frase. “Calcular o total”, “validar a senha” e “mostrar o menu” são responsabilidades diferentes. Separá-las permite testar uma parte sem precisar executar o programa inteiro.`,
+        `O nome da função funciona como uma promessa. Ao chamar calcular_total, esperamos que ela calcule um total, não que também altere a tela e peça uma senha escondida.`
+      ] },
+      { heading: 'Parâmetros são as entradas da ferramenta', paragraphs: [
+        `Uma ferramenta que sempre usa os mesmos valores é pouco flexível. Parâmetros permitem entregar dados diferentes a cada chamada. A função calcular_area pode receber largura e altura; a mesma ferramenta funciona para vários retângulos.`,
+        `Explique o contrato da função: o que ela recebe, o que faz e o que devolve. Se uma função recebe uma idade, não deveria esperar uma lista sem deixar isso claro. Quanto mais explícito o contrato, mais fácil encontrar o erro.`,
+        `Também não confunda parâmetro com variável interna. O parâmetro chega de fora; uma variável interna pode existir apenas durante o trabalho da função.`
+      ] },
+      { heading: 'Mostrar um resultado é diferente de devolver', paragraphs: [
+        `Imagine uma função que calcula uma média. Ela pode mostrar a média diretamente ou devolver o valor para outra parte usar. Mostrar encerra a comunicação na tela; devolver mantém o valor disponível para comparação, armazenamento ou novo cálculo.`,
+        `No pseudocódigo, podemos escrever CALCULAR média e depois DEVOLVER média. Quem chama a função decide se vai mostrar, guardar ou comparar o resultado. Essa separação deixa as funções mais reutilizáveis.`,
+        `No desktop, essa diferença aparecerá claramente entre print e return. Não é preciso decorar agora; apenas observe que “apresentar” e “entregar para outra instrução” são intenções distintas.`
+      ] },
+      { heading: 'Definir, chamar e testar', paragraphs: [
+        `Definir uma função é criar a ferramenta. Chamar é pedir que ela trabalhe. Uma definição correta pode parecer não fazer nada se nunca for chamada. Depois de chamar, teste valores normais, valores-limite e entradas inválidas quando elas forem possíveis.`,
+        `Uma função pequena também facilita a depuração. Se o total está errado, você pode testar apenas o cálculo. Se a tela está errada, pode investigar a função que apresenta o resultado. Organização não elimina erros, mas torna os erros menores.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: entrada, transformação e saída',
+    sections: [
+      { heading: 'O caminho completo de uma informação', paragraphs: [
+        `Uma solução pode ser entendida como um pequeno ciclo. Primeiro alguma informação entra. Depois o programa transforma essa informação conforme uma regra. Por fim, uma saída mostra ou entrega o resultado. Esse modelo é simples, mas ajuda a encontrar etapas esquecidas.`,
+        `Considere um programa que calcula o dobro. O número entra, é multiplicado por 2 e o resultado sai. Se você apenas receber e mostrar o número, faltou a transformação. Se calcular mas não mostrar, faltou a saída.`,
+        `Escrever o caminho em três verbos — RECEBER, TRANSFORMAR, MOSTRAR — é uma maneira excelente de planejar antes de escrever comandos.`
+      ] },
+      { heading: 'A entrada pode ser surpreendente', paragraphs: [
+        `Quando uma pessoa digita, ela pode escrever vazio, usar letras onde esperávamos números ou colocar espaços desnecessários. Um algoritmo precisa pensar no que fazer com entradas que não são perfeitas. Essa preocupação não deve assustar; ela apenas faz parte de conhecer o problema.`,
+        `Antes de transformar, identifique o formato do dado. “18” escrito em uma tela pode chegar como texto, enquanto uma comparação de idade precisa de um número. No Python, a conversão será um passo explícito; no site, você pode representá-la como CONVERTER idade PARA NÚMERO.`,
+        `Validar significa perguntar se a entrada pode ser usada. Se não puder, a saída pode ser uma orientação para tentar novamente.`
+      ] },
+      { heading: 'Exemplo guiado: uma mensagem personalizada', paragraphs: [
+        `O problema é criar uma saudação. A entrada é o nome. A transformação é juntar a palavra “Olá” com o nome recebido. A saída é mostrar a mensagem. O plano fica: RECEBER nome; MONTAR mensagem; MOSTRAR mensagem.`,
+        `Se o nome for Marina, esperamos “Olá, Marina!”. Teste também um nome vazio. Talvez a solução precise pedir o nome novamente ou mostrar uma orientação. Esse tipo de caso revela que entrada e saída estão ligadas ao comportamento real de quem usa o programa.`,
+        `Separar as etapas ajuda a escolher onde corrigir. Se o nome foi recebido certo mas a frase ficou errada, o problema está na transformação, não na entrada.`
+      ] },
+      { heading: 'Prepare-se para o Python', paragraphs: [
+        `No programa desktop, input será a porta de entrada e print será uma forma de saída. Entre eles ficarão variáveis, cálculos e decisões. O objetivo desta aula é que você consiga desenhar esse caminho antes de lembrar a sintaxe.`,
+        `Sempre que receber um exercício, sublinhe os dados de entrada, circule a transformação e destaque o resultado esperado. Essa leitura inicial evita começar pelo comando errado.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: decomposição e planejamento de soluções',
+    sections: [
+      { heading: 'Por que problemas grandes parecem impossíveis', paragraphs: [
+        `Um problema grande reúne muitas decisões ao mesmo tempo. Fazer um jogo, organizar uma lista de alunos ou criar uma calculadora envolve entrada, regras, armazenamento, repetição e saída. Quando tentamos manter tudo na cabeça, partes importantes desaparecem.`,
+        `Decomposição é uma estratégia para reduzir essa carga. Em vez de resolver o sistema inteiro, identificamos responsabilidades menores e damos um nome para cada uma. A solução continua sendo uma só, mas agora podemos observá-la por partes.`,
+        `A pergunta inicial é: quais são as grandes etapas necessárias para entregar o resultado? Não comece com detalhes de cada linha. Primeiro desenhe o mapa.`
+      ] },
+      { heading: 'Como escolher boas partes', paragraphs: [
+        `Uma parte boa tem uma entrada compreensível, uma tarefa definida e uma saída útil. “Ler os números”, “calcular o total” e “mostrar o resultado” são partes melhores do que “fazer tudo”. Cada uma pode ser explicada e testada separadamente.`,
+        `Se uma parte ainda parece grande, decomponha novamente. “Calcular o total” pode envolver percorrer itens, multiplicar preço por quantidade e acumular valores. Só aprofunde quando a parte ainda estiver difícil de executar ou explicar.`,
+        `Também observe a conexão: o resultado de ler os números precisa chegar ao cálculo; o resultado do cálculo precisa chegar à apresentação.`
+      ] },
+      { heading: 'Exemplo guiado: uma calculadora', paragraphs: [
+        `Para uma calculadora simples, podemos planejar seis blocos: apresentar opções, receber a operação, receber os valores, executar a regra escolhida, preparar a resposta e mostrar o resultado. Esse mapa já revela que existe uma decisão no meio e possivelmente uma repetição se o usuário quiser calcular novamente.`,
+        `Agora escolha uma parte, como somar dois números, e faça um teste isolado. Depois conecte essa parte ao menu. Resolver por camadas reduz o número de coisas que podem estar erradas ao mesmo tempo.`,
+        `Se o cálculo estiver correto mas a operação escolhida não chegar nele, o problema está na conexão entre as partes. Decompor também ajuda a localizar onde investigar.`
+      ] },
+      { heading: 'Do mapa para funções e projetos', paragraphs: [
+        `No Python, as partes podem virar funções e, quando o projeto crescer, arquivos diferentes. Não é obrigatório transformar cada frase em uma função. A divisão deve ajudar a leitura, o teste e a manutenção.`,
+        `Um bom sinal é conseguir explicar o programa apontando para blocos: esta parte recebe, esta valida, esta calcula e esta mostra. Se ninguém sabe explicar a responsabilidade de um bloco, ele provavelmente precisa ser reorganizado.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: depuração, testes e confiança',
+    sections: [
+      { heading: 'O resultado errado é uma pista', paragraphs: [
+        `Quando o programa não faz o que esperávamos, a primeira reação pode ser pensar que tudo está errado. Na prática, muitas vezes uma pequena decisão ficou incorreta ou um caso foi esquecido. Depurar é transformar o resultado inesperado em uma pista investigável.`,
+        `Existem erros de escrita, que impedem o programa de ser entendido; erros de execução, que aparecem durante o funcionamento; e erros de lógica, quando o programa roda mas produz uma resposta incorreta. Cada tipo pede observação, não chute.`,
+        `Antes de corrigir, diga qual era o resultado esperado e qual foi o resultado real. Sem essa comparação, você pode consertar a aparência sem resolver a causa.`
+      ] },
+      { heading: 'Reduza o problema', paragraphs: [
+        `Reproduza o erro com o menor exemplo possível. Se um programa tem dez etapas, descubra em qual etapa o valor deixou de ser o esperado. Acompanhe as variáveis em uma tabela e registre o que acontece depois de cada instrução importante.`,
+        `Faça uma hipótese específica: “a condição está excluindo o valor do limite” é melhor do que “o if está ruim”. Uma hipótese clara sugere um teste claro. Mude apenas uma coisa e execute novamente.`,
+        `Se a mudança não resolver, isso também é informação. Você pode voltar atrás e formular uma hipótese melhor sem perder o controle da investigação.`
+      ] },
+      { heading: 'Teste caminhos diferentes', paragraphs: [
+        `Um algoritmo que escolhe o maior entre dois valores precisa ser testado quando o primeiro é maior, quando o segundo é maior e quando são iguais. Um algoritmo que calcula média precisa considerar quantidade normal, quantidade mínima e valores fora do limite.`,
+        `O caso feliz confirma que a solução funciona em uma situação esperada. Os casos de limite e de erro mostram se ela é completa. Testar não é desconfiar do seu trabalho; é descobrir onde sua explicação ainda precisa melhorar.`,
+        `Anote os testes. Uma lista de exemplos torna possível verificar se uma alteração resolveu o problema sem quebrar algo que já funcionava.`
+      ] },
+      { heading: 'O que levar para o programa desktop', paragraphs: [
+        `No Python, você verá mensagens de erro e poderá usar a saída do programa para observar valores. Leia a mensagem, encontre a linha indicada e compare o comportamento com o objetivo. Não ignore um erro porque ele parece assustador: ele é uma pista produzida pelo próprio programa.`,
+        `A habilidade de depurar cresce com prática. Você não precisa acertar tudo na primeira tentativa; precisa aprender a investigar de forma cada vez mais organizada.`
+      ] }
+    ]
+  }
+];
+
 function current() {
   const module = modules[state.module] || modules[0];
   const exercise = module.exercises[state.exercise] || module.exercises[0];
@@ -653,7 +850,7 @@ function load() {
   $('exercise-prompt').innerHTML = exercise.prompt;
   $('thinking-tip').textContent = exercise.tip;
   editor.value = exercise.starter || '';
-  renderReading(courseReadings[state.module] || courseReadings[0]);
+  renderReading(longReadings[state.module] || longReadings[0]);
   renderDetails(module.details);
   resetFeedback();
   save();
