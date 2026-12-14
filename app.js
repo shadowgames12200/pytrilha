@@ -1,54 +1,545 @@
-const modules=[{title:'Pensamento lógico',meta:'3 exercícios',lesson:'Pensar como um computador',lead:'Vamos começar pelo jeito de pensar antes do código. Um computador é rápido, mas não entende uma intenção vaga. Ele precisa receber instruções claras, em uma ordem que possa seguir.',concept:'Algoritmo: uma sequência de passos',text:'Um algoritmo é uma sequência finita de passos para resolver um problema. Pense em uma receita: ela lista os ingredientes, explica a ordem e define quando a tarefa terminou. Em programação, fazemos a mesma coisa, mas escrevendo instruções que o computador consegue interpretar.',example:'<span class="code-comment"># preparar um sanduíche</span><br><span class="line-no">01</span> pegar_pão()<br><span class="line-no">02</span> adicionar_recheio()<br><span class="line-no">03</span> fechar_pão()',goal:'Aprender a transformar uma tarefa do cotidiano em passos claros, verificáveis e ordenados.',exercises:[{title:'Organize os passos',prompt:'Escreva três instruções, uma por linha, para preparar um copo de água. Use verbos no infinitivo, como <code>pegar_copo()</code>.',tip:'Escreva o passo inicial, depois o que muda no copo e, por fim, como a tarefa termina. Se uma pessoa não conseguir repetir sua sequência, falta um detalhe.',starter:'',check(code){const lines=code.split(/\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<3)return {type:'error',title:'Ainda faltam passos',sub:'Seu algoritmo precisa de pelo menos três instruções.',body:'Pense na sequência completa: primeiro você pega algo, depois usa ou transforma, e por fim termina a ação.'};if(!lines.some(x=>/pegar|copo/i.test(x)))return {type:'error',title:'A sequência começou diferente',sub:'A lógica está próxima, mas falta indicar o objeto inicial.',body:'Tente começar com uma ação que prepare o cenário, como <code>pegar_copo()</code>.'};return {type:'success',title:'Boa sequência!',sub:'Você transformou uma tarefa em instruções claras.',body:'Esse é o primeiro passo do pensamento computacional: dividir um problema grande em partes menores.'};},hints:['Comece pelo objeto que você precisa usar.','Depois, pense no que fazer com a água.','Uma solução possível começa com pegar_copo().']},{title:'Nomeie suas ideias',prompt:'Crie uma variável chamada <code>nome</code> e guarde nela o seu nome. Depois, mostre o valor com <code>print()</code>.',tip:'imagine uma caixinha: o nome fica do lado de fora e o valor fica dentro.',starter:'# escreva seu código aqui\\n',check(code){if(!/nome\\s*=/.test(code))return {type:'error',title:'A variável ainda não apareceu',sub:'Seu código precisa criar uma variável chamada nome.',body:'Use o operador <code>=</code> para guardar um valor: <code>nome = "..."</code>.'};if(!/print\\s*\\(.*nome.*\\)/.test(code))return {type:'error',title:'O valor não foi mostrado',sub:'Você criou a variável, mas ainda falta exibi-la.',body:'Passe a variável para a função <code>print()</code>.'};return {type:'success',title:'Variável criada!',sub:'Você guardou e recuperou um valor.',body:'Variáveis tornam seu programa flexível: o nome pode mudar sem reescrever todas as instruções.'};},hints:['A atribuição em Python usa nome = valor.','Textos precisam ficar entre aspas.','Finalize com print(nome).']},{title:'Decida com condições',prompt:'Complete um programa que mostre “pode entrar” quando <code>idade</code> for maior ou igual a 18.',tip:'separe a pergunta, os dois-pontos e a instrução que deve ficar recuada dentro do bloco.',starter:'idade = 18\\n\\n# escreva sua condição\\n',check(code){if(!/if\\s+idade\\s*>=\\s*18\\s*:/.test(code))return {type:'error',title:'A condição não está completa',sub:'Use if, compare idade com 18 e finalize com dois-pontos.',body:'O formato esperado começa assim: <code>if idade >= 18:</code>.'};if(!/print\\s*\\(.*pode entrar.*\\)/i.test(code))return {type:'error',title:'Falta a mensagem',sub:'A decisão existe, mas ainda não mostra o resultado pedido.',body:'Dentro do bloco indentado, use <code>print("pode entrar")</code>.'};return {type:'success',title:'Decisão correta!',sub:'Seu programa escolhe um caminho com base em uma condição.',body:'Condições são como bifurcações: elas permitem que o programa reaja aos dados.'};},hints:['Use a palavra-chave if.','A comparação pedida é idade >= 18.','Tudo dentro do if precisa estar indentado.']} ]},{title:'Variáveis',meta:'4 exercícios',lesson:'Guardar informação',lead:'Variáveis permitem guardar informações e usar essas informações depois. Vamos entender o nome, o valor e o sinal que liga os dois.',concept:'Variável é uma caixinha com nome',text:'Imagine uma caixinha escrita “pontos”. Dentro dela, colocamos 10. Em Python, usamos o sinal = para guardar algo na caixinha.',example:'<span class="code-comment"># uma etiqueta para um dado</span><br><span class="line-no">01</span> pontos = 10<br><span class="line-no">02</span> pontos = pontos + 5',goal:'Guardar, transformar e reutilizar informações.',exercises:[]},{title:'Condições',meta:'4 exercícios',lesson:'Fazer escolhas',lead:'Programas precisam tomar decisões. Nesta aula, você vai aprender a escrever uma pergunta, indicar o caminho escolhido quando a resposta for verdadeira e respeitar a indentação do bloco.',concept:'Condição: uma pergunta que orienta o programa',text:'Condição: uma pergunta que orienta o programa que pode ter duas respostas: sim ou não. O programa faz uma coisa quando a resposta é sim.',example:'<span class="line-no">01</span> if chuva:<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;levar_guarda_chuva()',goal:'Traduzir decisões do dia a dia para código.',exercises:[]},{title:'Repetições',meta:'4 exercícios',lesson:'Automatizar tarefas',lead:'Repetições aparecem quando uma tarefa segue o mesmo padrão várias vezes. Em vez de copiar a mesma linha, usamos um loop e explicamos quantas vezes ou até quando ele deve continuar.',concept:'Repetição: escrever uma vez, executar várias',text:'Com for e range(), dizemos ao Python quantas passagens fazer. A variável do loop recebe um valor a cada passagem, e o bloco indentado roda novamente. Isso reduz repetição e deixa o padrão explícito.',example:'<span class="line-no">01</span> for numero in range(3):<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;print(numero)',goal:'Entender o bloco repetido, a sequência percorrida e o momento em que a repetição termina.',exercises:[]},{title:'Funções',meta:'3 exercícios',lesson:'Criar suas próprias ferramentas',lead:'Funções organizam o programa em partes com nome. Você define uma vez o que a função faz, pode receber dados pelos parâmetros e pode devolver um resultado com return.',concept:'Função: uma parte reutilizável do programa',text:'A definição começa com def, recebe um nome e termina com dois-pontos. As linhas indentadas formam o corpo. Quando chamamos a função, Python executa esse corpo; com return, ele entrega um valor para quem chamou.',example:'<span class="line-no">01</span> def saudar(nome):<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;return f"Olá, {nome}!"',goal:'Separar responsabilidades e criar ferramentas que recebem dados, processam algo e devolvem um resultado.',exercises:[]}];
-const basicExercises=[
- {title:'Guarde uma pontuação',prompt:'Crie uma variável chamada <code>pontos</code> com o valor <code>10</code>. Depois, mostre essa variável com <code>print(pontos)</code>.',tip:'primeiro guarde o número; depois mostre o nome da caixinha.',starter:'# escreva seu código aqui\n',check(code){if(!/pontos\s*=\s*10/.test(code))return {type:'error',title:'Ainda falta guardar o valor',sub:'Crie pontos e atribua 10 a ele.',body:'A primeira linha pode ser <code>pontos = 10</code>. À esquerda fica o nome; à direita, o valor.'};if(!/print\s*\(\s*pontos\s*\)/.test(code))return {type:'error',title:'A caixinha não foi aberta',sub:'Você guardou o valor, mas não mostrou seu conteúdo.',body:'Use <code>print(pontos)</code> para pedir que Python mostre o valor guardado.'};return {type:'success',title:'Você guardou um valor!',sub:'A variável foi criada e usada.',body:'Agora você já sabe separar guardar uma informação de usar uma informação.'};},hints:['O nome da variável é pontos.','Use pontos = 10.','A segunda instrução é print(pontos).']},
- {title:'Faça uma pergunta',prompt:'Complete o código para mostrar <code>maior de idade</code> quando <code>idade</code> for pelo menos 18.',tip:'a pergunta vem depois de if; a mensagem fica recuada.',starter:'idade = 18\n\n# escreva sua condição\n',check(code){if(!/if\s+idade\s*>=\s*18\s*:/.test(code))return {type:'error',title:'A pergunta ainda não está certa',sub:'Compare idade com 18 usando if e >=.',body:'O começo esperado é <code>if idade >= 18:</code>. Os dois-pontos são obrigatórios.'};if(!/print\s*\(.*maior de idade.*\)/i.test(code))return {type:'error',title:'Falta o caminho escolhido',sub:'Dentro da condição, mostre a mensagem pedida.',body:'Recuada abaixo do if, escreva <code>print("maior de idade")</code>.'};return {type:'success',title:'Condição funcionando!',sub:'O programa tomou uma decisão.',body:'A linha só será executada quando a comparação for verdadeira.'};},hints:['Use if para iniciar a decisão.','A comparação é idade >= 18.','A linha print deve ficar recuada.']},
- {title:'Repita uma mensagem',prompt:'Use um <code>for</code> com <code>range(3)</code> para mostrar “oi” três vezes.',tip:'o bloco dentro do for é a parte que será repetida.',starter:'# escreva seu código aqui\n',check(code){if(!/for\s+\w+\s+in\s+range\s*\(\s*3\s*\)\s*:/.test(code))return {type:'error',title:'O loop ainda não está completo',sub:'Use for, in, range(3) e dois-pontos.',body:'Um formato possível é <code>for numero in range(3):</code>.'};if(!/print\s*\(.*oi.*\)/i.test(code))return {type:'error',title:'Falta a ação repetida',sub:'O loop existe, mas ainda não manda mostrar a mensagem.',body:'Coloque <code>print("oi")</code> dentro do bloco recuado.'};return {type:'success',title:'Repetição funcionando!',sub:'Uma instrução será executada três vezes.',body:'O recuo mostra ao Python qual linha pertence ao loop.'};},hints:['Comece com for.','Use range(3) para três repetições.','Indente print("oi") para dentro do loop.']},
- {title:'Crie uma função',prompt:'Defina uma função chamada <code>saudar</code> que mostre “Olá!” quando for chamada.',tip:'def cria a ferramenta; depois você precisa chamá-la.',starter:'# defina sua função aqui\n',check(code){if(!/def\s+saudar\s*\(\s*\)\s*:/.test(code))return {type:'error',title:'A ferramenta ainda não foi definida',sub:'Comece com def saudar():',body:'Depois dos dois-pontos, coloque o corpo da função em uma linha recuada.'};if(!/print\s*\(.*(?:olá|ola).*\)/i.test(code))return {type:'error',title:'A função não tem uma ação',sub:'Dentro dela, mostre a saudação.',body:'Use <code>print("Olá!")</code> no corpo recuado.'};if(!/saudar\s*\(\s*\)/.test(code.replace(/def\s+saudar\s*\(\s*\)\s*:/,'')))return {type:'error',title:'A função não foi chamada',sub:'Definir uma função não a executa automaticamente.',body:'Depois da definição, escreva <code>saudar()</code> sem recuo.'};return {type:'success',title:'Sua primeira ferramenta!',sub:'Você definiu e chamou uma função.',body:'Funções ajudam a organizar o programa e reutilizar comportamentos.'};},hints:['Use def para definir.','O corpo precisa estar recuado.','No final, escreva saudar() para chamar.']}
+const modules = [
+  {
+    title: 'Pensamento computacional',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Transformar problemas em passos claros',
+    lead: 'Antes de escrever código, você precisa aprender a observar um problema, separar suas partes e explicar uma solução de um jeito que outra pessoa consiga repetir.',
+    concept: 'Um algoritmo é uma sequência que leva a um resultado',
+    text: 'Um computador é muito rápido, mas não adivinha intenções. Ele precisa receber instruções claras, em uma ordem que possa seguir. É por isso que programar começa antes da linguagem: começa quando transformamos uma ideia em passos observáveis.',
+    example: '<span class="code-comment"># preparar um sanduíche</span><br><span class="line-no">01</span> PEGAR pão e recheio<br><span class="line-no">02</span> MONTAR o sanduíche<br><span class="line-no">03</span> SERVIR o resultado',
+    goal: 'Aprender a transformar uma tarefa do cotidiano em passos claros, verificáveis e ordenados.',
+    details: {
+      intro: 'Um problema parece grande quando olhamos para ele inteiro. Nesta aula, vamos diminuir o problema até cada parte ficar fácil de explicar.',
+      whatTitle: 'Pensar como programador é tornar o problema observável',
+      what: 'Pensamento computacional não é pensar como uma máquina. É aprender a olhar para uma situação, descobrir quais informações importam e dividir a solução em passos que podem ser conferidos um por um. Uma receita, um trajeto e um programa podem ser descritos dessa maneira.',
+      why: 'Uma frase como “faça um sanduíche” é compreensível para uma pessoa, mas deixa muitas decisões escondidas. Qual pão? Qual recheio? Em que ordem? Ao explicitar as etapas, você reduz a confusão e cria uma solução que pode ser repetida, ensinada e melhorada.',
+      stepsTitle: 'Do problema até uma sequência testável',
+      steps: [
+        'Defina o objetivo: diga qual resultado você quer alcançar, sem ainda escolher a linguagem.',
+        'Observe o ponto de partida: descubra quais materiais, informações ou condições já existem.',
+        'Quebre a tarefa: transforme a ação grande em pequenas ações que possam ser feitas ou verificadas.',
+        'Coloque as ações em ordem: pergunte o que precisa acontecer antes de cada etapa seguinte.',
+        'Faça um teste de mesa: imagine alguém seguindo seus passos e veja se alguma instrução ficou vaga ou faltando.'
+      ],
+      mistakes: [
+        'Pular uma etapa porque ela parece óbvia para você, mas não para quem está seguindo a sequência.',
+        'Misturar o objetivo com a solução e começar a escrever detalhes antes de entender o problema.',
+        'Não dizer quando a tarefa termina, deixando o algoritmo sem um resultado verificável.'
+      ],
+      bridgeTitle: 'A ponte para o código começa aqui',
+      python: 'Mais tarde, cada passo poderá virar uma instrução em Python. Mas a sintaxe só ajuda depois que você sabe qual sequência quer construir. Um código bem escrito não conserta uma ideia que ainda está confusa.',
+      check: 'Você entendeu quando consegue explicar o começo, o meio e o fim de uma tarefa e testar sua sequência com um exemplo.'
+    },
+    exercises: [
+      {
+        title: 'Monte uma sequência',
+        prompt: 'Escreva, em três linhas, os passos para escovar os dentes. Use frases simples, sem código.',
+        tip: 'uma sequência tem começo, meio e fim.',
+        starter: '1.\n2.\n3.\n',
+        check(code) {
+          const lines = code.split(/\n/).map(x => x.trim()).filter(Boolean);
+          if (lines.length < 3) return { type: 'error', title: 'A sequência está curta', sub: 'Uma tarefa precisa de pelo menos três passos claros.', body: 'Pense no começo, na ação principal e no encerramento. Escreva uma ação em cada linha.' };
+          return { type: 'success', title: 'Sequência organizada!', sub: 'Você descreveu um algoritmo do cotidiano.', body: 'Você acabou de praticar a base do pensamento computacional: tornar uma solução clara o bastante para outra pessoa seguir.' };
+        },
+        hints: ['O que você precisa pegar ou preparar primeiro?', 'Qual é a ação principal?', 'Como você sabe que terminou?']
+      }
+    ]
+  },
+  {
+    title: 'Variáveis e informações',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Dar nomes para guardar ideias',
+    lead: 'Programas precisam lembrar informações. Nesta aula, você vai entender por que damos nomes aos dados, como esses valores mudam e como escolher nomes que expliquem o raciocínio.',
+    concept: 'Uma variável é um nome que aponta para um valor',
+    text: 'Imagine uma caixa com a etiqueta “pontos”. Dentro dela, guardamos 10. Depois, podemos consultar o que está dentro ou trocar o valor. A etiqueta é o nome da variável; o conteúdo é o valor guardado.',
+    example: '<span class="code-comment"># guardar, consultar e atualizar</span><br><span class="line-no">01</span> GUARDAR pontos = 10<br><span class="line-no">02</span> MOSTRAR pontos<br><span class="line-no">03</span> ATUALIZAR pontos para 15',
+    goal: 'Aprender a nomear, guardar, consultar e atualizar informações.',
+    details: {
+      intro: 'Sempre que uma solução precisa lembrar algo, ela precisa de um lugar para guardar essa informação. O nome transforma um valor solto em uma ideia que podemos usar.',
+      whatTitle: 'Uma variável dá identidade a uma informação',
+      what: 'Uma variável é uma associação entre um nome e um valor. O valor pode ser um número, um texto, uma resposta ou qualquer dado que faça parte do problema. O nome funciona como uma etiqueta que permite encontrar essa informação depois.',
+      why: 'Sem variáveis, você teria de repetir os valores diretamente em todas as instruções. Com elas, o programa fica mais fácil de ler e de mudar: se a pontuação passar de 10 para 15, você altera o valor guardado e continua usando o mesmo nome.',
+      stepsTitle: 'Como transformar uma informação em variável',
+      steps: [
+        'Descubra o que precisa ser lembrado: pode ser um nome, uma idade, uma quantidade ou um resultado.',
+        'Escolha um nome específico: prefira palavras que expliquem o conteúdo, como pontos, idade ou total.',
+        'Guarde um valor nesse nome: essa ação é chamada de atribuição, porque liga o nome ao valor.',
+        'Use a variável em outra etapa: ler o nome significa recuperar o valor para mostrar, comparar ou calcular.',
+        'Atualize quando necessário: uma variável pode receber um novo valor durante a execução do programa.'
+      ],
+      mistakes: [
+        'Escolher nomes genéricos como coisa ou x quando um nome mais claro explicaria a intenção.',
+        'Confundir guardar um valor com comparar dois valores; são ações diferentes no raciocínio.',
+        'Esquecer que o valor atual pode mudar e continuar imaginando que a variável guarda sempre o primeiro valor.'
+      ],
+      bridgeTitle: 'A mesma ideia aparece em Python',
+      python: 'Em Python, a ideia de guardar aparece em uma linha como pontos = 10. O importante agora não é decorar o símbolo, mas entender que existe um nome, um valor e uma ação de guardar.',
+      check: 'Você entendeu quando consegue dizer qual é o nome de uma informação, qual valor está guardado e em que momento esse valor pode mudar.'
+    },
+    exercises: [
+      {
+        title: 'Guarde uma informação',
+        prompt: 'Escreva em pseudocódigo duas linhas: uma para guardar 10 em pontos e outra para mostrar pontos.',
+        tip: 'uma variável é um nome que guarda um valor.',
+        starter: 'GUARDAR pontos = 10\nMOSTRAR\n',
+        check(code) {
+          if (!/pontos\s*=\s*10/i.test(code)) return { type: 'error', title: 'O valor ainda não foi guardado', sub: 'Use o nome pontos e o valor 10.', body: 'Uma forma de representar isso é: <code>GUARDAR pontos = 10</code>. O nome identifica a informação e 10 é o valor inicial.' };
+          if (!/mostrar.*pontos/i.test(code)) return { type: 'error', title: 'Falta usar a informação', sub: 'Depois de guardar, mostre o conteúdo de pontos.', body: 'Escreva uma segunda instrução que diga para mostrar pontos. Guardar e usar são duas etapas diferentes.' };
+          return { type: 'success', title: 'Informação guardada!', sub: 'Você separou guardar de mostrar.', body: 'Esse raciocínio será usado depois em qualquer linguagem, inclusive Python: primeiro damos um nome ao dado, depois decidimos o que fazer com ele.' };
+        },
+        hints: ['Escolha um nome para a informação.', 'Guarde o número 10 nesse nome.', 'Na segunda linha, mostre o nome pontos.']
+      }
+    ]
+  },
+  {
+    title: 'Condições e decisões',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Escolher um caminho',
+    lead: 'Um programa não precisa fazer exatamente a mesma coisa o tempo todo. Ele pode observar uma situação e escolher o próximo passo de acordo com a resposta.',
+    concept: 'Uma condição é uma pergunta com caminhos diferentes',
+    text: 'Uma condição verifica uma pergunta que pode ser verdadeira ou falsa. Se a resposta for sim, o programa segue um caminho; se for não, ele pode seguir outro. A decisão depende dos dados que o programa recebeu.',
+    example: '<span class="code-comment"># decidir usando uma informação</span><br><span class="line-no">01</span> SE idade &gt;= 18 ENTÃO<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "pode entrar"<br><span class="line-no">03</span> SENÃO<br><span class="line-no">04</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "não pode entrar"',
+    goal: 'Traduzir decisões do dia a dia para perguntas, caminhos e resultados.',
+    details: {
+      intro: 'Decidir em programação é fazer uma pergunta objetiva e planejar o que acontece em cada resposta importante. Vamos aprender a enxergar as bifurcações antes da sintaxe.',
+      whatTitle: 'Uma decisão é uma bifurcação no caminho',
+      what: 'Uma condição compara ou verifica alguma coisa: a idade é suficiente? Está chovendo? A senha está correta? O resultado costuma ser verdadeiro ou falso. A partir dele, o algoritmo escolhe quais instruções devem ser executadas.',
+      why: 'Sem condições, um programa trataria todas as pessoas e situações da mesma forma. As decisões permitem que uma solução reaja ao mundo real e escolha uma resposta adequada para cada caso.',
+      stepsTitle: 'Como montar uma decisão completa',
+      steps: [
+        'Diga qual situação precisa ser verificada, usando uma pergunta que possa ser respondida.',
+        'Escolha os dados usados na pergunta, como idade, nota, quantidade ou estado de uma tarefa.',
+        'Defina o caminho verdadeiro: explique o que acontece quando a resposta é sim.',
+        'Defina o caminho alternativo: pense no que acontece quando a resposta é não, se esse caso for importante.',
+        'Teste exemplos dos dois lados, incluindo um valor no limite, para confirmar que a decisão está correta.'
+      ],
+      mistakes: [
+        'Escrever uma pergunta vaga que não pode ser respondida com os dados disponíveis.',
+        'Inverter maior e menor ou esquecer o caso de igualdade quando ele faz diferença.',
+        'Planejar apenas o caminho do sim e deixar o programa sem orientação quando a resposta for não.'
+      ],
+      bridgeTitle: 'A decisão vira if e else',
+      python: 'Em Python, uma decisão costuma começar com if e pode ter um caminho alternativo com else. A indentação mostra quais instruções pertencem a cada caminho; a ideia lógica vem antes das palavras.',
+      check: 'Você entendeu quando consegue listar a pergunta, a resposta para sim e o que deve acontecer quando a resposta for não.'
+    },
+    exercises: [
+      {
+        title: 'Escolha um caminho',
+        prompt: 'Escreva um pseudocódigo que diga: se idade for maior ou igual a 18, mostrar “pode entrar”; caso contrário, mostrar “não pode entrar”.',
+        tip: 'uma condição é uma pergunta que pode ter sim ou não.',
+        starter: 'SE idade >= 18 ENTÃO\n    \nSENÃO\n    \n',
+        check(code) {
+          if (!/se\s+idade\s*>=\s*18/i.test(code)) return { type: 'error', title: 'A pergunta está faltando', sub: 'Comece comparando idade com 18.', body: 'Use uma estrutura como <code>SE idade >= 18 ENTÃO</code>. A pergunta precisa deixar claro o limite.' };
+          if (!/senão/i.test(code)) return { type: 'error', title: 'Falta o segundo caminho', sub: 'Quando a resposta for não, o programa também precisa saber o que fazer.', body: 'Adicione <code>SENÃO</code> e uma mensagem diferente. Uma decisão completa não esquece o outro caminho.' };
+          return { type: 'success', title: 'Dois caminhos definidos!', sub: 'Seu algoritmo sabe reagir a sim e não.', body: 'Em Python, essa ideia será escrita com if e else. Você já resolveu a parte mais importante: decidir quais são os caminhos.' };
+        },
+        hints: ['Escreva a pergunta usando idade >= 18.', 'Crie o caminho da resposta sim.', 'Use SENÃO para a resposta não.']
+      }
+    ]
+  },
+  {
+    title: 'Repetições e padrões',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Descrever uma ação que volta',
+    lead: 'Quando a mesma ação aparece várias vezes, copiar a instrução torna a solução cansativa e aumenta a chance de erro. Repetições permitem descrever o padrão uma vez.',
+    concept: 'Uma repetição escreve uma ideia e executa várias vezes',
+    text: 'Um loop precisa de duas coisas: a ação que será repetida e uma regra para saber quantas vezes ou até quando continuar. O bloco repetido deve ser claro para não virar uma repetição sem fim.',
+    example: '<span class="code-comment"># uma instrução, três execuções</span><br><span class="line-no">01</span> REPETIR 3 VEZES<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "olá"<br><span class="line-no">03</span> FIM DA REPETIÇÃO',
+    goal: 'Reconhecer padrões, controlar a quantidade de repetições e evitar copiar instruções.',
+    details: {
+      intro: 'Repetir não significa fazer tudo sem pensar. Significa encontrar o padrão, escrever a ação uma vez e explicar ao algoritmo quando o trabalho termina.',
+      whatTitle: 'Um loop é uma instrução que volta ao mesmo ponto',
+      what: 'Uma repetição reúne uma ação e uma regra de continuidade. A ação pode ser mostrar uma mensagem, visitar itens de uma lista ou atualizar uma contagem. A regra pode dizer “três vezes” ou “enquanto esta condição for verdadeira”.',
+      why: 'Copiar a mesma instrução muitas vezes deixa o código longo e frágil. Se você precisar mudar a mensagem, teria de procurar várias cópias. Ao descrever o padrão uma vez, a solução fica menor, mais fácil de testar e mais fácil de alterar.',
+      stepsTitle: 'Como planejar uma repetição segura',
+      steps: [
+        'Encontre a ação que se repete e escreva-a com clareza, sem misturar outras tarefas.',
+        'Escolha a regra de parada: uma quantidade, o fim de uma coleção ou uma condição que mudará.',
+        'Imagine a primeira execução e observe quais dados estão disponíveis naquele momento.',
+        'Imagine a última execução e confirme que o algoritmo realmente chegará ao fim.',
+        'Verifique o caso de zero repetições e os limites, porque muitos erros aparecem nas bordas.'
+      ],
+      mistakes: [
+        'Contar uma execução a mais ou a menos por não definir com clareza onde a repetição começa.',
+        'Criar uma condição que nunca muda e fazer o algoritmo continuar sem fim.',
+        'Colocar no bloco repetido uma ação que deveria acontecer apenas uma vez, como uma mensagem final.'
+      ],
+      bridgeTitle: 'O padrão vira for ou while',
+      python: 'Em Python, for costuma representar uma quantidade ou sequência conhecida, enquanto while continua enquanto uma condição for verdadeira. Antes de escolher a palavra, explique qual é a regra de parada.',
+      check: 'Você entendeu quando consegue apontar a ação repetida, a quantidade ou condição e o momento exato em que o loop termina.'
+    },
+    exercises: [
+      {
+        title: 'Repita sem copiar',
+        prompt: 'Escreva um pseudocódigo para mostrar “olá” três vezes sem escrever a palavra três vezes.',
+        tip: 'repetições descrevem quantas vezes uma ação acontece.',
+        starter: 'REPETIR 3 VEZES\n    ',
+        check(code) {
+          if (!/repetir\s+3\s+vezes/i.test(code)) return { type: 'error', title: 'A quantidade não apareceu', sub: 'Diga ao algoritmo quantas repetições fazer.', body: 'Comece com <code>REPETIR 3 VEZES</code>. A quantidade faz parte da regra de parada.' };
+          if (!/mostrar.*olá|mostrar.*ola/i.test(code)) return { type: 'error', title: 'Falta a ação repetida', sub: 'Dentro da repetição, diga o que será mostrado.', body: 'Abaixo da repetição, escreva <code>MOSTRAR "olá"</code>. A ação fica uma vez, não três.' };
+          return { type: 'success', title: 'Repetição planejada!', sub: 'Você escreveu a ação uma vez e pediu três execuções.', body: 'Esse padrão evita copiar e colar e será escrito com for no Python.' };
+        },
+        hints: ['Comece dizendo REPETIR 3 VEZES.', 'A ação precisa ficar abaixo e recuada.', 'A ação é MOSTRAR "olá".']
+      }
+    ]
+  },
+  {
+    title: 'Funções e organização',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Criar ferramentas com nome',
+    lead: 'Funções ajudam a transformar um programa grande em ferramentas menores. Você dá um nome a um conjunto de passos e pode reutilizá-lo sempre que precisar.',
+    concept: 'Uma função é uma ferramenta reutilizável',
+    text: 'Uma função reúne uma responsabilidade. Ela pode receber informações, executar passos e devolver um resultado. Definir a ferramenta é diferente de chamá-la: primeiro você ensina, depois pede para usar.',
+    example: '<span class="code-comment"># definir e usar uma ferramenta</span><br><span class="line-no">01</span> DEFINIR saudar<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "Olá"<br><span class="line-no">03</span> CHAMAR saudar',
+    goal: 'Dividir responsabilidades e criar ferramentas que possam ser chamadas novamente.',
+    details: {
+      intro: 'Uma função é como uma ferramenta com etiqueta. Quando o programa precisa daquela tarefa, ele chama a ferramenta pelo nome em vez de repetir todos os passos.',
+      whatTitle: 'Funções dão nome a uma responsabilidade',
+      what: 'Uma função é um conjunto de instruções reunido para realizar uma tarefa. O nome explica o que ela faz. Algumas funções recebem dados de entrada, trabalham com eles e devolvem uma resposta; outras apenas executam uma ação.',
+      why: 'Sem funções, um arquivo grande mistura todos os detalhes em uma sequência difícil de acompanhar. Ao separar responsabilidades, você consegue entender, testar e modificar cada parte sem precisar reexaminar o programa inteiro.',
+      stepsTitle: 'Como desenhar uma boa função',
+      steps: [
+        'Escolha uma tarefa pequena e dê a ela um nome que descreva a ação, como calcular_total ou mostrar_menu.',
+        'Decida quais informações a ferramenta precisa receber e quais podem ser criadas dentro dela.',
+        'Organize o corpo em uma sequência curta, com uma responsabilidade principal.',
+        'Defina o resultado: a função vai mostrar algo, mudar uma informação ou devolver um valor?',
+        'Chame a função em um exemplo e confirme que o comportamento combinado realmente acontece.'
+      ],
+      mistakes: [
+        'Definir uma função e esquecer de chamá-la; ensinar a ferramenta não executa seus passos automaticamente.',
+        'Colocar responsabilidades demais na mesma função, criando uma ferramenta difícil de explicar.',
+        'Usar informações escondidas em vez de deixar claro o que entra e o que sai da função.'
+      ],
+      bridgeTitle: 'A ferramenta vira def no Python',
+      python: 'Em Python, uma função começa com def, pode receber parâmetros e pode usar return para devolver um resultado. A sintaxe muda, mas a ideia continua sendo: nomear, organizar e reutilizar uma responsabilidade.',
+      check: 'Você entendeu quando consegue separar a definição de uma ferramenta da chamada que pede para ela trabalhar.'
+    },
+    exercises: [
+      {
+        title: 'Crie uma ferramenta',
+        prompt: 'Escreva um pseudocódigo que defina uma ferramenta chamada saudar e depois a chame.',
+        tip: 'uma função dá nome a um conjunto de passos.',
+        starter: 'DEFINIR saudar\n    MOSTRAR "Olá"\n\nCHAMAR ',
+        check(code) {
+          if (!/definir\s+saudar/i.test(code)) return { type: 'error', title: 'A ferramenta não foi definida', sub: 'Dê um nome ao conjunto de passos.', body: 'Comece com <code>DEFINIR saudar</code>. Depois, coloque pelo menos uma ação dentro dela.' };
+          if (!/chamar\s+saudar/i.test(code)) return { type: 'error', title: 'Falta usar a ferramenta', sub: 'Definir não é o mesmo que executar.', body: 'Depois da definição, escreva <code>CHAMAR saudar</code>. A chamada deve acontecer fora da definição.' };
+          return { type: 'success', title: 'Ferramenta criada!', sub: 'Você separou definição e uso.', body: 'Em Python, essa ideia será escrita com def e uma chamada de função. A organização já está pronta.' };
+        },
+        hints: ['Escolha o nome saudar.', 'Coloque uma ação dentro da definição.', 'Depois escreva CHAMAR saudar.']
+      }
+    ]
+  },
+  {
+    title: 'Entrada e saída',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Entender o caminho dos dados',
+    lead: 'Todo programa conversa com alguma coisa: recebe informações, transforma essas informações e produz uma resposta. Enxergar esse caminho ajuda a planejar soluções completas.',
+    concept: 'Entrada, transformação e saída formam um fluxo',
+    text: 'A entrada é o que chega ao programa. A transformação é o trabalho feito com esses dados. A saída é o resultado que o programa mostra ou entrega. Separar as três partes evita esquecer uma etapa importante.',
+    example: '<span class="code-comment"># o caminho de uma informação</span><br><span class="line-no">01</span> RECEBER nome<br><span class="line-no">02</span> TRANSFORMAR mensagem<br><span class="line-no">03</span> MOSTRAR mensagem',
+    goal: 'Identificar o que entra, o que muda e o que sai de uma solução.',
+    details: {
+      intro: 'Antes de pensar em comandos, desenhe o caminho dos dados. Essa visão transforma um pedido vago em uma sequência de entrada, trabalho e resposta.',
+      whatTitle: 'Um programa é uma transformação de informações',
+      what: 'Entrada é qualquer informação que o programa recebe: uma resposta, um arquivo, um clique ou um dado já disponível. Transformação é o cálculo, a decisão ou a organização feita com essa informação. Saída é o resultado apresentado para alguém ou enviado para outro lugar.',
+      why: 'Muitos programas parecem complicados porque misturam leitura, cálculo e apresentação na mesma parte. Separar o fluxo ajuda a descobrir o que está faltando e permite testar cada etapa com exemplos simples.',
+      stepsTitle: 'Como mapear o fluxo de um programa',
+      steps: [
+        'Liste as entradas: quais dados são necessários para começar?',
+        'Descreva a transformação usando verbos, como somar, comparar, ordenar, filtrar ou converter.',
+        'Defina a saída: qual resposta será útil para a pessoa que iniciou o programa?',
+        'Verifique se a saída realmente depende das entradas e da transformação planejada.',
+        'Teste com valores fáceis de calcular e confira se o resultado faz sentido.'
+      ],
+      mistakes: [
+        'Tentar transformar um dado antes de explicar de onde ele veio.',
+        'Mostrar a entrada sem realizar o trabalho que o problema pediu.',
+        'Fazer o cálculo corretamente, mas esquecer de mostrar ou entregar o resultado.'
+      ],
+      bridgeTitle: 'Em Python, input e print participam do fluxo',
+      python: 'No programa desktop, você verá input() para receber texto e print() para mostrar uma saída. A conversão e o cálculo entram no meio do fluxo. Primeiro desenhe as três etapas; depois escolha os comandos.',
+      check: 'Você entendeu quando consegue apontar claramente o que entra, qual transformação acontece e qual resultado deve sair.'
+    },
+    exercises: [
+      {
+        title: 'Separe entrada e saída',
+        prompt: 'Escreva um pseudocódigo com três linhas: receber um nome, transformar a mensagem e mostrar a mensagem final.',
+        tip: 'todo programa recebe algo, transforma algo e mostra algo.',
+        starter: 'RECEBER nome\nTRANSFORMAR\nMOSTRAR\n',
+        check(code) {
+          if (!/receber.*nome/i.test(code)) return { type: 'error', title: 'A entrada ainda não foi definida', sub: 'Diga qual informação chega ao programa.', body: 'Comece com <code>RECEBER nome</code>. Sem entrada, o programa não sabe qual dado transformar.' };
+          if (!/transformar/i.test(code)) return { type: 'error', title: 'A transformação ficou faltando', sub: 'O programa precisa fazer algo com o nome.', body: 'Entre receber e mostrar, indique a ação que cria a mensagem final.' };
+          if (!/mostrar/i.test(code)) return { type: 'error', title: 'A saída ainda não apareceu', sub: 'Termine dizendo o que o programa deve mostrar.', body: 'A última etapa deve ser <code>MOSTRAR</code>. Uma solução precisa entregar um resultado observável.' };
+          return { type: 'success', title: 'Fluxo bem separado!', sub: 'Você identificou entrada, transformação e saída.', body: 'Essa divisão ajuda a planejar qualquer programa antes de escolher a linguagem.' };
+        },
+        hints: ['O programa precisa receber um nome.', 'Entre receber e mostrar existe uma transformação.', 'Termine com MOSTRAR.']
+      }
+    ]
+  },
+  {
+    title: 'Decomposição',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Quebrar problemas grandes',
+    lead: 'Problemas grandes ficam menos assustadores quando você encontra suas partes. Decompor é criar um mapa da solução antes de tentar resolver todos os detalhes.',
+    concept: 'Decomposição é dividir para conseguir entender',
+    text: 'Uma tarefa grande pode ser separada em subtarefas menores. Cada subtarefa deve ter um objetivo que conseguimos explicar, testar e depois combinar com as outras.',
+    example: '<span class="code-comment"># preparar um sanduíche em partes</span><br><span class="line-no">01</span> SEPARAR ingredientes<br><span class="line-no">02</span> MONTAR recheio e pão<br><span class="line-no">03</span> FINALIZAR e servir',
+    goal: 'Dividir problemas em partes menores que possam ser resolvidas e combinadas.',
+    details: {
+      intro: 'Quando você não sabe por onde começar, não precisa resolver tudo de uma vez. Primeiro construa um mapa com as partes principais e escolha uma parte para investigar.',
+      whatTitle: 'Decompor é trocar um problema por vários menores',
+      what: 'Decomposição é a prática de dividir uma tarefa complexa em subtarefas. Em vez de pensar “fazer um aplicativo”, você pode separar cadastro, validação, cálculo, armazenamento e apresentação. Cada parte passa a ter um objetivo mais fácil de explicar.',
+      why: 'Nosso raciocínio tem um limite de atenção. Se tentamos lembrar todos os detalhes ao mesmo tempo, esquecemos etapas e misturamos responsabilidades. Partes menores reduzem a carga mental e permitem testar o trabalho por etapas.',
+      stepsTitle: 'Como dividir sem perder o objetivo',
+      steps: [
+        'Escreva o resultado final que a solução precisa entregar.',
+        'Liste as grandes etapas necessárias, sem entrar ainda em detalhes de cada linha.',
+        'Pergunte qual informação cada etapa recebe e qual resultado ela produz.',
+        'Divida novamente apenas as partes que ainda estão grandes ou confusas.',
+        'Reuna as partes na ordem correta e verifique se todas contribuem para o objetivo.'
+      ],
+      mistakes: [
+        'Criar partes tão grandes que continuam sendo difíceis de explicar.',
+        'Dividir em detalhes aleatórios sem dizer como as partes se conectam.',
+        'Tentar resolver todos os detalhes antes de ter uma visão geral da solução.'
+      ],
+      bridgeTitle: 'A decomposição prepara funções e arquivos',
+      python: 'No desktop, as subtarefas poderão virar funções, blocos e até arquivos diferentes. A vantagem não vem de criar muitas partes, e sim de dar a cada parte uma responsabilidade clara.',
+      check: 'Você entendeu quando consegue explicar o problema final, listar suas partes e dizer como o resultado de uma parte ajuda a próxima.'
+    },
+    exercises: [
+      {
+        title: 'Quebre um problema',
+        prompt: 'Divida o problema “preparar um sanduíche” em três subtarefas menores. Escreva uma tarefa por linha.',
+        tip: 'um problema grande fica mais fácil quando viramos partes menores.',
+        starter: '1.\n2.\n3.\n',
+        check(code) {
+          const lines = code.split(/\n/).map(x => x.trim()).filter(Boolean);
+          if (lines.length < 3) return { type: 'error', title: 'Ainda faltam partes', sub: 'Escreva três subtarefas diferentes.', body: 'Pense em preparar, montar e finalizar. Cada linha deve representar uma parte que você consegue explicar.' };
+          return { type: 'success', title: 'Problema dividido!', sub: 'Você praticou decomposição.', body: 'Programadores usam essa técnica para transformar tarefas grandes em funções e etapas menores.' };
+        },
+        hints: ['Comece listando os ingredientes ou materiais.', 'Depois pense na montagem.', 'Finalize com a ação que encerra o preparo.']
+      }
+    ]
+  },
+  {
+    title: 'Depuração',
+    meta: '18 min · 1 desafio',
+    duration: '18 min',
+    lesson: 'Investigar e melhorar soluções',
+    lead: 'Errar faz parte de programar. Depurar não é adivinhar nem apagar tudo: é investigar o que aconteceu, comparar com o objetivo e corrigir uma hipótese por vez.',
+    concept: 'Depuração é descobrir por que a solução não bate com o objetivo',
+    text: 'Um erro pode estar na escrita, na execução ou na lógica. O caminho mais seguro é reproduzir o problema, observar os dados e testar uma mudança pequena. Assim você aprende com o erro em vez de apenas escondê-lo.',
+    example: '<span class="code-comment"># testar todos os caminhos</span><br><span class="line-no">01</span> TESTAR caso a &gt; b<br><span class="line-no">02</span> TESTAR caso b &gt; a<br><span class="line-no">03</span> TESTAR caso a = b',
+    goal: 'Encontrar o que falta em uma solução, explicar o erro e testar a correção.',
+    details: {
+      intro: 'Um erro é uma pista sobre a diferença entre o que você esperava e o que a solução fez. Vamos usar essa diferença para investigar com método.',
+      whatTitle: 'Depurar é fazer perguntas ao próprio programa',
+      what: 'Depuração é o processo de localizar e corrigir um problema. Primeiro você observa o comportamento real; depois compara com o comportamento esperado. O erro pode ser de sintaxe, de execução ou de lógica, mas todos podem ser investigados passo a passo.',
+      why: 'Tentar mudanças aleatórias pode até fazer um caso funcionar, mas não ensina por que funcionou e pode quebrar outro caso. Um processo organizado transforma o erro em informação e torna a correção mais confiável.',
+      stepsTitle: 'Um método simples para investigar erros',
+      steps: [
+        'Reproduza o problema com os mesmos dados e descreva o que aconteceu.',
+        'Compare o resultado real com o resultado que deveria aparecer.',
+        'Encontre o menor trecho ou etapa onde os dois começam a ser diferentes.',
+        'Formule uma hipótese: qual instrução ou caso pode explicar a diferença?',
+        'Faça uma mudança pequena, teste novamente e verifique também os outros caminhos.'
+      ],
+      mistakes: [
+        'Mudar várias partes ao mesmo tempo e depois não saber qual mudança resolveu ou criou o problema.',
+        'Testar apenas o caso feliz e ignorar limites, entradas vazias ou o caminho alternativo.',
+        'Ignorar a mensagem de erro e tentar corrigir pelo formato sem entender a causa.'
+      ],
+      bridgeTitle: 'Python também mostra pistas para depurar',
+      python: 'No desktop, você verá mensagens de erro, saída do programa e dicas graduais. Aprender a ler essas pistas é parte do Python: o objetivo não é nunca errar, mas aprender a localizar o erro mais rápido.',
+      check: 'Você entendeu quando consegue explicar o resultado esperado, apontar a diferença e testar uma correção sem mudar tudo ao mesmo tempo.'
+    },
+    exercises: [
+      {
+        title: 'Encontre e explique o erro',
+        prompt: 'Este algoritmo deveria mostrar o maior entre dois números, mas está incompleto: RECEBER a; RECEBER b; SE a > b ENTÃO MOSTRAR a. Escreva o que falta.',
+        tip: 'depurar é comparar o objetivo com todos os caminhos possíveis.',
+        starter: 'O erro é: \nA correção é: \n',
+        check(code) {
+          if (!/senão|b|caso contrário/i.test(code)) return { type: 'error', title: 'Um caminho ficou sem resposta', sub: 'O algoritmo só trata quando a é maior.', body: 'Pergunte: o que deve acontecer quando b for maior ou quando os valores forem iguais? A solução precisa explicar o outro caminho.' };
+          return { type: 'success', title: 'Erro encontrado!', sub: 'Você percebeu que uma decisão precisa cobrir o outro caminho.', body: 'Depurar não é apenas achar uma palavra errada; é verificar se o algoritmo atende a todos os casos.' };
+        },
+        hints: ['Teste mentalmente quando b for maior.', 'Existe um caminho para o caso contrário?', 'Explique que b precisa ser mostrado no outro caminho.']
+      }
+    ]
+  }
 ];
-modules[1].exercises=[basicExercises[0]];modules[2].exercises=[basicExercises[1]];modules[3].exercises=[basicExercises[2]];modules[4].exercises=[basicExercises[3]];
-const logicExercises=[
- {title:'Monte uma sequência',prompt:'Escreva, em três linhas, os passos para escovar os dentes. Use frases simples, sem código.',tip:'uma sequência tem começo, meio e fim.',starter:'1.\n2.\n3.\n',check(code){const lines=code.split(/\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<3)return {type:'error',title:'A sequência está curta',sub:'Uma tarefa precisa de pelo menos três passos claros.',body:'Pense no começo, na ação principal e no encerramento. Escreva uma ação em cada linha.'};return {type:'success',title:'Sequência organizada!',sub:'Você descreveu um algoritmo do cotidiano.',body:'Um algoritmo não precisa começar em Python. Ele começa quando você consegue explicar uma solução em uma ordem que outra pessoa pode seguir.'};},hints:['O que você precisa pegar primeiro?','Qual é a ação principal?','Como você sabe que terminou?']},
- {title:'Guarde uma informação',prompt:'Escreva em pseudocódigo duas linhas: uma para guardar 10 em pontos e outra para mostrar pontos.',tip:'uma variável é um nome que guarda um valor.',starter:'GUARDAR pontos = 10\nMOSTRAR\n',check(code){if(!/pontos\s*=\s*10/i.test(code))return {type:'error',title:'O valor ainda não foi guardado',sub:'Use o nome pontos e o valor 10.',body:'Uma forma de representar isso é: <code>GUARDAR pontos = 10</code>.'};if(!/mostrar.*pontos/i.test(code))return {type:'error',title:'Falta usar a informação',sub:'Depois de guardar, mostre o conteúdo de pontos.',body:'Escreva uma segunda instrução que diga para mostrar pontos.'};return {type:'success',title:'Informação guardada!',sub:'Você separou guardar de mostrar.',body:'Esse raciocínio será usado depois em qualquer linguagem, inclusive Python.'};},hints:['Escolha um nome para a informação.','Guarde o número 10 nesse nome.','Na segunda linha, mostre o nome pontos.']},
- {title:'Escolha um caminho',prompt:'Escreva um pseudocódigo que diga: se idade for maior ou igual a 18, mostrar “pode entrar”; caso contrário, mostrar “não pode entrar”.',tip:'uma condição é uma pergunta que pode ter sim ou não.',starter:'SE idade >= 18 ENTÃO\n    \nSENÃO\n    \n',check(code){if(!/se\s+idade\s*>=\s*18/i.test(code))return {type:'error',title:'A pergunta está faltando',sub:'Comece comparando idade com 18.',body:'Use uma estrutura como <code>SE idade >= 18 ENTÃO</code>.'};if(!/senão/i.test(code))return {type:'error',title:'Falta o segundo caminho',sub:'Quando a resposta for não, o programa também precisa saber o que fazer.',body:'Adicione <code>SENÃO</code> e uma mensagem diferente.'};return {type:'success',title:'Dois caminhos definidos!',sub:'Seu algoritmo sabe reagir a sim e não.',body:'Em Python, essa ideia será escrita com if e else.'};},hints:['Escreva a pergunta usando idade >= 18.','Crie o caminho da resposta sim.','Use SENÃO para a resposta não.']},
- {title:'Repita sem copiar',prompt:'Escreva um pseudocódigo para mostrar “olá” três vezes sem escrever a palavra três vezes.',tip:'repetições descrevem quantas vezes uma ação acontece.',starter:'REPETIR 3 VEZES\n    ',check(code){if(!/repetir\s+3\s+vezes/i.test(code))return {type:'error',title:'A quantidade não apareceu',sub:'Diga ao algoritmo quantas repetições fazer.',body:'Comece com <code>REPETIR 3 VEZES</code>.'};if(!/mostrar.*olá|mostrar.*ola/i.test(code))return {type:'error',title:'Falta a ação repetida',sub:'Dentro da repetição, diga o que será mostrado.',body:'Abaixo da repetição, escreva <code>MOSTRAR "olá"</code>.'};return {type:'success',title:'Repetição planejada!',sub:'Você escreveu a ação uma vez e pediu três execuções.',body:'Esse padrão evita copiar e colar e será escrito com for no Python.'};},hints:['Comece dizendo REPETIR 3 VEZES.','A ação precisa ficar abaixo e recuada.','A ação é MOSTRAR “olá”.']},
- {title:'Crie uma ferramenta',prompt:'Escreva um pseudocódigo que defina uma ferramenta chamada saudar e depois a chame.',tip:'uma função dá nome a um conjunto de passos.',starter:'DEFINIR saudar\n    MOSTRAR "Olá"\n\nCHAMAR ',check(code){if(!/definir\s+saudar/i.test(code))return {type:'error',title:'A ferramenta não foi definida',sub:'Dê um nome ao conjunto de passos.',body:'Comece com <code>DEFINIR saudar</code>.'};if(!/chamar\s+saudar/i.test(code))return {type:'error',title:'Falta usar a ferramenta',sub:'Definir não é o mesmo que executar.',body:'Depois da definição, escreva <code>CHAMAR saudar</code>.'};return {type:'success',title:'Ferramenta criada!',sub:'Você separou definição e uso.',body:'Em Python, essa ideia será escrita com def e uma chamada de função.'};},hints:['Escolha o nome saudar.','Coloque uma ação dentro da definição.','Depois escreva CHAMAR saudar.']}
-];
-const logicMeta=[
- ['Pensamento computacional','Transformar problemas em passos claros','Sequência: a ordem que uma solução precisa seguir','Algoritmos são instruções organizadas. Antes de escrever qualquer linguagem, precisamos saber qual solução queremos construir.','Um bom algoritmo tem começo, ações em uma ordem compreensível e um final.'],
- ['Variáveis e informações','Dar nomes para guardar ideias','Variáveis: nomes que guardam informações','Uma variável é um espaço com nome. Ela permite guardar um valor e usá-lo depois. O nome ajuda a explicar o que aquele valor representa.','Separar guardar de usar torna o raciocínio mais fácil de acompanhar.'],
- ['Condições e decisões','Escolher um caminho','Condição: uma pergunta com caminhos','Uma condição verifica uma pergunta. Se a resposta for sim, seguimos um caminho. Se for não, seguimos outro.','Toda decisão precisa dizer o que acontece nos dois casos importantes.'],
- ['Repetições e padrões','Descrever uma ação que volta','Repetição: uma ação que acontece várias vezes','Quando percebemos que a mesma ação se repete, podemos escrever a ideia uma vez e informar quantas vezes ela deve acontecer.','Repetições reduzem cópia e deixam o padrão visível.'],
- ['Funções e organização','Criar ferramentas com nome','Função: passos que podem ser reutilizados','Uma função reúne passos e recebe um nome. Depois, podemos chamá-la sempre que precisarmos daquele comportamento.','Dividir um problema em ferramentas menores facilita entender, testar e mudar a solução.']
-];
-logicExercises.push(
- {title:'Separe entrada e saída',prompt:'Escreva um pseudocódigo com três linhas: receber um nome, transformar a mensagem e mostrar a mensagem final.',tip:'todo programa recebe algo, transforma algo e mostra algo.',starter:'RECEBER nome\nTRANSFORMAR\nMOSTRAR\n',check(code){if(!/receber.*nome/i.test(code))return {type:'error',title:'A entrada ainda não foi definida',sub:'Diga qual informação chega ao programa.',body:'Comece com <code>RECEBER nome</code>.'};if(!/mostrar/i.test(code))return {type:'error',title:'A saída ainda não apareceu',sub:'Termine dizendo o que o programa deve mostrar.',body:'A última etapa deve ser <code>MOSTRAR</code>.'};return {type:'success',title:'Fluxo bem separado!',sub:'Você identificou entrada, transformação e saída.',body:'Essa divisão ajuda a planejar qualquer programa antes de escolher a linguagem.'};},hints:['O programa precisa receber um nome.','Entre receber e mostrar existe uma transformação.','Termine com MOSTRAR.']},
- {title:'Quebre um problema',prompt:'Divida o problema “preparar um sanduíche” em três subtarefas menores. Escreva uma tarefa por linha.',tip:'um problema grande fica mais fácil quando viramos partes menores.',starter:'1.\n2.\n3.\n',check(code){const lines=code.split(/\n/).map(x=>x.trim()).filter(Boolean);if(lines.length<3)return {type:'error',title:'Ainda faltam partes',sub:'Escreva três subtarefas diferentes.',body:'Pense em preparar, montar e finalizar. Cada linha deve representar uma parte.'};return {type:'success',title:'Problema dividido!',sub:'Você praticou decomposição.',body:'Programadores usam essa técnica para transformar tarefas grandes em funções e etapas menores.'};},hints:['Comece listando os ingredientes ou materiais.','Depois pense na montagem.','Finalize com a ação que encerra o preparo.']},
- {title:'Encontre e explique o erro',prompt:'Este algoritmo deveria mostrar o maior entre dois números, mas está incompleto: RECEBER a; RECEBER b; SE a > b ENTÃO MOSTRAR a. Escreva o que falta.',tip:'depurar é comparar o objetivo com todos os caminhos possíveis.',starter:'O erro é: \nA correção é: \n',check(code){if(!/senão|b|caso contrário/i.test(code))return {type:'error',title:'Um caminho ficou sem resposta',sub:'O algoritmo só trata quando a é maior.',body:'Pergunte: o que deve acontecer quando b for maior ou quando os valores forem iguais?'};return {type:'success',title:'Erro encontrado!',sub:'Você percebeu que uma decisão precisa cobrir o outro caminho.',body:'Depurar não é apenas achar uma palavra errada; é verificar se o algoritmo atende a todos os casos.'};},hints:['Teste mentalmente quando b for maior.','Existe um caminho para o caso contrário?','Explique que b precisa ser mostrado no outro caminho.']}
-);
-logicMeta.push(
- ['Entrada e saída','Entender o caminho dos dados','Entrada, transformação e saída','Todo programa recebe alguma informação, transforma essa informação e produz um resultado. Separar essas partes deixa o plano mais claro.','Aprender a identificar o que entra, o que muda e o que sai.'],
- ['Decomposição','Quebrar problemas grandes','Decomposição: dividir para entender','Uma tarefa grande pode ser dividida em subtarefas menores. Cada parte fica mais simples de explicar, testar e transformar em código.','Praticar a divisão de problemas em partes que conseguimos resolver.'],
- ['Depuração','Aprender com os erros','Depuração: investigar e melhorar','Um algoritmo pode estar escrito de forma organizada e ainda assim esquecer um caso. Depurar é testar caminhos, comparar com o objetivo e corrigir o raciocínio.','Encontrar o que falta em uma solução e explicar por que a correção funciona.']
-);
-modules.push({},{},{});
-modules.forEach((m,i)=>{const meta=logicMeta[i];m.title=meta[0];m.lesson=meta[1];m.concept=meta[2];m.text=meta[3];m.goal=meta[4];m.lead=i===0?'Antes de escrever código, aprenda a transformar um problema em passos claros.':`Nesta aula, vamos entender ${meta[2].toLowerCase()} sem depender de uma linguagem.`;m.exercises=[logicExercises[i]];m.meta='1 desafio guiado';m.example=[
-'<span class="code-comment"># uma sequência clara</span><br><span class="line-no">01</span> PEGAR ingredientes<br><span class="line-no">02</span> MISTURAR ingredientes<br><span class="line-no">03</span> SERVIR resultado',
-'<span class="code-comment"># guardar e usar</span><br><span class="line-no">01</span> GUARDAR pontos = 10<br><span class="line-no">02</span> MOSTRAR pontos',
-'<span class="code-comment"># escolher um caminho</span><br><span class="line-no">01</span> SE idade &gt;= 18<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "pode entrar"',
- '<span class="code-comment"># repetir um padrão</span><br><span class="line-no">01</span> REPETIR 3 VEZES<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "olá"',
- '<span class="code-comment"># criar uma ferramenta</span><br><span class="line-no">01</span> DEFINIR saudar<br><span class="line-no">02</span> &nbsp;&nbsp;&nbsp;&nbsp;MOSTRAR "Olá"',
- '<span class="code-comment"># fluxo de dados</span><br><span class="line-no">01</span> RECEBER nome<br><span class="line-no">02</span> TRANSFORMAR mensagem<br><span class="line-no">03</span> MOSTRAR mensagem',
- '<span class="code-comment"># dividir um problema</span><br><span class="line-no">01</span> separar tarefa<br><span class="line-no">02</span> resolver partes<br><span class="line-no">03</span> juntar resultado',
- '<span class="code-comment"># testar caminhos</span><br><span class="line-no">01</span> testar caso a &gt; b<br><span class="line-no">02</span> testar caso b &gt; a'][i];});
-const state={module:Number(localStorage.getItem('py-module')||0),exercise:Number(localStorage.getItem('py-exercise')||0),hints:Number(localStorage.getItem('py-hints')||0),done:JSON.parse(localStorage.getItem('py-done')||'[]')};
-const $=id=>document.getElementById(id);const editor=$('code-editor');
-function current(){const m=modules[state.module];return {m,e:m.exercises[state.exercise]||m.exercises[0]};}
-function save(){localStorage.setItem('py-module',state.module);localStorage.setItem('py-exercise',state.exercise);localStorage.setItem('py-hints',state.hints);localStorage.setItem('py-done',JSON.stringify(state.done));}
-function renderNav(){ $('module-list').innerHTML=modules.map((m,i)=>`<div class="module-item ${i===state.module?'active ':''}${state.done.includes(i)?'done':''}" data-module="${i}"><span class="module-num">${state.done.includes(i)?'✓':String(i+1).padStart(2,'0')}</span><div class="module-copy"><strong>${m.title}</strong><span>${m.meta}</span></div></div>`).join('');document.querySelectorAll('.module-item').forEach(x=>x.onclick=()=>{state.module=+x.dataset.module;state.exercise=0;state.hints=0;load();});}
-function load(){const {m,e}=current();renderNav();$('breadcrumb-module').textContent=`${String(state.module+1).padStart(2,'0')} · ${m.title}`;$('lesson-number').innerHTML=`AULA ${String(state.module+1).padStart(2,'0')} <span>•</span> 12 min`;$('lesson-title').textContent=m.lesson;$('lesson-lead').textContent=m.lead;$('concept-title').textContent=m.concept;$('concept-text').textContent=m.text;$('example-code').innerHTML=m.example;$('practice-goal').textContent=m.goal;$('exercise-count').textContent=`${String(state.exercise+1).padStart(2,'0')}/01`;$('exercise-title').textContent=e.title;$('exercise-prompt').innerHTML=e.prompt;$('thinking-tip').textContent=e.tip;editor.value=e.starter||'';state.hints=0;resetFeedback();save();}
-function resetFeedback(){const card=$('feedback-card');card.className='feedback-card';$('feedback-icon').textContent='i';$('feedback-title').textContent='Pronto para testar?';$('feedback-subtitle').textContent='Escreva sua resposta e execute quando quiser.';$('feedback-body').innerHTML='Você verá aqui o resultado da execução, o tipo de erro e uma orientação para melhorar.';$('hint-count').textContent='0/3';$('next-btn').disabled=true;}
-function run(){const {e}=current();const result=e.check(editor.value);const card=$('feedback-card');card.className='feedback-card '+result.type;$('feedback-icon').textContent=result.type==='success'?'✓':'!';$('feedback-title').textContent=result.title;$('feedback-subtitle').textContent=result.sub;$('feedback-body').innerHTML=result.body;$('next-btn').disabled=result.type!=='success';if(result.type==='success'){if(!state.done.includes(state.module))state.done.push(state.module);toast('Exercício concluído — progresso salvo');}save();renderNav();}
-function hint(){const {e}=current();if(state.hints>=3){toast('Você já desbloqueou todas as dicas deste exercício');return}state.hints++;const card=$('feedback-card');card.className='feedback-card hint';$('feedback-icon').textContent='?';$('feedback-title').textContent=`Dica ${state.hints} de 3`;$('feedback-subtitle').textContent='Use a pista, mas tente terminar sozinho.';$('feedback-body').innerHTML=`<strong style="color:#f2c94c">${e.hints[state.hints-1]}</strong>`;$('hint-count').textContent=`${state.hints}/3`;save();}
-function next(){const m=modules[state.module];if(state.exercise<m.exercises.length-1)state.exercise++;else{state.exercise=0;state.module=(state.module+1)%modules.length;}load();}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
-$('run-btn').onclick=run;$('hint-btn').onclick=hint;$('next-btn').onclick=next;$('reset-btn').onclick=()=>{editor.value=current().e.starter||'';resetFeedback()};editor.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}if(e.key==='Tab'){e.preventDefault();const s=editor.selectionStart;editor.value=editor.value.slice(0,s)+'  '+editor.value.slice(editor.selectionEnd);editor.selectionStart=editor.selectionEnd=s+2}});load();
+
+const state = {
+  module: Number(localStorage.getItem('py-module') || 0),
+  exercise: Number(localStorage.getItem('py-exercise') || 0),
+  hints: Number(localStorage.getItem('py-hints') || 0),
+  done: JSON.parse(localStorage.getItem('py-done') || '[]')
+};
+
+const $ = id => document.getElementById(id);
+const editor = $('code-editor');
+
+function current() {
+  const module = modules[state.module] || modules[0];
+  const exercise = module.exercises[state.exercise] || module.exercises[0];
+  return { module, exercise };
+}
+
+function save() {
+  localStorage.setItem('py-module', state.module);
+  localStorage.setItem('py-exercise', state.exercise);
+  localStorage.setItem('py-hints', state.hints);
+  localStorage.setItem('py-done', JSON.stringify(state.done));
+}
+
+function renderNav() {
+  $('module-list').innerHTML = modules.map((module, index) => `
+    <div class="module-item ${index === state.module ? 'active ' : ''}${state.done.includes(index) ? 'done' : ''}" data-module="${index}">
+      <span class="module-num">${state.done.includes(index) ? '✓' : String(index + 1).padStart(2, '0')}</span>
+      <div class="module-copy"><strong>${module.title}</strong><span>${module.meta}</span></div>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.module-item').forEach(item => {
+    item.onclick = () => {
+      state.module = Number(item.dataset.module);
+      state.exercise = 0;
+      state.hints = 0;
+      load();
+    };
+  });
+}
+
+function renderDetails(details) {
+  $('details-intro').textContent = details.intro;
+  $('detail-what-title').textContent = details.whatTitle;
+  $('detail-what').textContent = details.what;
+  $('detail-why').textContent = details.why;
+  $('detail-steps-title').textContent = details.stepsTitle;
+  $('detail-steps').innerHTML = details.steps.map(step => `<li>${step}</li>`).join('');
+  $('detail-mistakes').innerHTML = details.mistakes.map(mistake => `<li>${mistake}</li>`).join('');
+  $('detail-bridge-title').textContent = details.bridgeTitle;
+  $('detail-python').textContent = details.python;
+  $('detail-check').textContent = details.check;
+}
+
+function load() {
+  const { module, exercise } = current();
+  renderNav();
+  $('breadcrumb-module').textContent = `${String(state.module + 1).padStart(2, '0')} · ${module.title}`;
+  $('lesson-number').innerHTML = `AULA ${String(state.module + 1).padStart(2, '0')} <span>•</span> ${module.duration}`;
+  $('lesson-title').textContent = module.lesson;
+  $('lesson-lead').textContent = module.lead;
+  $('concept-title').textContent = module.concept;
+  $('concept-text').textContent = module.text;
+  $('example-code').innerHTML = module.example;
+  $('practice-goal').textContent = module.goal;
+  $('exercise-count').textContent = `${String(state.exercise + 1).padStart(2, '0')}/${String(module.exercises.length).padStart(2, '0')}`;
+  $('exercise-title').textContent = exercise.title;
+  $('exercise-prompt').innerHTML = exercise.prompt;
+  $('thinking-tip').textContent = exercise.tip;
+  editor.value = exercise.starter || '';
+  renderDetails(module.details);
+  resetFeedback();
+  save();
+}
+
+function resetFeedback() {
+  const card = $('feedback-card');
+  card.className = 'feedback-card';
+  $('feedback-icon').textContent = 'i';
+  $('feedback-title').textContent = 'Pronto para testar?';
+  $('feedback-subtitle').textContent = 'Escreva sua resposta e execute quando quiser.';
+  $('feedback-body').innerHTML = 'Você verá aqui o resultado da execução, o tipo de erro e uma orientação para melhorar.';
+  $('hint-count').textContent = '0/3';
+  $('next-btn').disabled = true;
+}
+
+function run() {
+  const { exercise } = current();
+  const result = exercise.check(editor.value);
+  const card = $('feedback-card');
+  card.className = `feedback-card ${result.type}`;
+  $('feedback-icon').textContent = result.type === 'success' ? '✓' : '!';
+  $('feedback-title').textContent = result.title;
+  $('feedback-subtitle').textContent = result.sub;
+  $('feedback-body').innerHTML = result.body;
+  $('next-btn').disabled = result.type !== 'success';
+
+  if (result.type === 'success') {
+    if (!state.done.includes(state.module)) state.done.push(state.module);
+    toast('Exercício concluído — progresso salvo');
+  }
+
+  save();
+  renderNav();
+}
+
+function hint() {
+  const { exercise } = current();
+  if (state.hints >= 3) {
+    toast('Você já desbloqueou todas as dicas deste exercício');
+    return;
+  }
+
+  state.hints += 1;
+  const card = $('feedback-card');
+  card.className = 'feedback-card hint';
+  $('feedback-icon').textContent = '?';
+  $('feedback-title').textContent = `Dica ${state.hints} de 3`;
+  $('feedback-subtitle').textContent = 'Use a pista, mas tente terminar sozinho.';
+  $('feedback-body').innerHTML = `<strong style="color:#f2c94c">${exercise.hints[state.hints - 1]}</strong>`;
+  $('hint-count').textContent = `${state.hints}/3`;
+  save();
+}
+
+function next() {
+  const module = modules[state.module];
+  if (state.exercise < module.exercises.length - 1) {
+    state.exercise += 1;
+  } else {
+    state.exercise = 0;
+    state.module = (state.module + 1) % modules.length;
+  }
+  load();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toast(message) {
+  const toastElement = $('toast');
+  toastElement.textContent = message;
+  toastElement.classList.add('show');
+  setTimeout(() => toastElement.classList.remove('show'), 2400);
+}
+
+$('run-btn').onclick = run;
+$('hint-btn').onclick = hint;
+$('next-btn').onclick = next;
+$('reset-btn').onclick = () => {
+  editor.value = current().exercise.starter || '';
+  resetFeedback();
+};
+
+editor.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+    event.preventDefault();
+    run();
+  }
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    editor.value = editor.value.slice(0, start) + '  ' + editor.value.slice(end);
+    editor.selectionStart = editor.selectionEnd = start + 2;
+  }
+});
+
+load();
