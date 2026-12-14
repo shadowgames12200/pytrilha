@@ -18,7 +18,7 @@ O wordmark `py/` usa a barra como cursor de terminal e a cor proprietária é o 
 
 ## Web
 
-O painel é estático, com HTML, CSS e JavaScript sem dependências externas. O progresso da lógica fica em `localStorage`. A correção é segura e baseada em desafios de pseudocódigo, sem executar Python no navegador. O manifesto `manus-routes.json` declara a rota `/`.
+O painel é estático, com HTML, CSS e JavaScript sem dependências externas. A experiência de cada módulo segue um formato de curso: visão geral, roteiro de mini-aulas, leitura guiada, revisão e prática ao final. O progresso da lógica fica em `localStorage`. A correção é segura e baseada em desafios de pseudocódigo, sem executar Python no navegador. O manifesto `manus-routes.json` declara a rota `/`.
 
 ## Desktop
 

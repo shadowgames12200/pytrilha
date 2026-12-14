@@ -1,7 +1,7 @@
 const modules = [
   {
     title: 'Pensamento computacional',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Transformar problemas em passos claros',
     lead: 'Antes de escrever código, você precisa aprender a observar um problema, separar suas partes e explicar uma solução de um jeito que outra pessoa consiga repetir.',
@@ -48,7 +48,7 @@ const modules = [
   },
   {
     title: 'Variáveis e informações',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Dar nomes para guardar ideias',
     lead: 'Programas precisam lembrar informações. Nesta aula, você vai entender por que damos nomes aos dados, como esses valores mudam e como escolher nomes que expliquem o raciocínio.',
@@ -95,7 +95,7 @@ const modules = [
   },
   {
     title: 'Condições e decisões',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Escolher um caminho',
     lead: 'Um programa não precisa fazer exatamente a mesma coisa o tempo todo. Ele pode observar uma situação e escolher o próximo passo de acordo com a resposta.',
@@ -142,7 +142,7 @@ const modules = [
   },
   {
     title: 'Repetições e padrões',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Descrever uma ação que volta',
     lead: 'Quando a mesma ação aparece várias vezes, copiar a instrução torna a solução cansativa e aumenta a chance de erro. Repetições permitem descrever o padrão uma vez.',
@@ -189,7 +189,7 @@ const modules = [
   },
   {
     title: 'Funções e organização',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Criar ferramentas com nome',
     lead: 'Funções ajudam a transformar um programa grande em ferramentas menores. Você dá um nome a um conjunto de passos e pode reutilizá-lo sempre que precisar.',
@@ -236,7 +236,7 @@ const modules = [
   },
   {
     title: 'Entrada e saída',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Entender o caminho dos dados',
     lead: 'Todo programa conversa com alguma coisa: recebe informações, transforma essas informações e produz uma resposta. Enxergar esse caminho ajuda a planejar soluções completas.',
@@ -284,7 +284,7 @@ const modules = [
   },
   {
     title: 'Decomposição',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Quebrar problemas grandes',
     lead: 'Problemas grandes ficam menos assustadores quando você encontra suas partes. Decompor é criar um mapa da solução antes de tentar resolver todos os detalhes.',
@@ -331,7 +331,7 @@ const modules = [
   },
   {
     title: 'Depuração',
-    meta: '18 min · 1 desafio',
+    meta: '4 aulas · 1 prática',
     duration: '18 min',
     lesson: 'Investigar e melhorar soluções',
     lead: 'Errar faz parte de programar. Depurar não é adivinhar nem apagar tudo: é investigar o que aconteceu, comparar com o objetivo e corrigir uma hipótese por vez.',
@@ -387,6 +387,169 @@ const state = {
 const $ = id => document.getElementById(id);
 const editor = $('code-editor');
 
+const courseReadings = [
+  {
+    title: 'Antes do código: como um problema vira uma solução',
+    sections: [
+      { heading: 'Programar começa por explicar', paragraphs: [
+        'Quando alguém diz “faça um sanduíche”, uma pessoa consegue preencher muitos detalhes sozinha. Ela imagina que precisa pegar os ingredientes, abrir o pão, colocar o recheio e finalizar. Um computador não completa essas partes por conta própria. Ele só executa as instruções que recebeu. Por isso, antes de escrever qualquer linguagem, o programador precisa aprender a explicar a solução.',
+        'Essa explicação organizada recebe o nome de algoritmo. Um algoritmo não é necessariamente código. Uma receita, um manual de montagem e o caminho para chegar a um lugar também são algoritmos: todos começam com uma situação inicial, seguem passos e chegam a um resultado.'
+      ] },
+      { heading: 'Do problema para os passos', paragraphs: [
+        'Para criar uma solução, comece dizendo qual resultado você quer. Depois observe o que existe no início: quais informações, materiais ou condições estão disponíveis? Só então divida a tarefa em ações menores. Cada ação precisa ser clara o bastante para ser feita ou conferida sem adivinhação.',
+        'A ordem importa. Não dá para servir um sanduíche antes de montá-lo, nem calcular uma média antes de receber as notas. Quando uma etapa depende de outra, essa dependência precisa aparecer na sequência. Um bom algoritmo também informa quando terminou; caso contrário, não sabemos se a solução realmente cumpriu o objetivo.'
+      ] },
+      { heading: 'Exemplo comentado', paragraphs: [
+        'Imagine o problema “preparar um copo de água”. Uma sequência possível é: pegar um copo, abrir a torneira, colocar água no copo e fechar a torneira. Cada passo descreve uma ação observável. Se você escrever apenas “preparar água”, a intenção existe, mas as instruções ainda não são suficientes para outra pessoa repetir a tarefa.',
+        'Agora faça um teste de mesa: leia os passos como se você nunca tivesse visto a tarefa. Você sabe o que pegar? Sabe onde a água entra? Sabe quando parar? Esse teste simples encontra detalhes faltantes antes que eles virem problemas no código.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Pensamento computacional é organizar o raciocínio: definir o objetivo, observar os dados, decompor a tarefa, ordenar as ações e testar a solução. A linguagem Python virá depois. Primeiro, treine a capacidade de tornar uma ideia confusa em uma sequência que outra pessoa consiga entender.'
+      ] }
+    ]
+  },
+  {
+    title: 'Variáveis: como um programa lembra informações',
+    sections: [
+      { heading: 'Uma etiqueta para cada ideia', paragraphs: [
+        'Um programa precisa trabalhar com informações que mudam. A idade de uma pessoa, o nome de um aluno, a quantidade de pontos e o total de uma compra são exemplos de dados. Se tratarmos cada valor como um número solto, fica difícil lembrar o que ele significa. A variável resolve isso dando um nome ao valor.',
+        'Pense em uma caixa com uma etiqueta. A etiqueta diz “pontos” e dentro dela está o valor 10. Quando o programa precisa mostrar a pontuação, ele procura a caixa pelo nome. Quando a pessoa ganha mais pontos, o conteúdo pode ser atualizado, mas a etiqueta continua representando a mesma ideia.'
+      ] },
+      { heading: 'Guardar é diferente de usar', paragraphs: [
+        'Em um algoritmo, existem pelo menos duas ações diferentes: guardar uma informação e usar uma informação. Primeiro você pode guardar que pontos vale 10. Depois pode mostrar pontos, comparar pontos com outra quantidade ou somar novos pontos. Separar essas ações deixa o caminho do dado visível.',
+        'Os nomes importam. “idade” explica muito mais do que “x” quando alguém lê o algoritmo. Bons nomes diminuem a necessidade de comentários e ajudam você mesmo a entender o programa alguns dias depois.'
+      ] },
+      { heading: 'O valor pode mudar', paragraphs: [
+        'Imagine um jogo. No início, pontos vale zero. Depois de uma resposta correta, pontos passa a valer 10. A variável não é o valor fixo zero; ela é o nome usado para acompanhar a informação atual. Essa diferença será importante quando os programas começarem a repetir ações e tomar decisões.',
+        'Também é importante reconhecer o que o valor representa. Um texto como “Ana” e um número como 18 são informações diferentes, mesmo que ambos possam ser guardados em variáveis. No desktop, você verá como Python representa esses tipos com mais detalhes.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Sempre que um problema disser que o programa precisa lembrar, contar, comparar ou reutilizar algo, procure uma variável. Escolha um nome claro, guarde o valor, use-o na etapa certa e pense se ele poderá ser atualizado durante a solução.'
+      ] }
+    ]
+  },
+  {
+    title: 'Condições: ensinando o programa a decidir',
+    sections: [
+      { heading: 'Programas precisam reagir', paragraphs: [
+        'Um programa útil não repete sempre a mesma resposta. Ele observa informações e decide o que fazer. Um caixa eletrônico verifica se a senha está correta; um jogo verifica se o jogador venceu; um formulário verifica se um campo foi preenchido. Em todos esses casos existe uma pergunta que separa caminhos.',
+        'Uma condição é justamente essa pergunta organizada. Ela deve poder receber uma resposta, normalmente verdadeira ou falsa. A partir da resposta, o algoritmo executa um conjunto de passos ou outro.'
+      ] },
+      { heading: 'A pergunta precisa ser objetiva', paragraphs: [
+        '“A pessoa pode entrar?” ainda é uma pergunta incompleta se não dissermos como descobrir a resposta. “A idade é maior ou igual a 18?” já aponta para um dado e para uma comparação. Para criar uma condição, identifique a informação, o limite ou regra e o significado de cada resultado.',
+        'Depois planeje o caminho verdadeiro e, quando necessário, o caminho alternativo. Se idade for 20, a pessoa pode entrar. Se idade for 15, o algoritmo precisa ter outra orientação. Pensar nos dois casos evita soluções que só funcionam quando tudo dá certo.'
+      ] },
+      { heading: 'Exemplo comentado', paragraphs: [
+        'Considere a regra: “se a nota for maior ou igual a 6, mostrar aprovado; caso contrário, mostrar recuperação”. Primeiro identificamos o dado nota. Depois definimos o limite 6. Por fim, descrevemos duas saídas. A igualdade faz parte da regra: uma nota exatamente 6 também deve resultar em aprovado.',
+        'Teste valores diferentes: 8, 6, 5.9 e 0. Testar o limite é especialmente importante porque é comum escrever uma comparação que exclui justamente o valor permitido.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Uma decisão completa tem uma pergunta clara, um caminho para cada resposta importante e testes com exemplos. Mais tarde, Python escreverá isso com if e else, mas a parte mais importante — saber quais caminhos existem — é lógica.'
+      ] }
+    ]
+  },
+  {
+    title: 'Repetições: encontrando padrões que se repetem',
+    sections: [
+      { heading: 'Não copie o que pode ser descrito', paragraphs: [
+        'Imagine que você precisa mostrar a palavra “olá” cem vezes. Copiar a mesma instrução cem vezes torna o algoritmo enorme e difícil de corrigir. Se a mensagem mudar, você terá de procurar todas as cópias. A repetição permite escrever a ação uma vez e explicar quantas execuções devem acontecer.',
+        'O segredo é encontrar o padrão. A ação é mostrar “olá”; o que muda é o número de vezes que ela será realizada. Um loop é a estrutura que volta para uma etapa anterior, executa o bloco novamente e para quando sua regra de continuidade deixa de ser verdadeira.'
+      ] },
+      { heading: 'Toda repetição precisa de uma saída', paragraphs: [
+        'Antes de criar um loop, responda três perguntas: qual ação se repete? quantas vezes ou até quando? o que muda a cada passagem? Se você não consegue responder à terceira pergunta, talvez a repetição não tenha como chegar ao fim.',
+        'Uma repetição pode ter uma quantidade conhecida, como três vezes, ou uma condição, como continuar enquanto ainda houver itens. Em ambos os casos, o aluno precisa conseguir imaginar a primeira e a última execução.'
+      ] },
+      { heading: 'Exemplo comentado', paragraphs: [
+        'Para mostrar os números de 1 a 3, o algoritmo pode dizer: repetir para cada número da sequência 1, 2 e 3; mostrar o número. A ação mostrar aparece uma vez, mas é executada em três passagens. A cada passagem, existe um valor diferente para trabalhar.',
+        'Também devemos pensar no limite. Se a tarefa fosse mostrar até 10, o 10 está incluído? Se fosse repetir enquanto uma senha estiver errada, o que acontece quando ela ficar correta? Perguntas sobre limites impedem repetições com uma execução a mais, a menos ou sem fim.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Use repetição quando existe uma ação ou padrão que volta. Defina a ação, a regra de continuidade, o que muda e o momento de parar. No Python, você conhecerá for e while; a escolha depende do tipo de repetição que você planejou.'
+      ] }
+    ]
+  },
+  {
+    title: 'Funções: criando ferramentas para organizar o programa',
+    sections: [
+      { heading: 'Uma tarefa pode ganhar um nome', paragraphs: [
+        'Em um programa grande, muitas instruções fazem parte de tarefas que se repetem. Mostrar um menu, calcular um total e validar uma resposta são comportamentos diferentes. Se todos os passos ficarem misturados, cada mudança exigirá procurar em um bloco enorme.',
+        'Uma função reúne as instruções de uma responsabilidade e dá um nome a elas. O nome vira uma ferramenta. Quando o programa precisar daquela tarefa, ele chama a função sem repetir todos os detalhes.'
+      ] },
+      { heading: 'Entrada, trabalho e resultado', paragraphs: [
+        'Uma boa função pode ser explicada em uma frase. Ela pode receber dados, fazer um trabalho e devolver um resultado. Por exemplo: “calcular_media recebe duas notas, soma os valores e devolve a média”. Essa frase já mostra o que entra, o que acontece e o que sai.',
+        'Nem toda função precisa devolver um valor. Uma função pode apenas mostrar uma mensagem ou organizar uma tela. O importante é que sua responsabilidade seja clara e que quem a chama saiba o que esperar.'
+      ] },
+      { heading: 'Definir não é executar', paragraphs: [
+        'Quando você define uma função, está ensinando ao programa como a ferramenta funciona. Isso não significa que os passos serão executados imediatamente. Depois da definição, é necessário chamar a função. Essa diferença explica por que um programa pode ter uma função correta e ainda assim não mostrar resultado.',
+        'Evite colocar tarefas demais na mesma função. Uma função que lê dados, calcula, imprime, salva arquivo e decide tudo ao mesmo tempo fica difícil de testar. Partes menores podem ser combinadas de maneira mais previsível.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Use funções para nomear responsabilidades, reduzir repetição e tornar o programa mais fácil de entender. No Python, def cria a ferramenta, parâmetros representam entradas e return pode entregar um resultado.'
+      ] }
+    ]
+  },
+  {
+    title: 'Entrada e saída: acompanhando o caminho dos dados',
+    sections: [
+      { heading: 'Todo programa recebe e entrega alguma coisa', paragraphs: [
+        'Um programa não vive isolado. Ele recebe uma informação de uma pessoa, de um arquivo, de outro sistema ou de um valor já disponível. Depois transforma essa informação e produz uma resposta. Esse caminho pode ser resumido em entrada, transformação e saída.',
+        'Quando você identifica essas três partes, um pedido genérico fica mais concreto. Em vez de “faça um programa de saudação”, você pode dizer: receber um nome, montar uma mensagem com esse nome e mostrar a mensagem final.'
+      ] },
+      { heading: 'Separar as etapas evita confusão', paragraphs: [
+        'Misturar tudo em uma única frase torna difícil descobrir onde está o erro. Se a saída estiver errada, foi a entrada que veio errada? A transformação usou a regra correta? A mensagem foi montada mas não foi mostrada? Separar as etapas cria pontos de verificação.',
+        'Também pense no formato dos dados. Uma pessoa pode digitar 18, mas o programa precisa entender se isso será usado como texto, número ou outra informação. A conversão é parte da transformação e deve aparecer no plano.'
+      ] },
+      { heading: 'Exemplo comentado', paragraphs: [
+        'Para calcular o dobro de um número, a entrada é receber o número. A transformação é multiplicá-lo por 2. A saída é mostrar o resultado. Se o número recebido for 7, a transformação produz 14. Essa descrição já permite testar a solução antes de escolher qualquer comando.',
+        'Teste também valores diferentes, como 0, um número negativo e um número decimal. Assim você verifica se a regra representa o objetivo, e não apenas o primeiro exemplo que imaginou.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Desenhe o fluxo antes de escrever: o que chega, o que muda e o que sai. No programa desktop, input() e print() serão ferramentas para esse fluxo, mas a organização da ideia vem primeiro.'
+      ] }
+    ]
+  },
+  {
+    title: 'Decomposição: dividindo um problema sem perder o objetivo',
+    sections: [
+      { heading: 'Problemas grandes escondem vários problemas menores', paragraphs: [
+        '“Criar um jogo” ou “fazer uma calculadora” parece uma única tarefa, mas cada pedido contém muitas partes. Há dados para receber, regras para aplicar, decisões para tomar e resultados para mostrar. Tentar resolver tudo ao mesmo tempo sobrecarrega a memória e aumenta a chance de esquecer algo.',
+        'Decompor significa encontrar essas partes. Você não está abandonando o problema original; está criando um mapa que permite trabalhar em uma parte de cada vez e depois combinar os resultados.'
+      ] },
+      { heading: 'A divisão precisa fazer sentido', paragraphs: [
+        'Uma boa subtarefa tem um objetivo que pode ser explicado. “Preparar os ingredientes”, “montar o sanduíche” e “servir o sanduíche” são partes compreensíveis. Depois, pergunte o que cada parte recebe e entrega. A saída de uma pode ser a entrada da próxima.',
+        'Dividir demais também pode atrapalhar. Se cada linha virar uma “função” sem relação visível com o objetivo, o mapa fica fragmentado. Comece pelas grandes responsabilidades e só aprofunde a parte que ainda está confusa.'
+      ] },
+      { heading: 'Exemplo comentado', paragraphs: [
+        'Para uma calculadora simples, podemos separar: mostrar o menu, receber os números, escolher a operação, calcular o resultado e apresentar a resposta. Cada parte pode ser pensada e testada isoladamente. Se o cálculo estiver certo, mas a resposta não aparecer, sabemos que a investigação pode se concentrar na etapa de saída.',
+        'Depois de dividir, volte ao objetivo final. Todas as subtarefas precisam se conectar em uma sequência ou fluxo. A decomposição é útil quando reduz a confusão sem esconder como as partes trabalham juntas.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Quando não souber por onde começar, escreva o objetivo e liste as responsabilidades principais. Depois escolha uma parte pequena para resolver. Esse hábito prepara o caminho para funções, arquivos e projetos maiores em Python.'
+      ] }
+    ]
+  },
+  {
+    title: 'Depuração: aprendendo com o que deu errado',
+    sections: [
+      { heading: 'Errar não significa que você não sabe programar', paragraphs: [
+        'Todo programa pode apresentar um resultado diferente do esperado. Às vezes há uma palavra escrita de forma incorreta; às vezes o programa quebra durante a execução; às vezes ele roda, mas resolve apenas um caso e falha nos outros. Esses problemas são chamados de erros ou bugs.',
+        'Depurar é investigar a diferença entre o comportamento real e o comportamento esperado. Não é apagar tudo nem fazer tentativas aleatórias. É observar, formular uma hipótese, fazer uma mudança pequena e testar novamente.'
+      ] },
+      { heading: 'Comece reproduzindo o problema', paragraphs: [
+        'Antes de mudar o código, use os mesmos dados que produziram o problema. Escreva o que você esperava e o que realmente aconteceu. Essa comparação transforma uma sensação de “não funcionou” em uma pergunta precisa.',
+        'Em seguida, encontre o ponto mais cedo onde os caminhos ficam diferentes. Se o resultado final está errado, descubra se a entrada foi recebida corretamente, se a transformação produziu o valor certo e se a saída mostrou esse valor.'
+      ] },
+      { heading: 'Teste mais do que o caso feliz', paragraphs: [
+        'Se um algoritmo escolhe o maior entre dois números, testar apenas 10 e 5 não basta. Teste 5 e 10, valores iguais, zero e números negativos. Cada novo caso pergunta se a lógica realmente cobre o objetivo.',
+        'Mude uma coisa por vez. Se você alterar a condição, o nome de uma variável e a mensagem ao mesmo tempo, talvez o resultado mude, mas você não saberá qual alteração resolveu o problema.'
+      ] },
+      { heading: 'O que levar desta aula', paragraphs: [
+        'Depurar é uma habilidade central, não uma etapa vergonhosa. Leia pistas, reduza o problema, teste hipóteses e confirme a correção com mais de um exemplo. No desktop, as mensagens do Python serão parte desse processo.'
+      ] }
+    ]
+  }
+];
+
 function current() {
   const module = modules[state.module] || modules[0];
   const exercise = module.exercises[state.exercise] || module.exercises[0];
@@ -431,9 +594,52 @@ function renderDetails(details) {
   $('detail-check').textContent = details.check;
 }
 
+function renderReading(reading) {
+  $('reading-title').textContent = reading.title;
+  $('reading-body').innerHTML = reading.sections.map(section => `
+    <section class="reading-section">
+      <h3>${section.heading}</h3>
+      ${section.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
+    </section>
+  `).join('');
+}
+
+function renderCurriculum(module) {
+  const units = [
+    { kind: 'LEITURA', title: detailsTitle(module.details.whatTitle), text: 'O conceito em palavras simples', target: 'detail-what-title' },
+    { kind: 'LEITURA', title: 'Por que isso importa?', text: 'A ideia por trás da técnica', target: 'detail-why' },
+    { kind: 'EXEMPLO', title: module.details.stepsTitle, text: 'Um caminho passo a passo', target: 'detail-steps-title' },
+    { kind: 'REVISÃO', title: 'Erros comuns e ponte para Python', text: 'Revise antes da prática', target: 'detail-mistakes' }
+  ];
+  const completed = state.done.includes(state.module) ? units.length : 0;
+  $('module-progress-label').textContent = `${completed} de ${units.length} aulas concluídas`;
+  $('module-progress-bar').style.width = `${(completed / units.length) * 100}%`;
+  $('module-stat-lessons').textContent = units.length;
+  $('module-stat-practice').textContent = module.exercises.length;
+  $('module-stat-time').textContent = module.duration;
+  $('curriculum-list').innerHTML = units.map((unit, index) => `
+    <button class="curriculum-item ${completed > index ? 'completed' : ''}" data-target="${unit.target}">
+      <span class="curriculum-number">${completed > index ? '✓' : String(index + 1).padStart(2, '0')}</span>
+      <span class="curriculum-copy"><strong>${unit.title}</strong><small>${unit.kind} · ${unit.text}</small></span>
+      <span class="curriculum-arrow">↓</span>
+    </button>
+  `).join('');
+  document.querySelectorAll('.curriculum-item').forEach(item => {
+    item.onclick = () => document.getElementById(item.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+function detailsTitle(title) {
+  return title.replace(/^Pensar como programador é /, '').replace(/^Uma variável /, 'A ideia: ');
+}
+
 function load() {
   const { module, exercise } = current();
   renderNav();
+  $('module-overview-label').innerHTML = `MÓDULO ${String(state.module + 1).padStart(2, '0')} <span>•</span> trilha de lógica`;
+  $('module-overview-title').textContent = module.title;
+  $('module-overview-text').textContent = module.lead;
+  renderCurriculum(module);
   $('breadcrumb-module').textContent = `${String(state.module + 1).padStart(2, '0')} · ${module.title}`;
   $('lesson-number').innerHTML = `AULA ${String(state.module + 1).padStart(2, '0')} <span>•</span> ${module.duration}`;
   $('lesson-title').textContent = module.lesson;
@@ -447,6 +653,7 @@ function load() {
   $('exercise-prompt').innerHTML = exercise.prompt;
   $('thinking-tip').textContent = exercise.tip;
   editor.value = exercise.starter || '';
+  renderReading(courseReadings[state.module] || courseReadings[0]);
   renderDetails(module.details);
   resetFeedback();
   save();

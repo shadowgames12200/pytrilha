@@ -11,6 +11,8 @@ O site deve ensinar o raciocínio que vem antes da sintaxe. A trilha inclui o qu
 
 Cada aula deve explicar uma ideia com calma e detalhes: o que é, por que existe, como reconhecer o padrão, exemplo passo a passo, erros comuns e exercício interativo. O site pode usar pseudocódigo e desafios visuais; não deve exigir que o estudante saiba Python para concluir a trilha de lógica.
 
+A experiência deve se aproximar de um curso completo: cada módulo precisa apresentar um roteiro de mini-aulas, objetivo, tempo estimado, leitura guiada, revisão e uma prática final. O conteúdo da aula deve aparecer antes do editor, para que o aluno estude primeiro e pratique depois.
+
 ## PyTrilha Desktop — Python
 O programa deve ensinar a transformar o raciocínio em código Python. Ele precisa ter aulas, editor de código, botão para executar, saída do programa, erros, dicas, correção guiada, arquivos locais e projetos.
 
