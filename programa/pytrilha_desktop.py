@@ -12,7 +12,7 @@ import tempfile
 import textwrap
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox, ttk
+from tkinter import filedialog, messagebox, simpledialog, ttk
 
 BASE_DIR = Path(__file__).resolve().parent
 PROGRESS_FILE = BASE_DIR / "progresso.json"
@@ -69,6 +69,70 @@ LESSONS = [
         "check": lambda code: ("def saudar" in code and "print" in code and "saudar()" in code.replace("def saudar():", ""), "Defina saudar(), coloque print() dentro dela e chame saudar() no final."),
     },
 ]
+
+
+LESSONS.extend([
+    {
+        "title": "Tipos de dados",
+        "topic": "str, int, float e bool",
+        "explanation": "Nem todo valor é do mesmo tipo. Texto é str, número inteiro é int, número com casas decimais é float e verdadeiro ou falso é bool. O tipo importa porque define quais operações fazem sentido.",
+        "example": 'nome = "Ana"\nidade = 20\naltura = 1.70\naprovado = True\nprint(type(idade))',
+        "exercise": "Crie idade = 20 e mostre o tipo de idade usando type().",
+        "starter": '# crie a variável idade\n',
+        "hints": ["Crie idade com um número, não com aspas.", "Use type(idade) dentro de print().", "O código pode ser: idade = 20 e print(type(idade))."],
+        "check": lambda code: ("idade" in code and "20" in code and "type" in code, "Crie idade = 20 e use print(type(idade))."),
+    },
+    {
+        "title": "Entrada e conversão",
+        "topic": "input() e int()",
+        "explanation": "input() recebe texto digitado pela pessoa. Mesmo quando ela digita 20, o Python recebe inicialmente a string \"20\". Use int() quando precisar transformar esse texto em número inteiro.",
+        "example": 'idade = int(input("Idade: "))\nprint(idade + 1)',
+        "exercise": "Leia dois números com input(), transforme-os em int e mostre a soma.",
+        "starter": '# leia os dois números\n',
+        "hints": ["Você precisará de duas chamadas input().", "Envolva cada input() com int().", "Guarde os valores e use print(primeiro + segundo)."],
+        "check": lambda code: (code.count("input") >= 2 and "int" in code and "print" in code, "Use dois input(), converta com int() e mostre a soma com print()."),
+    },
+    {
+        "title": "Listas",
+        "topic": "coleções de valores",
+        "explanation": "Uma lista guarda vários valores em uma única variável. Os índices começam em zero: o primeiro item está na posição 0. append() adiciona um item ao final.",
+        "example": 'frutas = ["maçã", "banana"]\nfrutas.append("laranja")\nprint(frutas[0])',
+        "exercise": "Crie uma lista chamada frutas com dois itens e adicione uma terceira fruta usando append().",
+        "starter": 'frutas = []\n# adicione três frutas\n',
+        "hints": ["A lista começa e termina com colchetes.", "Use frutas.append(\"...\") para adicionar.", "Use append() pelo menos uma vez e mantenha o nome frutas."],
+        "check": lambda code: ("frutas" in code and "[" in code and "append" in code, "Crie a lista frutas e use frutas.append() para adicionar um item."),
+    },
+    {
+        "title": "Dicionários",
+        "topic": "chaves e valores",
+        "explanation": "Um dicionário guarda informações com uma chave descritiva. Em vez de lembrar que a posição 0 é o nome, usamos pessoa[\"nome\"]. Isso deixa o código mais claro.",
+        "example": 'pessoa = {"nome": "Ana", "idade": 20}\nprint(pessoa["nome"])',
+        "exercise": "Crie um dicionário pessoa com as chaves nome e idade e mostre o nome.",
+        "starter": 'pessoa = {}\n# adicione nome e idade\n',
+        "hints": ["Use chaves para criar o dicionário.", "As chaves ficam entre aspas.", "Acesse o nome com pessoa[\"nome\"]."],
+        "check": lambda code: ("pessoa" in code and "nome" in code and "idade" in code and "{" in code, "Crie pessoa com as chaves nome e idade e mostre pessoa[\"nome\"]."),
+    },
+    {
+        "title": "Entender erros",
+        "topic": "depuração",
+        "explanation": "Errar faz parte de programar. Depurar é ler o erro, localizar a linha, entender a causa e testar uma correção. O nome do erro é uma pista, não uma sentença.",
+        "example": 'idade = "20"\n# int transforma texto em número\nprint(int(idade) + 1)',
+        "exercise": "Corrija o código para que ele some 1 à idade sem causar TypeError: idade = \"20\"; print(idade + 1).",
+        "starter": 'idade = "20"\nprint(idade + 1)\n',
+        "hints": ["idade começou como texto.", "Transforme idade em número com int().", "Use print(int(idade) + 1)."],
+        "check": lambda code: ("int(idade)" in code or "idade = int" in code, "Converta a string idade para int antes de somar 1."),
+    },
+    {
+        "title": "Projeto: calculadora",
+        "topic": "juntar conceitos",
+        "explanation": "Projetos juntam pequenas ideias. Aqui você vai ler dois números, escolher uma operação e mostrar o resultado. Antes de codar, quebre o problema em entrada, processamento e saída.",
+        "example": 'a = float(input("Primeiro: "))\nb = float(input("Segundo: "))\nprint(a + b)',
+        "exercise": "Crie uma calculadora simples que leia dois números e mostre pelo menos a soma e a subtração.",
+        "starter": '# leia os números e faça as operações\n',
+        "hints": ["Comece com duas entradas convertidas para float.", "Guarde os números em variáveis diferentes.", "Mostre a + b e a - b com print()."],
+        "check": lambda code: (code.count("input") >= 2 and ("+" in code or "soma" in code.lower()) and ("-" in code or "subtra" in code.lower()), "Leia dois números e mostre tanto a soma quanto a subtração."),
+    },
+])
 
 
 def load_progress() -> dict:
@@ -193,16 +257,33 @@ class PyTrilhaApp(tk.Tk):
             self._set_output("Escreva algum código antes de executar.", "#f2c94c")
             return
         try:
+            stdin_data = None
+            if "input(" in code:
+                typed = simpledialog.askstring(
+                    "Entrada do programa",
+                    "Digite os valores na ordem, separados por vírgula:\nExemplo: Ana, 20",
+                    parent=self,
+                )
+                if typed is None:
+                    return
+                stdin_data = "\n".join(part.strip() for part in typed.split(",")) + "\n"
             with tempfile.NamedTemporaryFile("w", suffix=".py", encoding="utf-8", delete=False) as file:
                 file.write(code)
                 path = file.name
-            result = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=4, cwd=BASE_DIR)
+            result = subprocess.run([sys.executable, path], input=stdin_data, capture_output=True, text=True, timeout=4, cwd=BASE_DIR)
             output = result.stdout
             if result.stderr:
                 output += ("\n" if output else "") + result.stderr
+            Path(path).unlink(missing_ok=True)
             if result.returncode == 0:
-                self._set_output(output or "(O programa terminou sem mostrar nada.)", "#b8e8cd")
-                self._mark_completed()
+                ok, guidance = LESSONS[self.lesson_index]["check"](code)
+                if ok:
+                    message = output or "(O programa terminou sem mostrar nada.)"
+                    self._set_output(message + "\n\n✓ O código executou e atende ao objetivo deste desafio.", "#b8e8cd")
+                    self._mark_completed()
+                else:
+                    message = output or "(O código executou sem mostrar saída.)"
+                    self._set_output(message + f"\n\n△ O código executou, mas ainda revise o desafio:\n{guidance}", "#f2c94c")
             else:
                 self._set_output(output or "O programa terminou com um erro.", "#ffad9e")
         except subprocess.TimeoutExpired:

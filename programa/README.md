@@ -24,7 +24,7 @@ py pytrilha_desktop.py
 
 ## O que já existe
 
-A primeira versão contém aulas de `print()`, variáveis, condições, repetições e funções. Cada aula possui uma explicação, exemplo, desafio, editor de código, execução real, saída do Python e dicas graduais.
+A primeira versão contém aulas de `print()`, variáveis, tipos de dados, operações, entrada com `input()`, condições, repetições, listas, dicionários, funções, depuração e um projeto de calculadora. Cada aula possui uma explicação, exemplo, desafio, editor de código, execução real, saída do Python e dicas graduais. Depois de executar, o programa também verifica se o código atende ao objetivo do exercício.
 
 O programa salva o progresso em `progresso.json` na própria pasta. A execução tem um limite curto de tempo para interromper repetições que nunca terminam.
 
@@ -34,4 +34,4 @@ O código é executado localmente na máquina do estudante usando o interpretado
 
 ## Próximos passos
 
-A versão seguinte pode incluir listas, dicionários, entrada com `input()`, arquivos, módulos, projetos e instaladores (`.exe`, `.dmg` e pacotes Linux).
+A versão seguinte pode incluir arquivos, módulos, testes mais completos, visualização linha por linha e instaladores (`.exe`, `.dmg` e pacotes Linux).
