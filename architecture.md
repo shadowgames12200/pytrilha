@@ -1,48 +1,29 @@
 # Arquitetura e design
 
-## Direções consideradas
+## Produto dividido
+
+O PyTrilha tem duas experiências que se complementam. O **PyTrilha Web** é o painel de lógica de programação: ensina a pensar em problemas, algoritmos, sequência, variáveis, condições, repetições, funções, pseudocódigo e fluxogramas sem exigir uma linguagem. O **PyTrilha Desktop** é a oficina de Python: transforma as ideias em código real, executa o interpretador local e organiza a prática.
+
+## Direções visuais consideradas
+
 - Laboratório Noturno (0,06): terminal moderno escuro com neon verde, foco técnico e editor em destaque.
 - Caderno Solar (0,08): interface clara editorial, acolhedora e com marca-texto laranja.
 - Arcade Algorítmica (0,05): progressão lúdica com cartões coloridos e estética de jogo.
 
 ## Direção escolhida: Laboratório Noturno
 
-### Design Movement
-Neo-terminal editorial: uma bancada de estudo técnica, mas com ritmo e hierarquia de produto educacional.
+O site usa uma bancada de estudo técnica, mas acolhedora. O fundo azul-marinho transmite concentração; verde menta sinaliza avanço; âmbar fica reservado para dicas e atenção; coral sinaliza erro sem agressividade. A composição mantém trilha lateral, explicação no centro e área de tentativa à direita. Em telas pequenas, as zonas se tornam uma sequência vertical.
 
-### Princípios
-- O código é o protagonista, mas a explicação vem antes da execução.
-- Feedback aparece no lugar certo, sem interromper o fluxo.
-- Contraste alto e poucos acentos para orientar foco.
-- Cada pequena conquista fica visível no progresso.
+O wordmark `py/` usa a barra como cursor de terminal e a cor proprietária é o verde menta `#32D583`. Space Grotesk organiza títulos e interface; JetBrains Mono identifica pseudocódigo, estados e métricas.
 
-### Cor
-Fundo azul-marinho quase preto (#0B1220) transmite concentração; verde menta (#32D583) sinaliza execução correta; âmbar (#F2C94C) é reservado para dicas e atenção; coral (#FF7A66) indica erro sem agressividade.
+## Web
 
-### Layout
-Composição em três zonas: trilha compacta à esquerda, conteúdo guiado ao centro e bancada de código à direita. Em telas pequenas, as zonas viram uma sequência vertical.
+O painel é estático, com HTML, CSS e JavaScript sem dependências externas. O progresso da lógica fica em `localStorage`. A correção é segura e baseada em desafios de pseudocódigo, sem executar Python no navegador. O manifesto `manus-routes.json` declara a rota `/`.
 
-### Elementos de assinatura
-Pílula de status com ponto pulsante, régua de progresso em forma de terminal e cartões com pequenos marcadores de linha.
+## Desktop
 
-### Interação e animação
-Estados de execução entram com fade e deslocamento curto; feedback usa mudança de borda e um marcador lateral, sem excesso de movimento. Botões têm resposta tátil sutil.
+O programa fica em `programa/pytrilha_desktop.py`. A primeira versão usa Tkinter e a biblioteca padrão do Python. Cada aula contém explicação, exemplo, desafio, editor, dicas e correção. O código é executado em subprocesso com `sys.executable`, pasta de trabalho local e limite de quatro segundos para interromper loops que não terminam. O programa salva o progresso em `progresso.json`.
 
-### Tipografia
-Space Grotesk para interface e títulos; JetBrains Mono para código e métricas. Hierarquia com títulos compactos, corpo espaçado e rótulos em caixa alta.
+## Voz
 
-### Essência
-Uma bancada de prática que transforma conceitos de Python em raciocínio visível. Personalidade: direta, encorajadora, curiosa.
-
-### Voz
-Clara e orientadora, sem infantilizar. Exemplos: “Pense em uma variável como uma etiqueta para um valor.” e “Seu código executou, mas ainda não produz o resultado pedido.”
-
-### Marca
-Wordmark “py/” em monoespaçado, com a barra como cursor de terminal. Cor proprietária: verde menta #32D583.
-
-## Arquitetura técnica
-- Site estático com HTML, CSS e JavaScript sem dependências externas.
-- `public/manus-routes.json` declara a rota `/`.
-- Estado de progresso em `localStorage`.
-- Executor seguro simulado por regras explícitas dos exercícios, sem `eval`.
-- Servido por `python3 -m http.server 3000` no Preview.
+As explicações assumem que o estudante é iniciante, mas não usam linguagem infantilizada. Cada aula responde: o que é, por que existe, como reconhecer, como escrever e como corrigir. O site prepara o raciocínio; o desktop mostra como esse raciocínio vira Python.

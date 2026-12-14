@@ -1,13 +1,22 @@
 # Requisitos do PyTrilha
 
 ## Produto
-O PyTrilha ensina Python e fundamentos de ciência da computação em português brasileiro por meio de uma trilha prática, sem exigir login. Cada aula deve explicar uma única ideia antes do exercício, assumindo que o estudante não conhece programação, mas sem usar linguagem infantilizada.
+O PyTrilha será dividido em duas partes complementares:
 
-As explicações precisam ser detalhadas e pacientes. Elas devem apresentar o conceito, explicar por que ele existe, mostrar a sintaxe, destrinchar um exemplo passo a passo e esclarecer erros comuns. O texto usa frases claras e uma ideia por vez, mas não reduz demais o conteúdo.
+1. **PyTrilha Web**: painel hospedado na web para ensinar lógica de programação sem depender de uma linguagem específica.
+2. **PyTrilha Desktop**: programa instalado no computador para ensinar Python completo e permitir escrever e executar Python real na máquina do estudante.
 
-A trilha inclui pensamento lógico, variáveis, condições, repetições e funções. O estudante escreve código no navegador, executa uma simulação segura e recebe uma correção que diferencia falta de sintaxe, problema de lógica e resultado esperado. As dicas são graduais: começam com uma pista de raciocínio e só se aproximam da solução quando necessário.
+## PyTrilha Web — lógica
+O site deve ensinar o raciocínio que vem antes da sintaxe. A trilha inclui o que é programação, instruções, sequência, algoritmos, variáveis como armazenamento, entrada e saída, condições, repetições, funções, decomposição de problemas, pseudocódigo, fluxogramas e identificação de erros.
 
-O progresso deve aparecer por trilha, módulo e exercício, e ser preservado no navegador.
+Cada aula deve explicar uma ideia com calma e detalhes: o que é, por que existe, como reconhecer o padrão, exemplo passo a passo, erros comuns e exercício interativo. O site pode usar pseudocódigo e desafios visuais; não deve exigir que o estudante saiba Python para concluir a trilha de lógica.
 
-## Primeira versão
-A primeira versão é uma página responsiva com navegação lateral, aula guiada, conceito-chave, exemplo comentado, objetivo, editor, execução simulada, feedback, dicas e exercícios demonstrativos. Todos os módulos devem seguir o mesmo padrão de ensino e prática.
+## PyTrilha Desktop — Python
+O programa deve ensinar a transformar o raciocínio em código Python. Ele precisa ter aulas, editor de código, botão para executar, saída do programa, erros, dicas, correção guiada, arquivos locais e projetos.
+
+A primeira versão do desktop deve funcionar com Python e Tkinter, sem dependências externas. Deve executar códigos em subprocesso com pasta de trabalho própria e tempo limite curto, explicando ao estudante que o código será executado na máquina dele.
+
+## Integração
+O site deve apresentar a próxima etapa ao final da trilha lógica e oferecer o download do programa desktop. O programa deve iniciar com a trilha Python e deixar clara a relação entre cada conceito lógico e sua forma em Python.
+
+O progresso web pode ser salvo no navegador na primeira versão. O progresso desktop pode ser salvo em arquivo local. Sincronização por conta fica para uma etapa futura.
