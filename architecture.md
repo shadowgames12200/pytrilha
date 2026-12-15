@@ -2,7 +2,7 @@
 
 ## Produto dividido
 
-O PyTrilha tem duas experiências que se complementam. O **PyTrilha Web** é o painel de lógica de programação: ensina a pensar em problemas, algoritmos, sequência, variáveis, condições, repetições, funções, pseudocódigo e fluxogramas sem exigir uma linguagem. O **PyTrilha Desktop** é a oficina de Python: transforma as ideias em código real, executa o interpretador local e organiza a prática.
+O PyTrilha tem duas experiências que se complementam. O **PyTrilha Web** é o painel de lógica de programação: ensina a pensar em problemas, algoritmos, sequência, variáveis, condições, repetições, funções, pseudocódigo, operadores, fluxo de dados e fluxogramas sem exigir uma linguagem. O **PyTrilha Desktop** é a oficina de Python: transforma as ideias em código real, executa o interpretador local e organiza a prática por etapas.
 
 ## Direções visuais consideradas
 
@@ -18,11 +18,11 @@ O wordmark `py/` usa a barra como cursor de terminal e a cor proprietária é o 
 
 ## Web
 
-O painel é estático, com HTML, CSS e JavaScript sem dependências externas. A experiência de cada módulo segue um formato de curso: visão geral, roteiro de mini-aulas, leitura guiada, revisão e prática ao final. O progresso da lógica fica em `localStorage`. A correção é segura e baseada em desafios de pseudocódigo, sem executar Python no navegador. O manifesto `manus-routes.json` declara a rota `/`.
+O painel é estático, com HTML, CSS e JavaScript sem dependências externas. A experiência de cada um dos 11 módulos segue um formato de curso: visão geral, roteiro de mini-aulas, leitura guiada, revisão e prática ao final. O percurso cobre problema, algoritmo, programa, código-fonte, entrada/processamento/saída, variáveis, operadores, condições, repetições, funções, decomposição, fluxogramas e depuração. O progresso da lógica fica em `localStorage`. A correção é segura e baseada em desafios de pseudocódigo, sem executar Python no navegador. O manifesto `manus-routes.json` declara a rota `/`.
 
 ## Desktop
 
-O programa fica em `programa/pytrilha_desktop.py`. A primeira versão usa Tkinter e a biblioteca padrão do Python. Cada aula contém explicação, exemplo, desafio, editor, dicas e correção. O código é executado em subprocesso com `sys.executable`, pasta de trabalho local e limite de quatro segundos para interromper loops que não terminam. O programa salva o progresso em `progresso.json`.
+O programa fica em `programa/pytrilha_desktop.py`. Ele usa Tkinter e a biblioteca padrão do Python. As 24 aulas são organizadas por estágios — fundamentos, estruturas de dados, erros e arquivos, organização, qualidade, ambiente profissional e projetos — e cada aula contém explicação, exemplo, desafio, editor, dicas e correção. O código é executado em subprocesso com `sys.executable`, pasta de trabalho local e limite de quatro segundos para interromper loops que não terminam. O programa salva o progresso em `progresso.json`.
 
 ## Voz
 

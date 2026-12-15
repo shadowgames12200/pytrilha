@@ -374,6 +374,138 @@ const modules = [
         hints: ['Teste mentalmente quando b for maior.', 'Existe um caminho para o caso contrário?', 'Explique que b precisa ser mostrado no outro caminho.']
       }
     ]
+  },
+  {
+    title: 'Programa, código e execução',
+    meta: '4 aulas · 1 prática',
+    duration: '22 min',
+    lesson: 'Entender o que realmente acontece quando um programa roda',
+    lead: 'Antes de aprender uma linguagem, você precisa distinguir problema, algoritmo, código-fonte e execução.',
+    concept: 'Um programa é uma solução descrita em uma linguagem que o computador consegue executar',
+    text: 'O algoritmo é a ideia organizada. O código-fonte é essa ideia escrita com regras de uma linguagem. A execução é o momento em que o computador lê as instruções e produz um resultado.',
+    example: '<span class="code-comment"># da ideia ao resultado</span><br><span class="line-no">01</span> PROBLEMA: calcular uma média<br><span class="line-no">02</span> ALGORITMO: somar e dividir<br><span class="line-no">03</span> CÓDIGO: escrever a solução em Python',
+    goal: 'Diferenciar problema, algoritmo, código-fonte, entrada, processamento e saída.',
+    details: {
+      intro: 'Muitas confusões desaparecem quando separamos as etapas que ficam escondidas na palavra “programar”. Nesta aula, vamos acompanhar uma ideia desde a necessidade até o resultado que aparece na tela.',
+      whatTitle: 'Código é uma representação da solução',
+      what: 'Um programa não nasce como um conjunto de palavras mágicas. Primeiro existe uma necessidade, depois uma solução planejada e só então uma representação em uma linguagem. O código-fonte é o texto que o programador escreve; o computador interpreta ou transforma esse texto para executar as instruções.',
+      why: 'Essa separação ajuda a descobrir onde está um erro. Às vezes a ideia está errada; às vezes o algoritmo está incompleto; às vezes a sintaxe foi escrita incorretamente. Se tudo parece apenas “código”, fica difícil saber o que corrigir.',
+      stepsTitle: 'Acompanhe entrada, processamento e saída',
+      steps: [
+        'Defina a entrada: quais informações o programa recebe ou encontra?',
+        'Descreva o processamento: quais transformações e decisões acontecem?',
+        'Defina a saída: qual resultado permite saber que o objetivo foi alcançado?',
+        'Escreva o algoritmo sem depender de uma linguagem específica.',
+        'Só depois traduza a sequência para código e execute exemplos reais.'
+      ],
+      mistakes: [
+        'Achar que aprender comandos é o mesmo que aprender a resolver problemas.',
+        'Misturar o dado de entrada com o resultado esperado.',
+        'Tentar corrigir uma mensagem na tela sem verificar se o cálculo anterior faz sentido.'
+      ],
+      bridgeTitle: 'A ponte para arquivos Python',
+      python: 'No desktop, você verá essa ideia em arquivos .py. O texto salvo é o código-fonte; o interpretador Python lê as instruções e mostra a saída ou uma mensagem de erro.',
+      check: 'Você entendeu quando consegue apontar a entrada, o processamento e a saída de uma solução antes de escrever código.'
+    },
+    exercises: [{
+      title: 'Separe as partes do problema',
+      prompt: 'Escreva três linhas identificando ENTRADA, PROCESSAMENTO e SAÍDA para calcular a média de duas notas.',
+      tip: 'pergunte o que entra, o que muda e o que sai.',
+      starter: 'ENTRADA: \nPROCESSAMENTO: \nSAÍDA: \n',
+      check(code) {
+        if (!/entrada/i.test(code) || !/processamento/i.test(code) || !/sa[ií]da/i.test(code)) return { type: 'error', title: 'As três partes não apareceram', sub: 'Use uma linha para cada etapa.', body: 'Uma solução clara separa o que o programa recebe, a transformação feita e o resultado mostrado.' };
+        return { type: 'success', title: 'Fluxo identificado!', sub: 'Você separou dados, transformação e resultado.', body: 'Essa estrutura será usada em qualquer programa Python, mesmo quando o problema ficar muito maior.' };
+      },
+      hints: ['Comece pelas duas notas que o programa precisa receber.', 'O processamento deve somar e dividir por 2.', 'A saída deve mostrar a média calculada.']
+    }]
+  },
+  {
+    title: 'Operadores e fluxo de dados',
+    meta: '4 aulas · 1 prática',
+    duration: '24 min',
+    lesson: 'Fazer cálculos e perguntas precisas',
+    lead: 'Operadores permitem transformar valores, comparar informações e construir condições que o programa consegue testar.',
+    concept: 'Um operador representa uma ação sobre um ou mais valores',
+    text: 'Somar, comparar e combinar perguntas são ações diferentes. Entender o papel de cada operador evita resultados inesperados e prepara você para escrever condições corretas em Python.',
+    example: '<span class="code-comment"># calcular e comparar</span><br><span class="line-no">01</span> total = preco * quantidade<br><span class="line-no">02</span> desconto = total &gt;= 100<br><span class="line-no">03</span> pode = desconto E cliente_cadastrado',
+    goal: 'Reconhecer operadores matemáticos, relacionais e lógicos na construção de soluções.',
+    details: {
+      intro: 'Um programa precisa transformar valores e fazer perguntas. Operadores são os símbolos e palavras que descrevem essas ações; eles conectam os dados ao raciocínio do algoritmo.',
+      whatTitle: 'Operadores expressam relações entre valores',
+      what: 'Operadores matemáticos calculam quantidades. Operadores relacionais perguntam se uma relação é verdadeira, como “maior que” ou “igual a”. Operadores lógicos combinam respostas, permitindo dizer que duas condições precisam ser verdadeiras ou que basta uma delas.',
+      why: 'Quando você identifica o tipo de pergunta, escolhe uma operação mais segura. Somar preços é diferente de comparar um total com um limite; juntar duas condições é diferente de escolher entre dois caminhos.',
+      stepsTitle: 'Construa uma expressão com cuidado',
+      steps: [
+        'Liste os valores necessários e dê nomes que indiquem seu significado.',
+        'Escolha a operação: cálculo, comparação ou combinação de perguntas.',
+        'Observe a ordem: parênteses podem deixar a intenção explícita.',
+        'Teste valores normais, iguais ao limite e fora do limite.',
+        'Leia o resultado como uma frase para verificar se ele responde à pergunta.'
+      ],
+      mistakes: [
+        'Confundir “receber um valor” com “comparar dois valores”.',
+        'Esquecer o caso de igualdade em uma regra de limite.',
+        'Misturar duas perguntas sem decidir se as duas são necessárias ou se apenas uma basta.'
+      ],
+      bridgeTitle: 'A ponte para os operadores Python',
+      python: 'No desktop, você praticará +, -, *, /, //, %, **, comparações e as palavras and, or e not. A sintaxe é curta, mas a decisão sobre qual pergunta fazer vem da lógica.',
+      check: 'Você entendeu quando consegue explicar o que uma expressão calcula e qual pergunta booleana ela responde.'
+    },
+    exercises: [{
+      title: 'Monte uma regra de aprovação',
+      prompt: 'Escreva um pseudocódigo que calcule a média de duas notas e indique APROVADO quando a média for maior ou igual a 6.',
+      tip: 'primeiro calcule; depois compare o resultado.',
+      starter: 'media = (nota1 + nota2) / 2\nSE \n    MOSTRAR "APROVADO"\nSENÃO\n    MOSTRAR "REVISAR"\n',
+      check(code) {
+        if (!/media/i.test(code) || !/>=\s*6/.test(code)) return { type: 'error', title: 'A regra ainda não está completa', sub: 'Calcule média e compare com 6.', body: 'A condição precisa usar a média já calculada e o limite de aprovação.' };
+        return { type: 'success', title: 'Regra bem definida!', sub: 'Você conectou cálculo e comparação.', body: 'Em Python, essa expressão poderá ser usada dentro de um if.' };
+      },
+      hints: ['Use a variável media na pergunta.', 'O limite é 6.', 'Não esqueça o caminho alternativo para médias menores.']
+    }]
+  },
+  {
+    title: 'Fluxogramas e eficiência',
+    meta: '4 aulas · 1 prática',
+    duration: '22 min',
+    lesson: 'Visualizar, comparar e melhorar soluções',
+    lead: 'Fluxogramas tornam o caminho do algoritmo visível e ajudam a encontrar repetições, decisões desnecessárias e etapas confusas.',
+    concept: 'Uma boa solução pode ser desenhada, testada e comparada antes do código',
+    text: 'Símbolos e setas mostram início, entrada, processamento, decisão e saída. O desenho não substitui o raciocínio; ele torna o raciocínio fácil de revisar.',
+    example: '<span class="code-comment"># leitura de um fluxograma</span><br><span class="line-no">01</span> INÍCIO → ler nota<br><span class="line-no">02</span> DECISÃO: nota &gt;= 6?<br><span class="line-no">03</span> SIM → aprovado | NÃO → revisar',
+    goal: 'Representar caminhos, testar casos e escolher soluções mais simples e eficientes.',
+    details: {
+      intro: 'Quando o algoritmo cresce, ler apenas frases pode não ser suficiente. Um fluxograma mostra o caminho e torna visível onde uma decisão divide a execução ou onde uma repetição volta para uma etapa anterior.',
+      whatTitle: 'Um fluxograma é um mapa do algoritmo',
+      what: 'Cada forma representa uma função: começo e fim, entrada ou saída, processamento e decisão. As setas indicam a ordem. A pergunta mais importante não é desenhar bonito; é garantir que todo caminho tenha uma continuação e um encerramento.',
+      why: 'Desenhar antes de codar economiza esforço. Você pode perceber uma decisão repetida, um caminho sem saída ou uma etapa que deveria acontecer apenas uma vez. Também fica mais fácil explicar a solução para outra pessoa.',
+      stepsTitle: 'Compare duas soluções',
+      steps: [
+        'Desenhe o caminho básico que resolve um caso comum.',
+        'Adicione decisões para os casos que realmente mudam o resultado.',
+        'Teste o caminho com exemplos diferentes e marque cada seta seguida.',
+        'Conte etapas e repetições para perceber onde há trabalho desnecessário.',
+        'Simplifique sem remover uma regra necessária e teste novamente.'
+      ],
+      mistakes: [
+        'Criar um caminho que não chega a uma saída.',
+        'Adicionar decisões que não mudam o resultado.',
+        'Confundir uma solução mais curta com uma solução correta em todos os casos.'
+      ],
+      bridgeTitle: 'A ponte para projetos Python',
+      python: 'No desktop, cada bloco do fluxograma aparecerá como entrada, cálculo, if, loop ou função. O objetivo é usar o desenho para planejar projetos antes de abrir o editor.',
+      check: 'Você entendeu quando consegue seguir todas as setas de um algoritmo e explicar por que cada decisão existe.'
+    },
+    exercises: [{
+      title: 'Revise o caminho',
+      prompt: 'Descreva um fluxograma textual para uma senha: ler senha, comparar com a senha correta e mostrar acesso permitido ou negado.',
+      tip: 'uma decisão precisa ter os dois caminhos.',
+      starter: 'INÍCIO\nENTRADA: \nDECISÃO: \nSIM: \nNÃO: \nFIM\n',
+      check(code) {
+        if (!/entrada/i.test(code) || !/decis/i.test(code) || !/sim/i.test(code) || !/n[aã]o/i.test(code)) return { type: 'error', title: 'O mapa está incompleto', sub: 'Inclua entrada, decisão e os dois caminhos.', body: 'Um fluxograma textual precisa mostrar como o algoritmo reage quando a senha está correta e quando está incorreta.' };
+        return { type: 'success', title: 'Caminho revisado!', sub: 'Você representou uma decisão completa.', body: 'Esse planejamento pode ser convertido em um if no programa desktop.' };
+      },
+      hints: ['A entrada é a senha digitada.', 'A decisão compara a senha com um valor esperado.', 'Escreva uma saída para SIM e outra para NÃO.']
+    }]
   }
 ];
 
@@ -742,6 +874,66 @@ const longReadings = [
       { heading: 'O que levar para o programa desktop', paragraphs: [
         `No Python, você verá mensagens de erro e poderá usar a saída do programa para observar valores. Leia a mensagem, encontre a linha indicada e compare o comportamento com o objetivo. Não ignore um erro porque ele parece assustador: ele é uma pista produzida pelo próprio programa.`,
         `A habilidade de depurar cresce com prática. Você não precisa acertar tudo na primeira tentativa; precisa aprender a investigar de forma cada vez mais organizada.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: problema, código e execução',
+    sections: [
+      { heading: 'A palavra programa esconde várias etapas', paragraphs: [
+        `Quando alguém diz “faça um programa”, parece que basta abrir um editor e começar a digitar. Mas uma solução passa por etapas diferentes. Existe uma necessidade, uma ideia de solução, uma descrição organizada e uma tradução para uma linguagem. Separar essas etapas ajuda a aprender sem decorar comandos soltos.`,
+        `Imagine um programa que calcula a média de duas notas. O problema é descobrir o resultado. O algoritmo precisa dizer que receberemos duas notas, somaremos os valores e dividiremos por dois. O código-fonte será a forma de escrever isso em Python. A execução será o momento em que o computador usa valores concretos e mostra a média.`
+      ] },
+      { heading: 'Entrada, processamento e saída', paragraphs: [
+        `Uma forma simples de analisar qualquer programa é procurar três partes. A entrada é a informação que chega: uma nota digitada, um arquivo ou um valor já guardado. O processamento transforma essa informação: soma, compara, organiza ou repete. A saída é o resultado que permite verificar o que aconteceu.`,
+        `Essa separação não exige Python. Você pode fazer uma tabela no papel. Para a média, a entrada são nota1 e nota2; o processamento é (nota1 + nota2) / 2; a saída é a média. Se uma dessas partes estiver indefinida, o código provavelmente ficará confuso.`
+      ] },
+      { heading: 'Código-fonte, arquivo e execução', paragraphs: [
+        `O código-fonte é escrito por pessoas e segue as regras da linguagem. Quando você salva esse texto em um arquivo com extensão .py, ele pode ser executado novamente. No modo interativo, você testa uma instrução e observa o resultado imediatamente; no arquivo, você organiza uma solução que pode ser corrigida e compartilhada.`,
+        `Mensagens de erro também fazem parte da execução. Elas podem apontar uma linha com sintaxe inválida ou revelar que a lógica produziu um resultado inesperado. Um erro não significa que você não serve para programar: significa que existe uma diferença entre o que foi escrito e o que o computador conseguiu fazer.`
+      ] },
+      { heading: 'O que guardar para o programa', paragraphs: [
+        `Antes de aprender print, input ou qualquer outra função, guarde o fluxo: definir o objetivo, identificar entradas, planejar o processamento, indicar a saída e testar exemplos. A linguagem muda a escrita, mas essa forma de pensar continua útil em calculadoras, jogos, automações e sistemas grandes.`
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: operadores e perguntas precisas',
+    sections: [
+      { heading: 'Uma expressão é uma pequena pergunta ou transformação', paragraphs: [
+        `Quando escrevemos total = preco * quantidade, estamos descrevendo uma transformação: dois valores entram e um total é produzido. Quando escrevemos total >= 100, o resultado deixa de ser uma quantidade e passa a ser uma resposta: verdadeiro ou falso. Entender essa diferença prepara o caminho para as condições.`,
+        `O sinal de atribuição, representado no pseudocódigo por GUARDAR, coloca um resultado em um nome. Já uma comparação pergunta sobre uma relação. Se você confundir essas ações, pode guardar um valor quando queria verificar uma regra ou comparar quando queria atualizar uma variável.`
+      ] },
+      { heading: 'Matemática e limites', paragraphs: [
+        `Adição, subtração, multiplicação e divisão aparecem em quase todos os programas. Também existem operações para divisão inteira, resto e potência. Mais importante do que decorar símbolos é testar valores conhecidos e conferir se o resultado responde ao problema.`,
+        `Limites exigem atenção. “Maior que 6” não inclui 6; “maior ou igual a 6” inclui. Um teste com o valor exato do limite costuma revelar erros que não aparecem quando usamos apenas valores muito altos ou muito baixos.`
+      ] },
+      { heading: 'Combinando decisões', paragraphs: [
+        `Algumas regras precisam de duas condições ao mesmo tempo, como ter idade suficiente e possuir autorização. Outras aceitam qualquer uma de duas situações, como ser estudante ou ter um cupom. Em lógica, podemos escrever E, OU e NÃO para deixar essa relação clara antes de escolher as palavras da linguagem.`,
+        `Faça uma tabela simples para testar combinações. Liste os valores possíveis e escreva o resultado esperado. Isso impede que uma expressão pareça correta apenas porque foi testada em um único cenário.`
+      ] },
+      { heading: 'Ponte para Python', paragraphs: [
+        `No Python, os operadores serão escritos com símbolos como +, -, *, /, ==, >= e palavras como and, or e not. A sintaxe será uma ferramenta para registrar um raciocínio que você já consegue explicar em português. `
+      ] }
+    ]
+  },
+  {
+    title: 'Aula completa: fluxogramas e eficiência',
+    sections: [
+      { heading: 'Desenhar é tornar o caminho visível', paragraphs: [
+        `Um fluxograma transforma a sequência em um mapa. O início mostra de onde partimos, entradas e saídas mostram a comunicação com o mundo, retângulos representam ações e losangos representam perguntas. As setas contam a história da execução.`,
+        `Não existe valor em criar um desenho bonito que não possa ser seguido. Para revisar, escolha um caso concreto e percorra cada seta. Se você chegar a um caminho sem saída ou não souber qual seta seguir, o algoritmo ainda precisa de uma decisão mais clara.`
+      ] },
+      { heading: 'Casos normais e casos de limite', paragraphs: [
+        `Uma solução deve ser observada em mais de um cenário. Para uma senha, teste a senha correta, uma senha errada e uma entrada vazia. Para uma média, teste notas comuns, notas iguais ao limite e valores inválidos. Cada exemplo funciona como uma pergunta ao algoritmo.`,
+        `O teste de mesa consiste em acompanhar valores em uma tabela. Escreva a instrução, os valores atuais e o resultado esperado. Esse hábito será muito útil quando os programas Python tiverem várias variáveis e repetições.`
+      ] },
+      { heading: 'Quando uma solução pode melhorar', paragraphs: [
+        `Eficiência não significa sempre escrever menos linhas. Uma solução eficiente evita trabalho repetido, encerra quando já sabe a resposta e organiza o problema para não recalcular a mesma coisa sem necessidade. Primeiro garanta a correção; depois compare alternativas.`,
+        `Uma solução mais curta pode ser difícil de entender, e uma solução mais rápida pode exigir mais memória. No começo, prefira clareza e correção. Quando você souber medir o comportamento, poderá fazer escolhas melhores.`
+      ] },
+      { heading: 'Preparação para os projetos', paragraphs: [
+        `Antes de iniciar uma calculadora, jogo ou sistema, desenhe o caminho principal, liste as entradas, descreva os resultados e pense nos casos de erro. O fluxograma é um rascunho que permite conversar sobre a solução antes de transformar cada bloco em Python.`
       ] }
     ]
   }

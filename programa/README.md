@@ -22,16 +22,28 @@ No Windows, talvez o comando seja:
 py pytrilha_desktop.py
 ```
 
-## O que já existe
+## Trilha de estudos
 
-A primeira versão contém aulas de `print()`, variáveis, tipos de dados, operações, entrada com `input()`, condições, repetições, listas, dicionários, funções, depuração e um projeto de calculadora. Cada aula possui uma explicação, exemplo, desafio, editor de código, execução real, saída do Python e dicas graduais. Depois de executar, o programa também verifica se o código atende ao objetivo do exercício.
+As aulas aparecem em ordem e também ficam organizadas por estágio:
 
-O programa salva o progresso em `progresso.json` na própria pasta. A execução tem um limite curto de tempo para interromper repetições que nunca terminam.
+1. **Fundamentos:** `print()`, variáveis, tipos, entrada, conversão, condições, repetições, funções, operadores, booleanos e strings.
+2. **Estruturas de dados:** listas, dicionários, tuplas, conjuntos e compreensões.
+3. **Erros e arquivos:** depuração, exceções, arquivos de texto e JSON.
+4. **Organização:** módulos, imports e classes/objetos.
+5. **Qualidade:** testes com `assert` e refatoração.
+6. **Ambiente profissional:** ambientes virtuais, `pip` e organização de dependências.
+7. **Projetos:** calculadora e agenda de contatos.
+
+Cada aula possui uma explicação, exemplo, desafio, editor de código, execução real, saída do Python, dicas graduais e correção guiada. O estudante deve ler o conceito, observar o exemplo, tentar a atividade e só então avançar.
+
+O programa salva o progresso em `progresso.json` na própria pasta. A execução acontece localmente com o interpretador Python da máquina, em subprocesso, dentro da pasta do programa. Existe um limite curto de tempo para interromper repetições que nunca terminam.
+
+Quando o código usa `input()`, o programa solicita os valores em uma janela e os envia ao processo na ordem informada.
 
 ## Segurança
 
 O código é executado localmente na máquina do estudante usando o interpretador Python. Por isso, o programa mostra um aviso: execute apenas códigos que você entende ou que recebeu do PyTrilha. A aplicação não usa privilégios administrativos e executa os exercícios dentro da pasta do programa.
 
-## Próximos passos
+## Próximas expansões
 
-A versão seguinte pode incluir arquivos, módulos, testes mais completos, visualização linha por linha e instaladores (`.exe`, `.dmg` e pacotes Linux).
+A base está preparada para receber novas trilhas de APIs, banco de dados, automação, testes mais completos, ciência de dados, orientação a objetos avançada, instaladores (`.exe`, `.dmg` e pacotes Linux) e projetos maiores.

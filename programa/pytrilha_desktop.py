@@ -135,6 +135,153 @@ LESSONS.extend([
 ])
 
 
+LESSONS.extend([
+    {
+        "stage": "Fundamentos",
+        "title": "Operadores e expressões",
+        "topic": "+, -, *, /, //, %, **",
+        "explanation": "Operadores transformam valores. A soma, a subtração, a multiplicação e a divisão podem ser combinadas em expressões. // faz divisão inteira, % mostra o resto e ** representa potência.",
+        "example": "total = 17\nprint(total // 5)\nprint(total % 5)\nprint(2 ** 3)",
+        "exercise": "Crie a variável total = 17 e mostre a divisão inteira por 5, o resto e 2 elevado a 3.",
+        "starter": "total = 17\n# mostre os três resultados\n",
+        "hints": ["Use // para divisão inteira.", "Use % para o resto.", "Use print(total // 5), print(total % 5) e print(2 ** 3)."],
+        "check": lambda code: ("//" in code and "%" in code and "**" in code and "print" in code, "Use //, % e ** em expressões mostradas com print()."),
+    },
+    {
+        "stage": "Fundamentos",
+        "title": "Booleanos e operadores lógicos",
+        "topic": "True, False, and, or, not",
+        "explanation": "Uma condição produz True ou False. and exige que as duas perguntas sejam verdadeiras, or aceita pelo menos uma e not inverte o resultado.",
+        "example": "idade = 20\ntem_ingresso = True\nliberado = idade >= 18 and tem_ingresso\nprint(liberado)",
+        "exercise": "Crie uma regra que libere a entrada somente quando idade >= 18 e tem_ingresso for True.",
+        "starter": "idade = 20\ntem_ingresso = True\n# crie liberado\n",
+        "hints": ["A comparação idade >= 18 produz um booleano.", "Use and para exigir as duas regras.", "Guarde a expressão em liberado e mostre o resultado."],
+        "check": lambda code: ("and" in code and ">=" in code and "print" in code, "Combine idade >= 18 e tem_ingresso com and e mostre o resultado."),
+    },
+    {
+        "stage": "Fundamentos",
+        "title": "Strings e formatação",
+        "topic": "texto, índices e f-strings",
+        "explanation": "Strings são sequências de caracteres. Você pode consultar índices, usar len() e montar mensagens com f-strings. O texto continua sendo texto até ser convertido para outro tipo.",
+        "example": "nome = 'Ana'\nidade = 20\nprint(nome[0])\nprint(f'{nome} tem {idade} anos')",
+        "exercise": "Crie nome e idade e mostre uma frase formatada com f-string; também mostre o primeiro caractere do nome.",
+        "starter": "nome = 'Ana'\nidade = 20\n# escreva as duas saídas\n",
+        "hints": ["O primeiro índice é 0.", "Uma f-string começa com f antes das aspas.", "Use {nome} e {idade} dentro da frase."],
+        "check": lambda code: (("f'" in code or 'f"' in code) and "nome[0]" in code and "print" in code, "Use nome[0] e uma f-string para produzir as duas saídas."),
+    },
+    {
+        "stage": "Estruturas de dados",
+        "title": "Tuplas e conjuntos",
+        "topic": "tuple e set",
+        "explanation": "Tuplas agrupam valores que não devem ser alterados, enquanto conjuntos armazenam itens sem repetição. Escolher a estrutura certa comunica a intenção do programa.",
+        "example": "coordenada = (10, 20)\ncores = {'azul', 'azul', 'verde'}\nprint(coordenada[0])\nprint(cores)",
+        "exercise": "Crie uma tupla ponto com dois valores e um conjunto de números repetidos; mostre o primeiro valor e o conjunto.",
+        "starter": "# crie ponto e numeros\n",
+        "hints": ["Tuplas usam parênteses.", "Conjuntos usam chaves.", "Mostre ponto[0] e numeros com print()."],
+        "check": lambda code: ("(" in code and "{" in code and "print" in code, "Crie uma tupla, um conjunto e mostre seus valores."),
+    },
+    {
+        "stage": "Estruturas de dados",
+        "title": "Compreensões",
+        "topic": "list comprehension",
+        "explanation": "Uma compreensão de lista cria uma nova lista a partir de uma sequência. Ela é útil quando a transformação é curta e clara, mas não deve esconder um raciocínio complicado.",
+        "example": "quadrados = [numero ** 2 for numero in range(5)]\nprint(quadrados)",
+        "exercise": "Crie uma lista chamada pares com os números pares de 0 a 10 usando uma compreensão.",
+        "starter": "# crie a lista pares\n",
+        "hints": ["Comece com colchetes.", "Percorra range(11).", "Use if numero % 2 == 0 para filtrar."],
+        "check": lambda code: ("pares" in code and "for" in code and "range" in code and "[" in code, "Use uma compreensão de lista chamada pares com for e range()."),
+    },
+    {
+        "stage": "Erros e arquivos",
+        "title": "Exceções e validação",
+        "topic": "try e except",
+        "explanation": "Exceções informam que uma operação não pôde ser concluída. try envolve a tentativa; except trata um erro esperado sem esconder problemas desconhecidos.",
+        "example": "try:\n    idade = int(input('Idade: '))\nexcept ValueError:\n    print('Digite um número inteiro')",
+        "exercise": "Escreva um try/except que tente converter texto para inteiro e mostre uma mensagem quando ocorrer ValueError.",
+        "starter": "texto = 'abc'\n# escreva try e except\n",
+        "hints": ["A tentativa fica dentro de try:.", "Capture ValueError.", "No except, use print() para orientar a pessoa."],
+        "check": lambda code: ("try" in code and "except" in code and "ValueError" in code, "Use try, except e ValueError para tratar a conversão."),
+    },
+    {
+        "stage": "Erros e arquivos",
+        "title": "Arquivos de texto",
+        "topic": "with open",
+        "explanation": "Arquivos permitem guardar dados depois que o programa termina. with open() organiza a abertura e o fechamento do arquivo, reduzindo o risco de deixar um recurso aberto.",
+        "example": "with open('anotacoes.txt', 'w', encoding='utf-8') as arquivo:\n    arquivo.write('Primeira anotação')\n\nwith open('anotacoes.txt', encoding='utf-8') as arquivo:\n    print(arquivo.read())",
+        "exercise": "Crie um arquivo chamado pratica.txt com write e depois leia seu conteúdo com read().",
+        "starter": "# escreva e depois leia pratica.txt\n",
+        "hints": ["Use with open(..., 'w') para escrever.", "Informe encoding='utf-8'.", "Abra novamente sem 'w' e use read()."],
+        "check": lambda code: ("with open" in code and "write" in code and "read" in code, "Use with open(), write() e read() no exercício."),
+    },
+    {
+        "stage": "Erros e arquivos",
+        "title": "Dados em JSON",
+        "topic": "json.load e json.dump",
+        "explanation": "JSON representa dicionários e listas em um formato que pode ser salvo e compartilhado. O módulo json converte entre estruturas Python e texto JSON.",
+        "example": "import json\ndados = {'nome': 'Ana', 'idade': 20}\ntexto = json.dumps(dados, ensure_ascii=False)\nprint(texto)",
+        "exercise": "Importe json, crie um dicionário dados e mostre sua representação JSON com dumps().",
+        "starter": "# crie dados e converta para JSON\n",
+        "hints": ["Comece com import json.", "Use um dicionário com pelo menos nome e idade.", "Passe dados para json.dumps()."],
+        "check": lambda code: ("import json" in code and "dumps" in code and "dados" in code, "Importe json, crie dados e use json.dumps(dados)."),
+    },
+    {
+        "stage": "Organização",
+        "title": "Módulos e imports",
+        "topic": "import e biblioteca padrão",
+        "explanation": "Módulos organizam código reutilizável. A biblioteca padrão oferece ferramentas prontas, como math para matemática e random para escolhas aleatórias.",
+        "example": "import math\nraiz = math.sqrt(25)\nprint(raiz)",
+        "exercise": "Importe math e mostre a raiz quadrada de 81 usando math.sqrt().",
+        "starter": "# importe math e calcule a raiz\n",
+        "hints": ["Use import math.", "A função se chama math.sqrt().", "Passe 81 para a função e mostre o resultado."],
+        "check": lambda code: ("import math" in code and "sqrt" in code and "print" in code, "Use import math e print(math.sqrt(81))."),
+    },
+    {
+        "stage": "Organização",
+        "title": "Classes e objetos",
+        "topic": "class, __init__ e self",
+        "explanation": "Uma classe descreve um tipo de objeto. __init__ prepara seus atributos e self representa o próprio objeto durante a execução de um método.",
+        "example": "class Pessoa:\n    def __init__(self, nome):\n        self.nome = nome\n\npessoa = Pessoa('Ana')\nprint(pessoa.nome)",
+        "exercise": "Crie uma classe Livro com título no __init__, instancie um livro e mostre seu título.",
+        "starter": "# crie a classe Livro\n",
+        "hints": ["Comece com class Livro:.", "Use __init__(self, titulo).", "Crie livro = Livro('...') e mostre livro.titulo."],
+        "check": lambda code: ("class Livro" in code and "__init__" in code and "self" in code and "print" in code, "Crie Livro com __init__, self e mostre o atributo título."),
+    },
+    {
+        "stage": "Qualidade",
+        "title": "Testes e refatoração",
+        "topic": "assert e funções pequenas",
+        "explanation": "Testar significa verificar o comportamento esperado com exemplos. Uma função pequena e clara é mais fácil de testar, corrigir e reutilizar.",
+        "example": "def dobro(valor):\n    return valor * 2\n\nassert dobro(4) == 8\nprint('teste passou')",
+        "exercise": "Crie uma função soma(a, b) que retorne a soma e use assert para verificar soma(2, 3) == 5.",
+        "starter": "# crie soma e teste com assert\n",
+        "hints": ["Defina soma com dois parâmetros.", "Use return a + b.", "Escreva assert soma(2, 3) == 5."],
+        "check": lambda code: ("def soma" in code and "return" in code and "assert" in code, "Defina soma com return e verifique o resultado com assert."),
+    },
+    {
+        "stage": "Ambiente profissional",
+        "title": "Projetos, venv e pip",
+        "topic": "ambiente isolado",
+        "explanation": "Projetos profissionais precisam separar dependências. Um ambiente virtual evita que bibliotecas de um projeto alterem outro; pip instala pacotes e requirements registra dependências.",
+        "example": "python -m venv .venv\n# Linux/macOS: source .venv/bin/activate\n# Windows: .venv\\Scripts\\activate\npip install pacote",
+        "exercise": "Escreva um plano com três linhas para criar um ambiente virtual, ativá-lo e registrar dependências.",
+        "starter": "1.\n2.\n3.\n",
+        "hints": ["A criação usa python -m venv .venv.", "A ativação depende do sistema operacional.", "requirements.txt pode registrar as dependências."],
+        "check": lambda code: ("venv" in code and "activate" in code.lower() and ("pip" in code or "requirements" in code), "Inclua venv, ativação e pip ou requirements.txt no plano."),
+    },
+    {
+        "stage": "Projetos",
+        "title": "Projeto: agenda de contatos",
+        "topic": "listas, dicionários e funções",
+        "explanation": "Projetos juntam conceitos. Uma agenda pode armazenar dicionários em uma lista, separar ações em funções e oferecer um menu de entrada para a pessoa escolher o próximo passo.",
+        "example": "contatos = []\ndef adicionar(nome, telefone):\n    contatos.append({'nome': nome, 'telefone': telefone})\n\nadicionar('Ana', '9999-0000')\nprint(contatos)",
+        "exercise": "Crie uma lista contatos e uma função adicionar(nome, telefone) que inclua um dicionário na lista.",
+        "starter": "contatos = []\n# crie a função adicionar\n",
+        "hints": ["A função recebe nome e telefone.", "Use contatos.append().", "O item adicionado deve ser um dicionário com as duas chaves."],
+        "check": lambda code: ("contatos" in code and "def adicionar" in code and "append" in code and "telefone" in code, "Crie adicionar e use append para guardar nome e telefone."),
+    },
+])
+
+
 def load_progress() -> dict:
     try:
         return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
@@ -184,7 +331,7 @@ class PyTrilhaApp(tk.Tk):
         self.lesson_list = ttk.Treeview(left, show="tree", selectmode="browse")
         self.lesson_list.pack(fill="both", expand=True, padx=12, pady=(0, 16))
         for i, lesson in enumerate(LESSONS):
-            self.lesson_list.insert("", "end", iid=str(i), text=f"  {i + 1:02d}  {lesson['title']}")
+            self.lesson_list.insert("", "end", iid=str(i), text=f"  {i + 1:02d}  [{lesson.get('stage', 'Fundamentos')}] {lesson['title']}")
         self.lesson_list.bind("<<TreeviewSelect>>", self._on_select_lesson)
 
         right = tk.Frame(body, bg="#0b1220")
@@ -232,7 +379,7 @@ class PyTrilhaApp(tk.Tk):
         self.hint_index = 0
         lesson = LESSONS[index]
         self.title_label.config(text=lesson["title"])
-        self.topic_label.config(text=f"AULA {index + 1:02d}  •  {lesson['topic']}")
+        self.topic_label.config(text=f"{lesson.get('stage', 'Fundamentos').upper()}  •  AULA {index + 1:02d}  •  {lesson['topic']}")
         self.explanation.config(text=lesson["explanation"])
         self.example.configure(state="normal")
         self.example.delete("1.0", "end")
