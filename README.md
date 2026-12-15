@@ -1,13 +1,7 @@
 # Código Claro — Python do zero
 
-Um site gratuito para quem está começando a aprender programação com Python.
+Trilha gratuita para aprender Python do primeiro passo até projetos de portfólio.
 
-O projeto apresenta uma trilha progressiva, aulas curtas, explicações detalhadas, exemplos de código e orientação para preparar o ambiente de estudo em computador, Android ou iPhone.
+O site organiza uma aula inicial e 30 módulos em seis níveis: primeiros passos, fundamentos, intermediário, profissional, ecossistema e projetos. Cada módulo apresenta objetivo, comandos essenciais, prática, projeto e explicação detalhada.
 
-## Publicação
-
-Este repositório é compatível com GitHub Pages. A página inicial está em `index.html` e os estilos e interações estão em `styles.css` e `app.js`.
-
-## Licença
-
-Conteúdo educacional aberto para estudo e adaptação.
+O projeto é uma página estática compatível com GitHub Pages. A página está em `index.html`, os estilos em `styles.css` e a trilha interativa em `app.js`.
