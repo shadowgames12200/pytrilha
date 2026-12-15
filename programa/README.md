@@ -34,7 +34,9 @@ As aulas aparecem em ordem e também ficam organizadas por estágio:
 6. **Ambiente profissional:** ambientes virtuais, `pip` e organização de dependências.
 7. **Projetos:** calculadora e agenda de contatos.
 
-Cada aula possui uma explicação, exemplo, desafio, editor de código, execução real, saída do Python, dicas graduais e correção guiada. O estudante deve ler o conceito, observar o exemplo, tentar a atividade e só então avançar.
+Cada aula possui objetivo, teoria, exemplo cotidiano, exemplo de código, resultado esperado, explicação linha por linha, erro comum, exercício guiado, exercício independente, dicas graduais e solução comentada. O estudante deve ler o conceito, observar o exemplo, tentar a atividade e só então avançar.
+
+O botão de execução roda o código com entradas de teste e verifica o comportamento observado na saída. O programa também permite abrir arquivo, salvar código, copiar para a área de transferência e restaurar o exercício inicial.
 
 O programa salva o progresso em `progresso.json` na própria pasta. A execução acontece localmente com o interpretador Python da máquina, em subprocesso, dentro da pasta do programa. Existe um limite curto de tempo para interromper repetições que nunca terminam.
 
@@ -46,4 +48,4 @@ O código é executado localmente na máquina do estudante usando o interpretado
 
 ## Próximas expansões
 
-A base está preparada para receber novas trilhas de APIs, banco de dados, automação, testes mais completos, ciência de dados, orientação a objetos avançada, instaladores (`.exe`, `.dmg` e pacotes Linux) e projetos maiores.
+A receita `pytrilha_desktop.spec` e o workflow `.github/workflows/windows-installer.yml` geram um executável Windows com PyInstaller quando uma nova tag `v*` é criada. A execução local também pode ser feita com `programa/build_windows.bat`. A base está preparada para receber novas trilhas de APIs, banco de dados, automação, testes mais completos, ciência de dados, orientação a objetos avançada, instaladores para macOS/Linux e projetos maiores.

@@ -6,6 +6,7 @@ Requer apenas Python 3.10+ e Tkinter.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -282,6 +283,57 @@ LESSONS.extend([
 ])
 
 
+# Metadados pedagógicos e testes de comportamento para todas as aulas.
+BEHAVIOR_TESTS = {
+    "Seu primeiro programa": {"contains": ["Python começa"]},
+    "Variáveis": {"nonempty": True},
+    "Condições": {"contains_any": ["maior", "Pode", "pode"]},
+    "Repetições": {"contains": ["oi"], "count": {"oi": 3}},
+    "Funções": {"contains_any": ["Olá", "Ola"]},
+    "Tipos de dados": {"contains_any": ["int", "<class"]},
+    "Entrada e conversão": {"inputs": "3\n4\n", "contains": ["7"]},
+    "Listas": {"contains_any": ["maçã", "banana", "["]},
+    "Dicionários": {"contains_any": ["Ana", "nome"]},
+    "Entender erros": {"contains": ["21"]},
+    "Projeto: calculadora": {"inputs": "3\n2\n", "contains": ["5", "1"]},
+    "Operadores e expressões": {"contains": ["3", "2", "8"]},
+    "Booleanos e operadores lógicos": {"contains_any": ["True", "true"]},
+    "Strings e formatação": {"contains_any": ["Ana", "A"]},
+    "Tuplas e conjuntos": {"contains_any": ["10", "20"]},
+    "Compreensões": {"contains_any": ["0", "2", "4", "6", "8", "10"]},
+    "Exceções e validação": {"contains_any": ["número", "numero", "ValueError", "Digite"]},
+    "Arquivos de texto": {"contains_any": ["Primeira", "anotação"]},
+    "Dados em JSON": {"contains": ["nome", "idade"]},
+    "Módulos e imports": {"contains": ["9"]},
+    "Classes e objetos": {"contains_any": ["Ana", "Livro"]},
+    "Testes e refatoração": {"contains_any": ["teste passou", "passed"]},
+    "Projetos, venv e pip": {"nonempty": True},
+    "Projeto: agenda de contatos": {"contains": ["nome", "telefone"]},
+}
+
+
+def _prepare_lessons() -> None:
+    """Garante uma ficha de estudo completa para cada aula existente."""
+    for lesson in LESSONS:
+        title = lesson["title"]
+        example = lesson.get("example", "")
+        lines = [line for line in example.splitlines() if line.strip()]
+        lesson.setdefault("objective", lesson.get("exercise", "Compreender e praticar o conceito da aula."))
+        lesson.setdefault("theory", lesson.get("explanation", "Leia a explicação e observe como o conceito aparece no código."))
+        lesson.setdefault("daily_example", f"No cotidiano, pense em uma situação que envolva {lesson.get('topic', title)}. Descreva primeiro o que entra, o que acontece e qual resultado você espera.")
+        lesson.setdefault("commented_code", example)
+        lesson.setdefault("expected_output", "A saída deve mostrar um resultado coerente com o objetivo do desafio e sem mensagem de erro.")
+        lesson.setdefault("line_by_line", [f"Linha {i}: {line} — identifique a informação, a ação ou a decisão desta linha." for i, line in enumerate(lines, 1)])
+        lesson.setdefault("common_error", lesson.get("hints", ["Leia a mensagem de erro e compare com o objetivo."])[0])
+        lesson.setdefault("guided_exercise", lesson.get("exercise", "Refaça o exemplo alterando um valor e observe o resultado."))
+        lesson.setdefault("independent_exercise", f"Crie uma variação de {title.lower()} usando um exemplo seu, sem copiar o exemplo da aula.")
+        lesson.setdefault("solution", example)
+        lesson["behavior"] = BEHAVIOR_TESTS.get(title, {"nonempty": True})
+
+
+_prepare_lessons()
+
+
 def load_progress() -> dict:
     try:
         return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
@@ -344,8 +396,17 @@ class PyTrilhaApp(tk.Tk):
         self.topic_label.pack(fill="x", pady=(5, 14))
         self.explanation = tk.Label(self.content, text="", fg="#a9b8c9", bg="#0b1220", justify="left", wraplength=760, anchor="w", font=("Arial", 12), padx=16, pady=16, bd=1, relief="solid")
         self.explanation.pack(fill="x")
-        tk.Label(self.content, text="EXEMPLO", fg="#71859e", bg="#0b1220", font=("Courier New", 9, "bold"), anchor="w").pack(fill="x", pady=(20, 6))
-        self.example = tk.Text(self.content, height=3, bg="#0a1422", fg="#ccebdd", insertbackground="#ffffff", font=("Courier New", 11), bd=1, relief="solid", padx=12, pady=8)
+        tk.Label(self.content, text="AULA COMPLETA", fg="#32d583", bg="#0b1220", font=("Courier New", 9, "bold"), anchor="w").pack(fill="x", pady=(16, 6))
+        guide_frame = tk.Frame(self.content, bg="#0b1220")
+        guide_frame.pack(fill="x")
+        guide_scroll = ttk.Scrollbar(guide_frame, orient="vertical")
+        guide_scroll.pack(side="right", fill="y")
+        self.guide = tk.Text(guide_frame, height=9, bg="#101c2d", fg="#a9b8c9", font=("Arial", 10), bd=1, relief="solid", padx=12, pady=10, wrap="word", yscrollcommand=guide_scroll.set)
+        self.guide.pack(side="left", fill="both", expand=True)
+        guide_scroll.config(command=self.guide.yview)
+        self.guide.configure(state="disabled")
+        tk.Label(self.content, text="EXEMPLO COMENTADO", fg="#71859e", bg="#0b1220", font=("Courier New", 9, "bold"), anchor="w").pack(fill="x", pady=(14, 6))
+        self.example = tk.Text(self.content, height=5, bg="#0a1422", fg="#ccebdd", insertbackground="#ffffff", font=("Courier New", 11), bd=1, relief="solid", padx=12, pady=8)
         self.example.pack(fill="x")
         self.example.configure(state="disabled")
         tk.Label(self.content, text="DESAFIO", fg="#71859e", bg="#0b1220", font=("Courier New", 9, "bold"), anchor="w").pack(fill="x", pady=(18, 6))
@@ -365,8 +426,13 @@ class PyTrilhaApp(tk.Tk):
         actions = tk.Frame(self.content, bg="#0b1220")
         actions.pack(fill="x", pady=(12, 0))
         ttk.Button(actions, text="▶  Executar código", command=self.run_code).pack(side="left")
-        ttk.Button(actions, text="⌁  Pedir uma dica", command=self.show_hint).pack(side="left", padx=8)
-        ttk.Button(actions, text="Próxima aula  →", command=self.next_lesson).pack(side="right")
+        ttk.Button(actions, text="⌁  Dica", command=self.show_hint).pack(side="left", padx=5)
+        ttk.Button(actions, text="Abrir", command=self.open_file).pack(side="left", padx=3)
+        ttk.Button(actions, text="Salvar", command=self.save_file).pack(side="left", padx=3)
+        ttk.Button(actions, text="Copiar", command=self.copy_code).pack(side="left", padx=3)
+        ttk.Button(actions, text="Restaurar", command=self.restore_exercise).pack(side="left", padx=3)
+        self.next_button = ttk.Button(actions, text="Próxima aula  →", command=self.next_lesson)
+        self.next_button.pack(side="right")
         tk.Label(self.content, text="O código será executado na sua máquina. Execute apenas códigos que você entende.", fg="#8d7850", bg="#0b1220", font=("Arial", 9), anchor="w").pack(fill="x", pady=(10, 0))
 
     def _on_select_lesson(self, _event=None) -> None:
@@ -377,10 +443,26 @@ class PyTrilhaApp(tk.Tk):
     def load_lesson(self, index: int) -> None:
         self.lesson_index = index
         self.hint_index = 0
+        self.next_button.config(text="Próxima aula  →", state="normal")
         lesson = LESSONS[index]
         self.title_label.config(text=lesson["title"])
         self.topic_label.config(text=f"{lesson.get('stage', 'Fundamentos').upper()}  •  AULA {index + 1:02d}  •  {lesson['topic']}")
         self.explanation.config(text=lesson["explanation"])
+        guide_text = (
+            f"OBJETIVO\n{lesson['objective']}\n\n"
+            f"TEORIA\n{lesson['theory']}\n\n"
+            f"EXEMPLO DO COTIDIANO\n{lesson['daily_example']}\n\n"
+            f"RESULTADO ESPERADO\n{lesson['expected_output']}\n\n"
+            f"EXPLICAÇÃO LINHA POR LINHA\n" + "\n".join(lesson['line_by_line']) + "\n\n"
+            f"ERRO COMUM\n{lesson['common_error']}\n\n"
+            f"EXERCÍCIO GUIADO\n{lesson['guided_exercise']}\n\n"
+            f"EXERCÍCIO INDEPENDENTE\n{lesson['independent_exercise']}\n\n"
+            f"SOLUÇÃO COMENTADA\n{lesson['solution']}"
+        )
+        self.guide.configure(state="normal")
+        self.guide.delete("1.0", "end")
+        self.guide.insert("1.0", guide_text)
+        self.guide.configure(state="disabled")
         self.example.configure(state="normal")
         self.example.delete("1.0", "end")
         self.example.insert("1.0", lesson["example"])
@@ -398,39 +480,67 @@ class PyTrilhaApp(tk.Tk):
         self.output.insert("1.0", text)
         self.output.configure(state="disabled")
 
+    def _collect_inputs(self, code: str):
+        prompts = re.findall(r"input\(([^)]*)\)", code)
+        if not prompts:
+            return ""
+        values = []
+        for index, raw_prompt in enumerate(prompts, 1):
+            prompt = raw_prompt.strip().strip("'\"") or f"Entrada {index}"
+            value = simpledialog.askstring("Entrada do programa", f"Entrada {index} de {len(prompts)} — {prompt}", parent=self)
+            if value is None:
+                return None
+            values.append(value)
+        return "\n".join(values) + "\n"
+
+    def _execute_code(self, code: str, stdin_data: str = ""):
+        with tempfile.NamedTemporaryFile("w", suffix=".py", encoding="utf-8", delete=False) as file:
+            file.write(code)
+            path = file.name
+        try:
+            return subprocess.run([sys.executable, path], input=stdin_data, capture_output=True, text=True, timeout=4, cwd=BASE_DIR)
+        finally:
+            Path(path).unlink(missing_ok=True)
+
+    def _behavior_check(self, lesson: dict, code: str):
+        spec = lesson.get("behavior", {"nonempty": True})
+        result = self._execute_code(code, spec.get("inputs", ""))
+        output = (result.stdout or "")
+        if result.returncode != 0:
+            return False, "O teste comportamental encontrou um erro:\n" + (result.stderr or "O processo terminou com erro.")
+        normalized = output.casefold()
+        for expected in spec.get("contains", []):
+            if str(expected).casefold() not in normalized:
+                return False, f"No teste automático, a saída deveria conter: {expected!r}. Saída obtida: {output.strip()!r}"
+        if spec.get("contains_any") and not any(str(expected).casefold() in normalized for expected in spec["contains_any"]):
+            return False, f"A saída do teste não apresentou nenhum resultado esperado. Saída obtida: {output.strip()!r}"
+        if spec.get("nonempty") and not output.strip():
+            return False, "O programa executou, mas não produziu saída. Mostre o resultado do exercício."
+        for expected, amount in spec.get("count", {}).items():
+            if normalized.count(str(expected).casefold()) != amount:
+                return False, f"O teste esperava {amount} ocorrência(s) de {expected!r}; encontrou {normalized.count(str(expected).casefold())}."
+        return True, "Teste comportamental aprovado: a saída observada corresponde ao objetivo."
+
     def run_code(self) -> None:
         code = self.editor.get("1.0", "end-1c")
         if not code.strip():
             self._set_output("Escreva algum código antes de executar.", "#f2c94c")
             return
         try:
-            stdin_data = None
-            if "input(" in code:
-                typed = simpledialog.askstring(
-                    "Entrada do programa",
-                    "Digite os valores na ordem, separados por vírgula:\nExemplo: Ana, 20",
-                    parent=self,
-                )
-                if typed is None:
-                    return
-                stdin_data = "\n".join(part.strip() for part in typed.split(",")) + "\n"
-            with tempfile.NamedTemporaryFile("w", suffix=".py", encoding="utf-8", delete=False) as file:
-                file.write(code)
-                path = file.name
-            result = subprocess.run([sys.executable, path], input=stdin_data, capture_output=True, text=True, timeout=4, cwd=BASE_DIR)
-            output = result.stdout
+            stdin_data = self._collect_inputs(code)
+            if stdin_data is None:
+                return
+            result = self._execute_code(code, stdin_data)
+            output = result.stdout or ""
             if result.stderr:
                 output += ("\n" if output else "") + result.stderr
-            Path(path).unlink(missing_ok=True)
             if result.returncode == 0:
-                ok, guidance = LESSONS[self.lesson_index]["check"](code)
+                ok, guidance = self._behavior_check(LESSONS[self.lesson_index], code)
                 if ok:
-                    message = output or "(O programa terminou sem mostrar nada.)"
-                    self._set_output(message + "\n\n✓ O código executou e atende ao objetivo deste desafio.", "#b8e8cd")
+                    self._set_output((output or "(O programa terminou sem mostrar nada.)") + "\n\n✓ " + guidance, "#b8e8cd")
                     self._mark_completed()
                 else:
-                    message = output or "(O código executou sem mostrar saída.)"
-                    self._set_output(message + f"\n\n△ O código executou, mas ainda revise o desafio:\n{guidance}", "#f2c94c")
+                    self._set_output((output or "(O código executou, mas não mostrou saída.)") + f"\n\n△ {guidance}", "#f2c94c")
             else:
                 self._set_output(output or "O programa terminou com um erro.", "#ffad9e")
         except subprocess.TimeoutExpired:
@@ -452,12 +562,48 @@ class PyTrilhaApp(tk.Tk):
         self._set_output(f"Dica {min(self.hint_index, len(hints))}/{len(hints)}:\n{hint}", "#f2c94c")
 
     def next_lesson(self) -> None:
-        self.load_lesson((self.lesson_index + 1) % len(LESSONS))
+        if self.lesson_index >= len(LESSONS) - 1:
+            self.show_completion()
+            return
+        self.load_lesson(self.lesson_index + 1)
 
     def save_file(self) -> None:
-        path = filedialog.asksaveasfilename(defaultextension=".py", filetypes=[("Python", "*.py")])
+        path = filedialog.asksaveasfilename(defaultextension=".py", filetypes=[("Python", "*.py"), ("Todos os arquivos", "*.*")])
         if path:
             Path(path).write_text(self.editor.get("1.0", "end-1c"), encoding="utf-8")
+            self._set_output(f"Código salvo em:\n{path}", "#b8e8cd")
+
+    def open_file(self) -> None:
+        path = filedialog.askopenfilename(filetypes=[("Python", "*.py"), ("Texto", "*.txt"), ("Todos os arquivos", "*.*")])
+        if path:
+            self.editor.delete("1.0", "end")
+            self.editor.insert("1.0", Path(path).read_text(encoding="utf-8"))
+            self._set_output(f"Arquivo aberto:\n{path}")
+
+    def copy_code(self) -> None:
+        self.clipboard_clear()
+        self.clipboard_append(self.editor.get("1.0", "end-1c"))
+        self.update()
+        self._set_output("Código copiado para a área de transferência.", "#b8e8cd")
+
+    def restore_exercise(self) -> None:
+        self.editor.delete("1.0", "end")
+        self.editor.insert("1.0", LESSONS[self.lesson_index].get("starter", ""))
+        self._set_output("Exercício inicial restaurado.")
+
+    def show_completion(self) -> None:
+        self.title_label.config(text="Trilha Python concluída!")
+        self.topic_label.config(text="CONCLUSÃO  •  PRÓXIMO PASSO")
+        self.explanation.config(text="Você terminou as aulas disponíveis nesta versão. Agora escolha um projeto e use a mesma sequência: entender o problema, planejar, escrever, executar, testar e melhorar.")
+        self.guide.configure(state="normal")
+        self.guide.delete("1.0", "end")
+        self.guide.insert("1.0", "PARABÉNS!\n\nVocê praticou fundamentos, estruturas de dados, erros, arquivos, organização, testes e projetos.\n\nPRÓXIMOS PASSOS\n1. Escolha um projeto pequeno.\n2. Faça um fluxograma ou pseudocódigo.\n3. Divida o projeto em funções.\n4. Teste casos normais e casos de erro.\n5. Salve e compartilhe seu código.\n\nVocê pode voltar a qualquer aula pela lista lateral para revisar.")
+        self.guide.configure(state="disabled")
+        self.exercise.config(text="Projeto sugerido: crie uma lista de tarefas com adicionar, listar e concluir.")
+        self.editor.delete("1.0", "end")
+        self._set_output("A trilha foi concluída. Escolha uma aula na lista lateral para revisar ou comece um projeto.", "#b8e8cd")
+        self.next_button.config(text="Trilha concluída", state="disabled")
+
 
 
 if __name__ == "__main__":
