@@ -2,3 +2,6 @@
 
 .inline-detail{padding:8px 11px;font-size:13px;border:1px solid rgba(23,50,77,.12)}
 @media(max-width:500px){.lesson-bottom{align-items:flex-start;flex-wrap:wrap;gap:12px}.inline-detail{order:3;width:100%;text-align:left}}
+
+/* O painel começa fechado e só aparece quando uma aula é aberta. */
+.modal-backdrop[hidden]{display:none}
