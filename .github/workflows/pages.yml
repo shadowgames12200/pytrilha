@@ -1,4 +1,4 @@
-name: Publicar PyTrilha Web
+name: Publicar Código Claro
 
 on:
   push:
