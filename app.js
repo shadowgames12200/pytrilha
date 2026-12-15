@@ -1,7 +1,7 @@
 const modules = [
   {
     title: 'Pensamento computacional',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Transformar problemas em passos claros',
     lead: 'Antes de escrever código, você precisa aprender a observar um problema, separar suas partes e explicar uma solução de um jeito que outra pessoa consiga repetir.',
@@ -48,7 +48,7 @@ const modules = [
   },
   {
     title: 'Variáveis e informações',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Dar nomes para guardar ideias',
     lead: 'Programas precisam lembrar informações. Nesta aula, você vai entender por que damos nomes aos dados, como esses valores mudam e como escolher nomes que expliquem o raciocínio.',
@@ -95,7 +95,7 @@ const modules = [
   },
   {
     title: 'Condições e decisões',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Escolher um caminho',
     lead: 'Um programa não precisa fazer exatamente a mesma coisa o tempo todo. Ele pode observar uma situação e escolher o próximo passo de acordo com a resposta.',
@@ -142,7 +142,7 @@ const modules = [
   },
   {
     title: 'Repetições e padrões',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Descrever uma ação que volta',
     lead: 'Quando a mesma ação aparece várias vezes, copiar a instrução torna a solução cansativa e aumenta a chance de erro. Repetições permitem descrever o padrão uma vez.',
@@ -189,7 +189,7 @@ const modules = [
   },
   {
     title: 'Funções e organização',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Criar ferramentas com nome',
     lead: 'Funções ajudam a transformar um programa grande em ferramentas menores. Você dá um nome a um conjunto de passos e pode reutilizá-lo sempre que precisar.',
@@ -236,7 +236,7 @@ const modules = [
   },
   {
     title: 'Entrada e saída',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Entender o caminho dos dados',
     lead: 'Todo programa conversa com alguma coisa: recebe informações, transforma essas informações e produz uma resposta. Enxergar esse caminho ajuda a planejar soluções completas.',
@@ -284,7 +284,7 @@ const modules = [
   },
   {
     title: 'Decomposição',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Quebrar problemas grandes',
     lead: 'Problemas grandes ficam menos assustadores quando você encontra suas partes. Decompor é criar um mapa da solução antes de tentar resolver todos os detalhes.',
@@ -331,7 +331,7 @@ const modules = [
   },
   {
     title: 'Depuração',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '18 min',
     lesson: 'Investigar e melhorar soluções',
     lead: 'Errar faz parte de programar. Depurar não é adivinhar nem apagar tudo: é investigar o que aconteceu, comparar com o objetivo e corrigir uma hipótese por vez.',
@@ -377,7 +377,7 @@ const modules = [
   },
   {
     title: 'Programa, código e execução',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '22 min',
     lesson: 'Entender o que realmente acontece quando um programa roda',
     lead: 'Antes de aprender uma linguagem, você precisa distinguir problema, algoritmo, código-fonte e execução.',
@@ -421,7 +421,7 @@ const modules = [
   },
   {
     title: 'Operadores e fluxo de dados',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '24 min',
     lesson: 'Fazer cálculos e perguntas precisas',
     lead: 'Operadores permitem transformar valores, comparar informações e construir condições que o programa consegue testar.',
@@ -465,7 +465,7 @@ const modules = [
   },
   {
     title: 'Fluxogramas e eficiência',
-    meta: '4 aulas · 1 prática',
+    meta: '4 partes · 1 desafio',
     duration: '22 min',
     lesson: 'Visualizar, comparar e melhorar soluções',
     lead: 'Fluxogramas tornam o caminho do algoritmo visível e ajudam a encontrar repetições, decisões desnecessárias e etapas confusas.',
@@ -509,11 +509,25 @@ const modules = [
   }
 ];
 
+function readNumber(key, fallback = 0) {
+  const value = Number(localStorage.getItem(key));
+  return Number.isFinite(value) && value >= 0 ? value : fallback;
+}
+
+function readDone() {
+  try {
+    const value = JSON.parse(localStorage.getItem('py-done') || '[]');
+    return Array.isArray(value) ? value.filter(Number.isInteger) : [];
+  } catch {
+    return [];
+  }
+}
+
 const state = {
-  module: Number(localStorage.getItem('py-module') || 0),
-  exercise: Number(localStorage.getItem('py-exercise') || 0),
-  hints: Number(localStorage.getItem('py-hints') || 0),
-  done: JSON.parse(localStorage.getItem('py-done') || '[]')
+  module: Math.min(readNumber('py-module'), modules.length - 1),
+  exercise: readNumber('py-exercise'),
+  hints: Math.min(readNumber('py-hints'), 3),
+  done: readDone()
 };
 
 const $ = id => document.getElementById(id);
@@ -1001,7 +1015,7 @@ function renderCurriculum(module) {
     { kind: 'REVISÃO', title: 'Erros comuns e ponte para Python', text: 'Revise antes da prática', target: 'detail-mistakes' }
   ];
   const completed = state.done.includes(state.module) ? units.length : 0;
-  $('module-progress-label').textContent = `${completed} de ${units.length} aulas concluídas`;
+  $('module-progress-label').textContent = completed ? 'módulo concluído' : 'estudo em andamento';
   $('module-progress-bar').style.width = `${(completed / units.length) * 100}%`;
   $('module-stat-lessons').textContent = units.length;
   $('module-stat-practice').textContent = module.exercises.length;

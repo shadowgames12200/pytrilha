@@ -6,7 +6,9 @@ Requer apenas Python 3.10+ e Tkinter.
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,7 +18,21 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
 
 BASE_DIR = Path(__file__).resolve().parent
-PROGRESS_FILE = BASE_DIR / "progresso.json"
+
+
+def _data_dir() -> Path:
+    """Retorna uma pasta gravável para o progresso, inclusive em instalações Windows."""
+    if sys.platform == "win32":
+        base = Path(os.environ.get("LOCALAPPDATA") or Path.home())
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library" / "Application Support"
+    else:
+        base = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local" / "share"))
+    return base / "PyTrilha"
+
+
+DATA_DIR = _data_dir()
+PROGRESS_FILE = DATA_DIR / "progresso.json"
 
 LESSONS = [
     {
@@ -342,7 +358,10 @@ def load_progress() -> dict:
 
 
 def save_progress(progress: dict) -> None:
-    PROGRESS_FILE.write_text(json.dumps(progress, ensure_ascii=False, indent=2), encoding="utf-8")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    temporary = PROGRESS_FILE.with_suffix(".tmp")
+    temporary.write_text(json.dumps(progress, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(PROGRESS_FILE)
 
 
 class PyTrilhaApp(tk.Tk):
@@ -433,7 +452,7 @@ class PyTrilhaApp(tk.Tk):
         ttk.Button(actions, text="Restaurar", command=self.restore_exercise).pack(side="left", padx=3)
         self.next_button = ttk.Button(actions, text="Próxima aula  →", command=self.next_lesson)
         self.next_button.pack(side="right")
-        tk.Label(self.content, text="O código será executado na sua máquina. Execute apenas códigos que você entende.", fg="#8d7850", bg="#0b1220", font=("Arial", 9), anchor="w").pack(fill="x", pady=(10, 0))
+        tk.Label(self.content, text="O código é executado localmente. Use apenas código que você entende ou recebeu do PyTrilha.", fg="#8d7850", bg="#0b1220", font=("Arial", 9), anchor="w").pack(fill="x", pady=(10, 0))
 
     def _on_select_lesson(self, _event=None) -> None:
         selection = self.lesson_list.selection()
@@ -493,14 +512,33 @@ class PyTrilhaApp(tk.Tk):
             values.append(value)
         return "\n".join(values) + "\n"
 
+    @staticmethod
+    def _python_command() -> list[str]:
+        """Escolhe o interpretador do aluno, inclusive quando o app foi empacotado."""
+        if not getattr(sys, "frozen", False):
+            return [sys.executable]
+        candidates = []
+        if sys.platform == "win32":
+            candidates.extend([["py", "-3"], ["python"], ["python3"]])
+        else:
+            candidates.extend([["python3"], ["python"]])
+        for command in candidates:
+            if shutil.which(command[0]):
+                return command
+        raise FileNotFoundError("Python 3 não foi encontrado. Instale Python 3.10 ou mais recente e tente novamente.")
+
     def _execute_code(self, code: str, stdin_data: str = ""):
-        with tempfile.NamedTemporaryFile("w", suffix=".py", encoding="utf-8", delete=False) as file:
-            file.write(code)
-            path = file.name
-        try:
-            return subprocess.run([sys.executable, path], input=stdin_data, capture_output=True, text=True, timeout=4, cwd=BASE_DIR)
-        finally:
-            Path(path).unlink(missing_ok=True)
+        with tempfile.TemporaryDirectory(prefix="pytrilha-exec-") as run_dir:
+            path = Path(run_dir) / "resposta.py"
+            path.write_text(code, encoding="utf-8")
+            return subprocess.run(
+                self._python_command() + [str(path)],
+                input=stdin_data,
+                capture_output=True,
+                text=True,
+                timeout=4,
+                cwd=run_dir,
+            )
 
     def _behavior_check(self, lesson: dict, code: str):
         spec = lesson.get("behavior", {"nonempty": True})

@@ -1,6 +1,6 @@
 # PyTrilha
 
-O PyTrilha é um projeto dividido em duas partes:
+O PyTrilha é um curso progressivo para quem começa do zero e quer construir uma base real em Python. Ele é dividido em duas trilhas complementares:
 
 - **PyTrilha Web**: painel para aprender lógica de programação com algoritmos, pseudocódigo, condições, repetições, funções, decomposição e depuração.
 - **PyTrilha Desktop**: programa Python para estudar a linguagem e executar código na própria máquina.
@@ -15,7 +15,7 @@ https://shadowgames12200.github.io/pytrilha/
 
 ## Programa desktop
 
-Baixe `programa/pytrilha-desktop.zip`, extraia a pasta e execute:
+Para Windows, use o pacote `PyTrilhaDesktop-Windows.zip` publicado nos Releases. Para macOS e Linux, use o pacote de código, extraia a pasta e execute:
 
 ```bash
 python programa/pytrilha_desktop.py
@@ -31,4 +31,4 @@ O programa precisa de Python 3.10+ e Tkinter. Em algumas distribuições Linux, 
 
 ## Segurança
 
-O desktop executa o código localmente usando o Python da máquina. Execute apenas códigos que você entende ou recebeu do PyTrilha.
+O desktop executa o código localmente usando o Python da máquina. Cada execução usa uma pasta temporária e tem limite de quatro segundos. Isso não é uma sandbox: execute apenas códigos que você entende ou recebeu do PyTrilha.

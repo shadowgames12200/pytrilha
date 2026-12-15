@@ -1,51 +1,25 @@
-# PyTrilha Desktop
+# PyTrilha Desktop — Trilha 2: Python na prática
 
-O PyTrilha Desktop é a segunda parte do projeto. O site ensina lógica de programação; este programa ensina Python e executa os exercícios usando o Python instalado no computador.
+O PyTrilha Desktop é a segunda etapa do curso. Ele transforma o raciocínio aprendido no site em código Python executável, com teoria, exemplos, exercícios guiados, dicas e projetos.
 
-## Requisitos
+## Windows
 
-- Python 3.10 ou mais recente.
-- Tkinter, que normalmente já acompanha a instalação do Python. Em algumas distribuições Linux, instale também o pacote `python3-tk` pelo gerenciador de pacotes.
-- Windows, macOS ou Linux.
+1. Instale Python 3.10 ou mais recente em [python.org](https://www.python.org/downloads/).
+2. Marque **Add Python to PATH** durante a instalação.
+3. Baixe o pacote **PyTrilhaDesktop-Windows.zip** na página do Release.
+4. Extraia o ZIP e abra **PyTrilhaDesktop.exe**.
+5. O aplicativo salva o progresso na pasta de dados do usuário. Ele não precisa de instalação administrativa.
 
-## Executar
+## macOS e Linux
 
-Abra o terminal nesta pasta e rode:
+Instale Python 3.10 ou mais recente e Tkinter. No Ubuntu/Debian, use `sudo apt install python3-tk`. Depois, extraia o pacote de código e execute `python3 pytrilha_desktop.py`.
 
-```bash
-python pytrilha_desktop.py
-```
+## Trilha
 
-No Windows, talvez o comando seja:
+A sequência cobre fundamentos, estruturas de dados, erros e arquivos, organização, testes, ambientes virtuais e projetos. Cada aula apresenta objetivo, teoria, exemplo, resultado esperado, exercício guiado, exercício independente, dicas e solução comentada.
 
-```bash
-py pytrilha_desktop.py
-```
+## Execução e segurança
 
-## Trilha de estudos
+O código do aluno é executado pelo Python instalado na própria máquina. No Windows, o aplicativo empacotado localiza o Python instalado para executar os exercícios. Cada execução ocorre em uma pasta temporária e termina após quatro segundos. Isso evita que arquivos de prática fiquem misturados ao programa, mas não transforma o aplicativo em uma sandbox de segurança.
 
-As aulas aparecem em ordem e também ficam organizadas por estágio:
-
-1. **Fundamentos:** `print()`, variáveis, tipos, entrada, conversão, condições, repetições, funções, operadores, booleanos e strings.
-2. **Estruturas de dados:** listas, dicionários, tuplas, conjuntos e compreensões.
-3. **Erros e arquivos:** depuração, exceções, arquivos de texto e JSON.
-4. **Organização:** módulos, imports e classes/objetos.
-5. **Qualidade:** testes com `assert` e refatoração.
-6. **Ambiente profissional:** ambientes virtuais, `pip` e organização de dependências.
-7. **Projetos:** calculadora e agenda de contatos.
-
-Cada aula possui objetivo, teoria, exemplo cotidiano, exemplo de código, resultado esperado, explicação linha por linha, erro comum, exercício guiado, exercício independente, dicas graduais e solução comentada. O estudante deve ler o conceito, observar o exemplo, tentar a atividade e só então avançar.
-
-O botão de execução roda o código com entradas de teste e verifica o comportamento observado na saída. O programa também permite abrir arquivo, salvar código, copiar para a área de transferência e restaurar o exercício inicial.
-
-O programa salva o progresso em `progresso.json` na própria pasta. A execução acontece localmente com o interpretador Python da máquina, em subprocesso, dentro da pasta do programa. Existe um limite curto de tempo para interromper repetições que nunca terminam.
-
-Quando o código usa `input()`, o programa solicita os valores em uma janela e os envia ao processo na ordem informada.
-
-## Segurança
-
-O código é executado localmente na máquina do estudante usando o interpretador Python. Por isso, o programa mostra um aviso: execute apenas códigos que você entende ou que recebeu do PyTrilha. A aplicação não usa privilégios administrativos e executa os exercícios dentro da pasta do programa.
-
-## Próximas expansões
-
-A receita `pytrilha_desktop.spec` e o workflow `.github/workflows/windows-installer.yml` geram um executável Windows com PyInstaller quando uma nova tag `v*` é criada. A execução local também pode ser feita com `programa/build_windows.bat`. A base está preparada para receber novas trilhas de APIs, banco de dados, automação, testes mais completos, ciência de dados, orientação a objetos avançada, instaladores para macOS/Linux e projetos maiores.
+Execute apenas código que você entende ou recebeu do PyTrilha. Código Python pode acessar arquivos, rede e recursos permitidos pela sua conta de usuário.

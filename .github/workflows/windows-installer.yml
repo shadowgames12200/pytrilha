@@ -19,10 +19,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Validar código
+        run: python -m py_compile programa/pytrilha_desktop.py
       - name: Instalar PyInstaller
         run: python -m pip install --upgrade pip pyinstaller
       - name: Gerar executável
         run: pyinstaller --clean --noconfirm pytrilha_desktop.spec
+      - name: Verificar executável gerado
+        shell: pwsh
+        run: if (-not (Test-Path dist/PyTrilhaDesktop.exe)) { throw 'Executável não foi gerado' }
       - name: Compactar executável
         shell: pwsh
         run: Compress-Archive -Path dist/PyTrilhaDesktop.exe -DestinationPath dist/PyTrilhaDesktop-Windows.zip
