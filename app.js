@@ -1,7 +1,7 @@
 const modules = [
   {
     title: 'Pensamento computacional',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Transformar problemas em passos claros',
     lead: 'Antes de escrever código, você precisa aprender a observar um problema, separar suas partes e explicar uma solução de um jeito que outra pessoa consiga repetir.',
@@ -48,7 +48,7 @@ const modules = [
   },
   {
     title: 'Variáveis e informações',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Dar nomes para guardar ideias',
     lead: 'Programas precisam lembrar informações. Nesta aula, você vai entender por que damos nomes aos dados, como esses valores mudam e como escolher nomes que expliquem o raciocínio.',
@@ -95,7 +95,7 @@ const modules = [
   },
   {
     title: 'Condições e decisões',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Escolher um caminho',
     lead: 'Um programa não precisa fazer exatamente a mesma coisa o tempo todo. Ele pode observar uma situação e escolher o próximo passo de acordo com a resposta.',
@@ -142,7 +142,7 @@ const modules = [
   },
   {
     title: 'Repetições e padrões',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Descrever uma ação que volta',
     lead: 'Quando a mesma ação aparece várias vezes, copiar a instrução torna a solução cansativa e aumenta a chance de erro. Repetições permitem descrever o padrão uma vez.',
@@ -189,7 +189,7 @@ const modules = [
   },
   {
     title: 'Funções e organização',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Criar ferramentas com nome',
     lead: 'Funções ajudam a transformar um programa grande em ferramentas menores. Você dá um nome a um conjunto de passos e pode reutilizá-lo sempre que precisar.',
@@ -236,7 +236,7 @@ const modules = [
   },
   {
     title: 'Entrada e saída',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Entender o caminho dos dados',
     lead: 'Todo programa conversa com alguma coisa: recebe informações, transforma essas informações e produz uma resposta. Enxergar esse caminho ajuda a planejar soluções completas.',
@@ -284,7 +284,7 @@ const modules = [
   },
   {
     title: 'Decomposição',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Quebrar problemas grandes',
     lead: 'Problemas grandes ficam menos assustadores quando você encontra suas partes. Decompor é criar um mapa da solução antes de tentar resolver todos os detalhes.',
@@ -331,7 +331,7 @@ const modules = [
   },
   {
     title: 'Depuração',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '18 min',
     lesson: 'Investigar e melhorar soluções',
     lead: 'Errar faz parte de programar. Depurar não é adivinhar nem apagar tudo: é investigar o que aconteceu, comparar com o objetivo e corrigir uma hipótese por vez.',
@@ -377,7 +377,7 @@ const modules = [
   },
   {
     title: 'Programa, código e execução',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '22 min',
     lesson: 'Entender o que realmente acontece quando um programa roda',
     lead: 'Antes de aprender uma linguagem, você precisa distinguir problema, algoritmo, código-fonte e execução.',
@@ -421,7 +421,7 @@ const modules = [
   },
   {
     title: 'Operadores e fluxo de dados',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '24 min',
     lesson: 'Fazer cálculos e perguntas precisas',
     lead: 'Operadores permitem transformar valores, comparar informações e construir condições que o programa consegue testar.',
@@ -465,7 +465,7 @@ const modules = [
   },
   {
     title: 'Fluxogramas e eficiência',
-    meta: '4 partes · 1 desafio',
+    meta: '4 partes · 4 desafios',
     duration: '22 min',
     lesson: 'Visualizar, comparar e melhorar soluções',
     lead: 'Fluxogramas tornam o caminho do algoritmo visível e ajudam a encontrar repetições, decisões desnecessárias e etapas confusas.',
@@ -507,7 +507,87 @@ const modules = [
       hints: ['A entrada é a senha digitada.', 'A decisão compara a senha com um valor esperado.', 'Escreva uma saída para SIM e outra para NÃO.']
     }]
   }
+ ];
+
+const EXTRA_EXERCISES = [
+  [
+    { title: 'Defina entrada e saída', prompt: 'Escreva um algoritmo com entrada, dois passos de transformação e uma saída para calcular o preço final de um produto.', tip: 'comece dizendo o que entra e qual resultado precisa sair.', starter: 'ENTRADA: \nTRANSFORMAÇÃO: \nTRANSFORMAÇÃO: \nSAÍDA: \n', hints: ['Escolha um preço e um desconto.', 'A entrada deve conter os dados do problema.', 'A saída deve ser o preço final.'], check: code => textResult(/entrada/i.test(code) && /sa[ií]da/i.test(code) && (code.match(/transforma/i)||[]).length >= 2, 'Inclua entrada, duas transformações e saída.', 'O fluxo do algoritmo está completo.') },
+    { title: 'Teste casos-limite', prompt: 'Planeje três testes para uma regra que aceita idade a partir de 18 anos: um abaixo, um no limite e um acima.', tip: 'um bom teste inclui o valor imediatamente antes, no limite e depois.', starter: 'abaixo: \nlimite: \nacima: \n', hints: ['Use 17 para o caso abaixo.', 'Use 18 para o limite.', 'Use um valor maior que 18 no terceiro caso.'], check: code => textResult(/17/.test(code) && /18/.test(code) && /19|20|21|idade maior/i.test(code), 'Inclua os casos 17, 18 e um valor acima de 18.', 'Você pensou nos limites da regra.') },
+    { title: 'Corrija o algoritmo', prompt: 'Corrija o algoritmo: “mostrar resultado; receber número; calcular dobro”. Coloque as ações na ordem que pode ser executada.', tip: 'uma saída só pode ser mostrada depois do cálculo.', starter: '1. mostrar resultado\n2. receber número\n3. calcular dobro\n', hints: ['Receba antes de calcular.', 'Calcule antes de mostrar.', 'A última ação deve mostrar o resultado.'], check: code => { const r=code.toLowerCase(); return textResult(r.indexOf('receber') < r.indexOf('calcular') && r.indexOf('calcular') < r.indexOf('mostrar'), 'A ordem deve ser receber, calcular e mostrar.', 'Você corrigiu a dependência entre as etapas.'); } }
+  ],
+  [
+    { title: 'Atualize uma pontuação', prompt: 'Escreva pseudocódigo para começar pontos em 0, somar 10 e depois mostrar o valor atualizado.', tip: 'separe guardar, atualizar e consultar.', starter: 'pontos = 0\n# atualizar\n# mostrar\n', hints: ['Comece com pontos = 0.', 'Some 10 à variável.', 'Mostre pontos depois da atualização.'], check: code => textResult(/pontos\s*=\s*0/i.test(code) && /pontos.*\+|\+=.*10/i.test(code) && /mostrar|print/i.test(code), 'Inicialize, atualize e mostre pontos.', 'Você praticou o ciclo completo de uma variável.') },
+    { title: 'Escolha o tipo', prompt: 'Classifique nome, idade e preço como texto, inteiro ou decimal e explique por que cada tipo faz sentido.', tip: 'o tipo representa como o valor será usado.', starter: 'nome: \nidade: \npreço: \n', hints: ['Nome é texto.', 'Idade pode ser inteiro.', 'Preço pode ter casas decimais.'], check: code => textResult(/nome.*(texto|string|str)/i.test(code) && /idade.*(inteiro|int)/i.test(code) && /(pre[cç]o|preço).*(decimal|float)/i.test(code), 'Associe nome a texto, idade a inteiro e preço a decimal.', 'Você escolheu tipos coerentes com os dados.') },
+    { title: 'Corrija a atribuição', prompt: 'Corrija o bug: “saldo == 100; saldo + 50”. O objetivo é guardar 100 e atualizar o saldo para 150.', tip: 'comparar e atribuir são operações diferentes.', starter: 'saldo == 100\nsaldo + 50\n', hints: ['Use = para guardar.', 'A atualização precisa atribuir o novo valor.', 'Confira o valor final.'], check: code => textResult(/saldo\s*=\s*100/.test(code) && /saldo\s*=\s*saldo\s*\+\s*50|saldo\s*\+=\s*50/.test(code), 'Use atribuição para guardar 100 e atualizar o saldo.', 'O bug de atribuição foi corrigido.') }
+  ],
+  [
+    { title: 'Classifique uma nota', prompt: 'Crie uma regra: nota maior ou igual a 7 aprovado; de 5 a 6.9 recuperação; abaixo de 5 reprovado.', tip: 'há três caminhos e dois limites.', starter: 'SE nota >= 7:\n    \nSENÃO SE nota >= 5:\n    \nSENÃO:\n    \n', hints: ['Teste 7 e 5 como limites.', 'O segundo caminho vem depois de excluir notas >= 7.', 'Não esqueça o caminho abaixo de 5.'], check: code => textResult(/nota\s*>=\s*7/i.test(code) && /nota\s*>=\s*5/i.test(code) && /aprov|recuper|reprov/i.test(code), 'Inclua os dois limites e os três resultados.', 'Você representou uma decisão com três caminhos.') },
+    { title: 'Teste a fronteira', prompt: 'Monte uma tabela de testes para uma entrada permitida quando idade >= 18 e tem_ingresso é verdadeiro.', tip: 'varie uma condição por vez.', starter: 'idade | ingresso | resultado\n17 | sim | \n18 | sim | \n18 | não | \n', hints: ['17 deve ser negado.', '18 com ingresso deve ser permitido.', '18 sem ingresso deve ser negado.'], check: code => textResult(/17/.test(code) && /18/.test(code) && /sim/i.test(code) && /n[aã]o/i.test(code), 'Teste idade abaixo, idade no limite e ingresso ausente.', 'Sua tabela cobre casos diferentes.') },
+    { title: 'Corrija a condição', prompt: 'Corrija o bug “se idade > 18: permitir” para que uma pessoa com exatamente 18 anos também seja aceita.', tip: 'o símbolo > exclui o limite.', starter: 'SE idade > 18 ENTÃO\n    permitir\n', hints: ['Use maior ou igual.', 'Teste idade 17, 18 e 19.', 'A mensagem deve mudar apenas quando a regra permitir.'], check: code => textResult(/>=|maior ou igual|maior.*igual/i.test(code), 'Use >= ou escreva claramente maior ou igual.', 'Você corrigiu o caso-limite.') }
+  ],
+  [
+    { title: 'Conte com uma repetição', prompt: 'Escreva um algoritmo que mostre os números de 1 a 5 sem repetir manualmente cinco instruções.', tip: 'defina início, fim e regra de parada.', starter: 'REPETIR de ___ até ___\n    MOSTRAR número\n', hints: ['Use um contador.', 'A repetição deve terminar em 5.', 'Mostre o contador dentro do bloco.'], check: code => textResult(/repet|for|enquanto/i.test(code) && /1/.test(code) && /5/.test(code) && /mostrar/i.test(code), 'Inclua repetição, início 1, fim 5 e a ação mostrar.', 'Você descreveu um contador com parada.') },
+    { title: 'Some uma lista', prompt: 'Planeje os passos para somar todos os valores de uma lista, começando o total em zero.', tip: 'o total precisa ser atualizado a cada item.', starter: 'total = 0\nPARA cada valor: \n    total = \nMOSTRAR total\n', hints: ['Comece total com 0.', 'Percorra cada valor.', 'Some o valor ao total.'], check: code => textResult(/total\s*=\s*0/i.test(code) && /para|for/i.test(code) && /total.*valor|valor.*total/i.test(code), 'Inicialize total, percorra valores e atualize a soma.', 'Você montou um acumulador.') },
+    { title: 'Corrija o loop', prompt: 'Corrija o bug: “enquanto contador < 3: mostrar contador”. Inclua a atualização do contador para evitar repetição infinita.', tip: 'a condição precisa mudar dentro do loop.', starter: 'contador = 0\nENQUANTO contador < 3:\n    MOSTRAR contador\n', hints: ['O contador começa em 0.', 'Incremente dentro da repetição.', 'Confira que o loop termina em 3.'], check: code => textResult(/contador.*\+|increment|aument/i.test(code), 'Atualize o contador dentro da repetição.', 'Você eliminou a causa da repetição infinita.') }
+  ],
+  [
+    { title: 'Crie uma função com entrada', prompt: 'Defina calcular_total(preço, quantidade) para devolver o valor da compra.', tip: 'uma função recebe dados, transforma e devolve um resultado.', starter: 'DEFINIR calcular_total(preço, quantidade):\n    DEVOLVER \n', hints: ['Receba preço e quantidade.', 'Multiplique os dois valores.', 'Use DEVOLVER ou return.'], check: code => textResult(/calcular_total/i.test(code) && /pre[cç]o/i.test(code) && /quantidade/i.test(code) && /devolv|return/i.test(code), 'Defina os parâmetros e devolva o total.', 'Você separou uma responsabilidade em uma função.') },
+    { title: 'Reutilize a função', prompt: 'Escreva duas chamadas diferentes para uma função dobro(valor), usando 3 e 10.', tip: 'reutilizar significa mudar a entrada sem copiar a lógica.', starter: 'dobro(3)\ndobro(10)\n', hints: ['Mantenha o mesmo nome.', 'Use entradas diferentes.', 'Explique qual resultado espera em cada caso.'], check: code => textResult((code.match(/dobro\s*\(/gi)||[]).length >= 2 && /3/.test(code) && /10/.test(code), 'Chame dobro duas vezes com 3 e 10.', 'Você praticou reutilização.') },
+    { title: 'Corrija a função', prompt: 'Corrija a função que calcula a média: “def media(a,b): resultado = (a+b)/2” para que ela devolva o resultado.', tip: 'calcular dentro da função não basta se nada sair dela.', starter: 'def media(a, b):\n    resultado = (a + b) / 2\n', hints: ['Use return ou DEVOLVER.', 'Mantenha a fórmula.', 'Teste com 6 e 8.'], check: code => textResult(/media/i.test(code) && /return|devolv/i.test(code), 'A função precisa devolver o resultado calculado.', 'Você corrigiu a saída da função.') }
+  ],
+  [
+    { title: 'Desenhe um fluxo', prompt: 'Descreva entrada, transformação e saída de um programa que calcula a média de duas notas.', tip: 'separe os dados do trabalho e da resposta.', starter: 'ENTRADA: \nTRANSFORMAÇÃO: \nSAÍDA: \n', hints: ['Receba duas notas.', 'Some e divida por dois.', 'Mostre a média.'], check: code => textResult(/entrada/i.test(code) && /transforma/i.test(code) && /sa[ií]da/i.test(code) && /m[eé]dia/i.test(code), 'Descreva entrada, cálculo da média e saída.', 'O fluxo de dados ficou explícito.') },
+    { title: 'Valide uma entrada', prompt: 'Planeje o que deve acontecer quando o usuário digitar um número negativo onde só são aceitos valores positivos.', tip: 'validação é uma decisão antes do processamento.', starter: 'RECEBER valor\nSE valor < 0:\n    \nSENÃO:\n    \n', hints: ['Identifique o caso inválido.', 'Mostre uma orientação.', 'Só processe valores válidos.'], check: code => textResult(/valor\s*<\s*0/i.test(code) && /inv[aá]lid|erro|n[aã]o aceito/i.test(code), 'Trate explicitamente o valor negativo.', 'Você colocou validação antes do processamento.') },
+    { title: 'Corrija a ordem', prompt: 'Corrija o fluxo “mostrar média; receber notas; calcular média”.', tip: 'a saída depende dos dados e do cálculo.', starter: '1. mostrar média\n2. receber notas\n3. calcular média\n', hints: ['Receba primeiro.', 'Calcule depois.', 'Mostre por último.'], check: code => { const r=code.toLowerCase(); return textResult(r.indexOf('receber') < r.indexOf('calcular') && r.indexOf('calcular') < r.indexOf('mostrar'), 'Ordene receber, calcular e mostrar.', 'Você corrigiu o fluxo entrada-processamento-saída.'); } }
+  ],
+  [
+    { title: 'Divida um projeto', prompt: 'Quebre uma agenda de contatos em pelo menos quatro responsabilidades que possam virar funções.', tip: 'cada parte deve ter um objetivo pequeno.', starter: '1.\n2.\n3.\n4.\n', hints: ['Pense em adicionar, buscar e listar.', 'Inclua armazenamento.', 'Dê nomes que expliquem a responsabilidade.'], check: code => textResult((code.match(/^\s*\d+\./gm)||[]).length >= 4 && /adicionar|buscar|listar|salvar/i.test(code), 'Liste quatro partes e nomeie responsabilidades de uma agenda.', 'Você transformou um projeto grande em partes testáveis.') },
+    { title: 'Defina contratos', prompt: 'Para uma função buscar_contato, escreva o que entra, o que sai e o que acontece quando não encontra o contato.', tip: 'um contrato evita responsabilidades escondidas.', starter: 'ENTRA: \nSAI: \nSE NÃO ENCONTRAR: \n', hints: ['A entrada pode ser um nome.', 'A saída pode ser um contato ou vazio.', 'Descreva o caso ausente.'], check: code => textResult(/entra/i.test(code) && /sai/i.test(code) && /n[aã]o encontrar/i.test(code), 'Defina entrada, saída e caso ausente.', 'Você documentou o contrato da função.') },
+    { title: 'Corrija responsabilidades', prompt: 'Corrija o desenho: uma única função “fazer_tudo” lê dados, calcula, salva arquivo e imprime relatório. Separe em quatro funções.', tip: 'funções pequenas são mais fáceis de testar.', starter: 'def fazer_tudo():\n    # separar responsabilidades\n', hints: ['Crie funções com nomes específicos.', 'Uma função deve ter uma responsabilidade principal.', 'Ligue as funções no fluxo principal.'], check: code => textResult((code.match(/def\s+/g)||[]).length >= 4 && /ler|calcular|salvar|relat/i.test(code), 'Separe leitura, cálculo, salvamento e relatório.', 'Você reduziu o acoplamento do projeto.') }
+  ],
+  [
+    { title: 'Monte uma investigação', prompt: 'Para um programa que imprime total errado, escreva três hipóteses e um teste para cada uma.', tip: 'depuração começa por uma hipótese verificável.', starter: 'hipótese 1: \nteste: \nhipótese 2: \nteste: \nhipótese 3: \nteste: \n', hints: ['Verifique tipo dos dados.', 'Verifique a fórmula.', 'Verifique a entrada.'], check: code => textResult((code.match(/hip[oó]tese/gi)||[]).length >= 3 && (code.match(/teste/gi)||[]).length >= 3, 'Escreva três hipóteses e três testes correspondentes.', 'Você criou um plano de depuração.') },
+    { title: 'Teste caminho feliz e erro', prompt: 'Crie uma tabela de testes para uma função que recebe uma idade válida e também uma entrada vazia ou inválida.', tip: 'um programa real precisa lidar com erro.', starter: 'caso normal: \nlimite: \nentrada inválida: \n', hints: ['Inclua uma idade comum.', 'Inclua 0 ou 18.', 'Inclua texto ou vazio.'], check: code => textResult(/normal/i.test(code) && /limite/i.test(code) && /inv[aá]lid|vazi/i.test(code), 'Inclua caso normal, limite e entrada inválida.', 'Você ampliou a depuração para casos reais.') },
+    { title: 'Corrija o diagnóstico', prompt: 'Corrija a análise: “o programa está errado porque deu resultado diferente”. Escreva causa observável, teste e correção.', tip: 'um diagnóstico precisa de evidência.', starter: 'causa observável: \nteste: \ncorreção: \n', hints: ['Descreva o comportamento real.', 'Escolha um teste reproduzível.', 'Altere uma coisa por vez.'], check: code => textResult(/causa/i.test(code) && /teste/i.test(code) && /corre/i.test(code), 'Registre causa, teste e correção.', 'Você transformou uma opinião em investigação.') }
+  ],
+  [
+    { title: 'Trace um programa', prompt: 'Faça uma tabela de rastreamento para entrada 3 e 4 em um programa que soma os valores.', tip: 'anote valor das variáveis depois de cada etapa.', starter: 'etapa | a | b | total\nentrada | 3 | 4 | \nprocessamento | 3 | 4 | \nsaída | 3 | 4 | \n', hints: ['A soma deve ser 7.', 'Diferencie entrada de processamento.', 'A saída deve mostrar o total.'], check: code => textResult(/3/.test(code) && /4/.test(code) && /7/.test(code) && /total/i.test(code), 'Rastrei 3, 4 e total 7.', 'Você acompanhou a execução passo a passo.') },
+    { title: 'Descreva o contrato de execução', prompt: 'Explique o que entra, o que acontece e o que sai em um programa que converte Celsius para Fahrenheit.', tip: 'programas podem ser analisados como entrada, processamento e saída.', starter: 'entra: \nprocessa: \nsai: \n', hints: ['A entrada é uma temperatura Celsius.', 'Use a fórmula de conversão.', 'A saída é Fahrenheit.'], check: code => textResult(/entra/i.test(code) && /process/i.test(code) && /sai/i.test(code) && /celsius|fahren/i.test(code), 'Descreva entrada, fórmula e saída.', 'Você documentou a execução de um programa.') },
+    { title: 'Corrija a saída', prompt: 'Corrija o programa conceitual: “ler nome; mostrar idade; receber idade”.', tip: 'não mostre um dado antes de recebê-lo.', starter: '1. ler nome\n2. mostrar idade\n3. receber idade\n', hints: ['Receba a idade antes de mostrar.', 'Mantenha a leitura do nome.', 'A ordem deve refletir dependências.'], check: code => { const r=code.toLowerCase(); return textResult(r.indexOf('receber idade') < r.indexOf('mostrar idade'), 'Receba a idade antes de mostrá-la.', 'Você corrigiu a ordem de execução.'); } }
+  ],
+  [
+    { title: 'Compare expressões', prompt: 'Explique o resultado de 17 // 5, 17 % 5 e 2 ** 3 e use cada operador em uma expressão.', tip: 'operadores diferentes respondem perguntas diferentes.', starter: '// : \n% : \n** : \n', hints: ['// é divisão inteira.', '% é resto.', '** é potência.'], check: code => textResult(/3/.test(code) && /2/.test(code) && /8/.test(code), 'Inclua os resultados 3, 2 e 8.', 'Você comparou operadores com casos concretos.') },
+    { title: 'Teste lógica booleana', prompt: 'Monte quatro casos para idade >= 18 and tem_ingresso, variando idade e ingresso.', tip: 'teste combinações verdadeiras e falsas.', starter: 'idade | ingresso | liberado\n17 | sim | \n18 | sim | \n18 | não | \n20 | não | \n', hints: ['Apenas idade suficiente com ingresso libera.', 'Teste o limite 18.', 'Teste cada condição falsa.'], check: code => textResult(/17/.test(code) && /18/.test(code) && /20/.test(code) && /n[aã]o/i.test(code), 'Varie idade e ingresso nos quatro casos.', 'Você testou uma expressão booleana.') },
+    { title: 'Corrija a precedência', prompt: 'Explique como corrigir “total = preco + frete * quantidade” quando o frete deve ser somado ao preço antes de multiplicar.', tip: 'parênteses tornam a intenção explícita.', starter: 'total = preco + frete * quantidade\n', hints: ['Agrupe preço e frete.', 'Depois multiplique pela quantidade.', 'Escreva a expressão corrigida.'], check: code => textResult(/\(\s*pre[cç]o\s*\+\s*frete\s*\)/i.test(code), 'Use (preço + frete) * quantidade.', 'Você corrigiu a ordem da expressão.') }
+  ],
+  [
+    { title: 'Desenhe um fluxo de senha', prompt: 'Escreva um fluxograma textual completo para ler senha, comparar e mostrar acesso permitido ou negado.', tip: 'um fluxo deve mostrar os dois caminhos.', starter: 'INÍCIO\nENTRADA: \nDECISÃO: \nSIM: \nNÃO: \nFIM\n', hints: ['A entrada é a senha.', 'A decisão compara com a senha correta.', 'Escreva uma saída para cada caminho.'], check: code => textResult(/entrada/i.test(code) && /decis/i.test(code) && /sim/i.test(code) && /n[aã]o/i.test(code), 'Inclua entrada, decisão e os dois caminhos.', 'Você representou um fluxo completo.') },
+    { title: 'Compare duas soluções', prompt: 'Compare uma solução que repete o mesmo cálculo 100 vezes com uma que guarda o resultado e reutiliza. Diga qual é mais eficiente e por quê.', tip: 'eficiência envolve trabalho repetido e clareza.', starter: 'solução A: \nsolução B: \nmelhor escolha: \nmotivo: \n', hints: ['Identifique o cálculo repetido.', 'Explique guardar o resultado.', 'Não escolha apenas porque tem menos linhas.'], check: code => textResult(/repet|reutil|guardar|resultado/i.test(code) && /melhor|eficien|eficiên/i.test(code), 'Compare repetição, reutilização e motivo da escolha.', 'Você avaliou uma solução com critério.') },
+    { title: 'Corrija o fluxo', prompt: 'Corrija o fluxograma que termina antes de mostrar o resultado e não possui caminho para erro.', tip: 'todo fluxo deve ter saída e tratamento dos caminhos relevantes.', starter: 'INÍCIO\nPROCESSAR\nFIM\n', hints: ['Adicione a saída.', 'Inclua o caminho de erro.', 'Mantenha início e fim claros.'], check: code => textResult(/sa[ií]da|mostrar/i.test(code) && /erro|falha|n[aã]o/i.test(code), 'Inclua saída e caminho de erro.', 'Você tornou o fluxo verificável.') }
+  ]
 ];
+
+function textResult(ok, guidance, success) {
+  return ok
+    ? { type: 'success', title: 'Desafio concluído!', sub: success, body: success }
+    : { type: 'error', title: 'Ainda falta uma parte', sub: guidance, body: guidance };
+}
+
+modules.forEach((module, index) => {
+  module.exercises.push(...EXTRA_EXERCISES[index].map(exercise => ({
+    ...exercise,
+    assessmentCases: [
+      'caso normal',
+      'caso-limite',
+      'caso inválido ou alternativo'
+    ]
+  })));
+  module.assessment = {
+    title: `Avaliação do módulo ${String(index + 1).padStart(2, '0')}`,
+    cases: ['caso normal', 'caso-limite', 'caso inválido ou alternativo'],
+    instruction: 'Antes de avançar, explique como sua solução se comporta nos três casos e teste cada um no papel.'
+  };
+});
 
 function readNumber(key, fallback = 0) {
   const value = Number(localStorage.getItem(key));
@@ -953,6 +1033,8 @@ const longReadings = [
   }
 ];
 
+function exerciseCountForModule(index) { return modules[index]?.exercises.length || 0; }
+
 function current() {
   const module = modules[state.module] || modules[0];
   const exercise = module.exercises[state.exercise] || module.exercises[0];
@@ -1018,7 +1100,7 @@ function renderCurriculum(module) {
   $('module-progress-label').textContent = completed ? 'módulo concluído' : 'estudo em andamento';
   $('module-progress-bar').style.width = `${(completed / units.length) * 100}%`;
   $('module-stat-lessons').textContent = units.length;
-  $('module-stat-practice').textContent = module.exercises.length;
+  $('module-stat-practice').textContent = `${module.exercises.length} desafios`;
   $('module-stat-time').textContent = module.duration;
   $('curriculum-list').innerHTML = units.map((unit, index) => `
     <button class="curriculum-item ${completed > index ? 'completed' : ''}" data-target="${unit.target}">
@@ -1085,8 +1167,16 @@ function run() {
   $('next-btn').disabled = result.type !== 'success';
 
   if (result.type === 'success') {
-    if (!state.done.includes(state.module)) state.done.push(state.module);
-    toast('Exercício concluído — progresso salvo');
+    if (state.exercise === exerciseCountForModule(state.module) - 1) {
+      result.body += `<br><br><strong>${current().module.assessment.title}</strong><br>${current().module.assessment.instruction}<br><br>Casos: ${current().module.assessment.cases.join(' · ')}`;
+      $('feedback-body').innerHTML = result.body;
+    }
+    if (state.exercise === exerciseCountForModule(state.module) - 1) {
+      if (!state.done.includes(state.module)) state.done.push(state.module);
+      toast('Módulo concluído — progresso salvo');
+    } else {
+      toast('Desafio concluído — progresso salvo');
+    }
   }
 
   save();
