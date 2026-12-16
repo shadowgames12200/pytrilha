@@ -17,3 +17,6 @@
 .progress-panel{margin:0 0 38px;position:relative;z-index:1}
 .curriculum-tools{margin:0 0 25px;position:relative;z-index:1}
 @media(max-width:800px){.progress-panel{margin:0 0 30px}.curriculum-tools{margin:0 0 25px}}
+
+/* Rich text used by the lesson and detailed explanation panels */
+.lesson-copy p{margin:0 0 1em;line-height:1.65;color:var(--ink-soft)}.lesson-copy p:last-child{margin-bottom:0}.lesson-copy code{font-family:"Fira Code",monospace;font-size:.9em;background:rgba(23,50,77,.08);padding:.12em .3em;border-radius:4px}.lesson-copy pre{margin:0 0 1em;padding:14px 16px;background:var(--ink);color:white;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.lesson-copy pre code{background:none;color:inherit;padding:0;font-size:.9em}.modal-actions[hidden]{display:none}
