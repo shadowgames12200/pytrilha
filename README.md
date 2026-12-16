@@ -1,4 +1,4 @@
-# Código Claro — Python do zero
+# PyTrilha — Python do zero
 
 Trilha gratuita para aprender Python do primeiro passo até projetos de portfólio.
 
