@@ -27,3 +27,6 @@
 
 /* Card-specific guided practice and clear question layout */
 .guided-steps{margin:0;padding-left:1.6rem;display:grid;gap:12px}.guided-steps>li{padding-left:4px;color:var(--ink-soft);line-height:1.6}.guided-steps>li::marker{color:var(--coral);font-weight:700}.guided-steps .lesson-copy p{margin-bottom:.65em}.guided-steps .lesson-copy p:last-child{margin-bottom:0}.exercise-result{margin:16px 0 0!important;padding:12px 14px;border-left:3px solid var(--coral);border-radius:6px;background:var(--solar-light);line-height:1.55;color:var(--ink-soft)}.exercise-result strong{color:var(--ink)}.quick-question{margin-bottom:10px}.quick-question p{line-height:1.6}.quick-question pre{margin-top:8px}
+
+/* Indica onde o progresso da trilha fica salvo. */
+.progress-panel .progress-note{display:block;margin:4px 0 0;color:#d9e5e8;font-size:13px}
