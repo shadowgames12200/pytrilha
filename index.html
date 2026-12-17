@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261216-6" />
+  <link rel="stylesheet" href="styles.css?v=20261216-7" />
 </head>
 <body>
   <header class="site-header">
@@ -40,8 +40,10 @@
   <nav class="mobile-nav" aria-label="Navegação rápida"><a href="#inicio">⌂<span>Início</span></a><a href="#trilha">▤<span>Trilha</span></a><button type="button" id="mobileProgress">◔<span>Progresso</span></button></nav>
 
   <div class="modal-backdrop" id="lessonModal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalLead"><button type="button" class="modal-close" id="modalClose" aria-label="Fechar etapa">×</button><div class="modal-kicker" id="modalKicker">ETAPA 01 · PRIMEIROS PASSOS</div><h2 id="modalTitle">Pensamento computacional</h2><p id="modalLead"></p><div class="modal-body" id="modalBody"></div><div class="modal-actions"><button type="button" class="button button-primary" id="completeLesson">Marcar como concluída <span>✓</span></button><button type="button" class="button button-secondary" id="nextLessonButton" hidden>Próxima etapa →</button></div><p class="unlock-hint" id="unlockHint" aria-live="polite"></p><div class="deep-dive" id="deepDive" hidden></div></div></div>
+  <div class="modal-backdrop" id="exerciseModal" hidden><div class="modal exercises-modal" role="dialog" aria-modal="true" aria-labelledby="exerciseTitle" aria-describedby="exerciseLead"><button type="button" class="modal-close" id="exerciseModalClose" aria-label="Fechar exercícios">×</button><div class="modal-kicker" id="exerciseKicker">EXERCÍCIOS PRÁTICOS</div><h2 id="exerciseTitle">Exercícios da etapa</h2><p class="exercise-lead" id="exerciseLead"></p><div class="exercise-list" id="exerciseList"></div></div></div>
   <script src="lesson-content.js?v=20261216-7"></script>
   <script src="lesson-practice.js?v=20261216-10"></script>
-  <script src="app.js?v=20261216-11"></script>
+  <script src="practice-exercises.js?v=20261216-1"></script>
+  <script src="app.js?v=20261216-12"></script>
 </body>
 </html>
